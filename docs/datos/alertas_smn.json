@@ -6405,13 +6405,105 @@
       ],
       "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.12.16.25.04,2026-12-12T16:25:04-03:00",
       "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261212183759_Tormenta_Patagonia_alertas_alertas_54.xml"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.24.57",
+      "tipo": "alerta",
+      "mensaje": "Actualización",
+      "enviado": "2026-12-12T18:25:24-03:00",
+      "enviado_canal": "2026-12-12T21:25:24-03:00",
+      "evento": "Tormentas",
+      "titular": "Tormentas",
+      "descripcion": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual.",
+      "severidad": "Moderada",
+      "certeza": "Probable",
+      "urgencia": "Inmediata",
+      "inicio": "2026-12-12T21:25:24-03:00",
+      "fin": "2026-12-13T08:59:59-03:00",
+      "alcance": "parte del partido",
+      "localidades": [
+        "Energía",
+        "Necochea - Quequén"
+      ],
+      "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.12.18.37.42,2026-12-12T18:37:42-03:00",
+      "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261212213133_Tormenta_Llanura_alertas_alertas_57.xml"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.24.59",
+      "tipo": "alerta",
+      "mensaje": "Actualización",
+      "enviado": "2026-12-12T18:25:24-03:00",
+      "enviado_canal": "2026-12-12T21:25:24-03:00",
+      "evento": "Tormentas",
+      "titular": "Tormentas",
+      "descripcion": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual.",
+      "severidad": "Moderada",
+      "certeza": "Probable",
+      "urgencia": "Inmediata",
+      "inicio": "2026-12-12T21:25:24-03:00",
+      "fin": "2026-12-13T08:59:59-03:00",
+      "alcance": "parte del partido",
+      "localidades": [
+        "Claraz",
+        "Juan N. Fernández",
+        "Nicanor Olivera",
+        "Ramón Santamarina"
+      ],
+      "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.12.18.37.42,2026-12-12T18:37:42-03:00",
+      "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261212213133_Tormenta_Llanura_alertas_alertas_59.xml"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.25.57",
+      "tipo": "alerta",
+      "mensaje": "Actualización",
+      "enviado": "2026-12-12T18:25:25-03:00",
+      "enviado_canal": "2026-12-12T21:25:25-03:00",
+      "evento": "Tormentas",
+      "titular": "Tormentas",
+      "descripcion": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual.",
+      "severidad": "Moderada",
+      "certeza": "Probable",
+      "urgencia": "Inmediata",
+      "inicio": "2026-12-12T21:25:25-03:00",
+      "fin": "2026-12-13T08:59:59-03:00",
+      "alcance": "parte del partido",
+      "localidades": [
+        "Energía",
+        "Necochea - Quequén"
+      ],
+      "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.12.18.37.43,2026-12-12T18:37:43-03:00",
+      "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261212213133_Tormenta_Patagonia_alertas_alertas_57.xml"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.25.59",
+      "tipo": "alerta",
+      "mensaje": "Actualización",
+      "enviado": "2026-12-12T18:25:25-03:00",
+      "enviado_canal": "2026-12-12T21:25:25-03:00",
+      "evento": "Tormentas",
+      "titular": "Tormentas",
+      "descripcion": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual.",
+      "severidad": "Moderada",
+      "certeza": "Probable",
+      "urgencia": "Inmediata",
+      "inicio": "2026-12-12T21:25:25-03:00",
+      "fin": "2026-12-13T08:59:59-03:00",
+      "alcance": "parte del partido",
+      "localidades": [
+        "Claraz",
+        "Juan N. Fernández",
+        "Nicanor Olivera",
+        "Ramón Santamarina"
+      ],
+      "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.12.18.37.43,2026-12-12T18:37:43-03:00",
+      "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261212213133_Tormenta_Patagonia_alertas_alertas_59.xml"
     }
   ],
   "en_canal": [
-    "urn:oid:2.49.0.1.32.0.2026.12.12.18.37.42.53",
-    "urn:oid:2.49.0.1.32.0.2026.12.12.18.37.42.54",
-    "urn:oid:2.49.0.1.32.0.2026.12.12.18.37.43.53",
-    "urn:oid:2.49.0.1.32.0.2026.12.12.18.37.43.54"
+    "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.24.57",
+    "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.24.59",
+    "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.25.57",
+    "urn:oid:2.49.0.1.32.0.2026.12.12.21.25.25.59"
   ],
   "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado."
 }
