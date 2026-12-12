@@ -1024,3 +1024,11 @@ Pedido de Sebastián (10/12/2026), después de revisar los enlaces que pasó: un
 
 Los otros enlaces que pasó Sebastián ese día, revisados: el detector de rayos de Homey usa la red comunitaria Blitzortung.org (según esa página, datos bajo CC BY-SA 4.0; la propia aplicación aclara que "no es un sistema de alerta de tormentas"; las condiciones de Blitzortung no se pudieron leer); la guía de Lightning Tracker es de una aplicación para Estados Unidos y menciona el detector de rayos de los satélites GOES (GLM) de la NOAA, una pista para una futura capa de rayos; la discusión https://github.com/weather-gov/api/discussions/714 no se pudo leer (el acceso a GitHub del entorno está limitado al repositorio del proyecto) y es de la API del servicio meteorológico de Estados Unidos.
 
+## 34. Observaciones del Observatorio · **Lectura propia, no es una fuente oficial** · portada, desde el 12/12/2026
+
+Decisión de Sebastián (12/12/2026): publicar en la portada, aparte de las alertas del SMN, lecturas propias del Observatorio (radar, cruce de datos), marcadas como no oficiales, con hora, fuente y vigencia corta. Archivo: `docs/datos/observaciones.json`; el sitio muestra cada una solo hasta su hora de vencimiento.
+
+| Fecha y hora | Observación | Fuente | Vigencia |
+|---|---|---|---|
+| 12/12/2026 17:12 | Lluvia sobre Orense, en avance hacia Necochea; tormenta eléctrica a unos 125 km | Lectura de Sebastián del radar de Alarma de Lluvia (datos de los radares del SMN), cruzada con otros datos (captura de la aplicación a las 17:12: "Tormenta más allá de 125 km", 0,0 mm y 23 °C en Necochea) | Hasta las 18:15 |
+
