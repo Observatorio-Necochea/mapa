@@ -6550,5 +6550,12 @@
   "canal_sin_mensajes": {
     "desde": "2026-12-15T07:10:31-03:00",
     "nota": "El canal del SMN no entregó ningún mensaje para el país en las lecturas desde esta hora. No quiere decir que no haya alertas: el SMN puede estar mostrándolas en su página sin publicarlas en el canal."
+  },
+  "sin_alertas_manual": {
+    "emision": "2026-12-15T06:09:00-03:00",
+    "cargado": "2026-12-15T13:22:56-03:00",
+    "vence": "2026-12-15T18:00:00-03:00",
+    "fuente": "Sitio del SMN, mapa de alertas (https://www.smn.gob.ar/alertas): \"Fecha de emisión: 15/12/2026 06:09h\", martes 15, todo el país en nivel verde. Captura que pasó Sebastián el 15/12/2026 a las 11:54.",
+    "nota": "Cargado a mano porque el canal de datos del SMN no entrega mensajes. Vale hasta la emisión siguiente (18 h); después el sitio vuelve a mostrar el estado del canal."
   }
 }

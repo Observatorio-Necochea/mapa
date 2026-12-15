@@ -236,6 +236,12 @@
   /* HTML del bloque completo: un desplegable cuyo resumen es el título y el tipo de alerta. En el celular
    * ("compacto") llega cerrado y se abre al tocarlo (pedido de Sebastián, 02/11/2026); en la computadora, abierto.
    * "conexion" es false cuando se muestra la copia guardada. */
+  /* Registro manual "sin alertas" (datos/alertas_smn.json, campo sin_alertas_manual): se usa mientras no venza. */
+  function sinAlertasManual(a, ahora) {
+    const m = a && a.sin_alertas_manual;
+    return !!(m && m.emision && m.vence && Date.parse(m.vence) > (ahora || Date.now()));
+  }
+
   function bloque(a, ahora, conexion, compacto) {
     const s = estado(a, ahora);
     let resumen, cuerpo;
@@ -259,6 +265,15 @@
           ", aunque el SMN renueva sus alertas a las 6 y a las 18: puede estar atrasado y haber cambios que todavía no llegaron. " +
           '<a href="' + PAGINA_SMN + '" target="_blank" rel="noopener">Alertas en smn.gob.ar</a>.</p>';
       }
+    } else if (sinAlertasManual(a, ahora)) {
+      // Sin alertas según el sitio del SMN, cargado a mano desde una captura de su página (pedido de Sebastián,
+      // 15/12/2026). Vale hasta la emisión siguiente ("vence"); después vuelve a mandar el estado del canal.
+      const m = a.sin_alertas_manual;
+      resumen = '<h2 class="alertas-titulo">Sin alertas vigentes del SMN para el partido</h2>' +
+        '<span class="alerta-dato">Según el sitio del SMN, emisión del ' + fechaHora(m.emision) + ". Datos extraídos a mano.</span>";
+      cuerpo = '<p class="alerta-dato">Según el sitio del Servicio Meteorológico Nacional, emisión del ' + fechaHora(m.emision) +
+        ", no hay alertas para el partido. Datos extraídos a mano. " +
+        '<a href="' + PAGINA_SMN + '" target="_blank" rel="noopener">Ver las alertas en smn.gob.ar</a>.</p>';
     } else if (a.canal_quieto && !a.canal_sin_mensajes) {
       // Canal quieto sin alertas para el partido: no se puede afirmar que no las haya. Mismo cartel que el del canal vacío.
       resumen = '<h2 class="alertas-titulo alertas-sin-publicar">' + MOTOSIERRA + "Alertas del SMN sin actualizar</h2>" +
