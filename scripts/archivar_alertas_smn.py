@@ -39,6 +39,14 @@ NOTA_EN_CANAL = ("Identificadores de los mensajes de este archivo que el canal d
                  "versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya "
                  "terminado.")
 ESPERA_CANAL = 60  # segundos entre una lectura fallida y la siguiente
+# Canal quieto (pedido de Sebastián, 15/12/2026): el 12/12/2026 el canal siguió publicando los mensajes del 11/12 a la
+# mañana cuando el SMN ya había emitido otros (ver DATOS.md). El SMN renueva sus alertas todos los días a las 6 y a las
+# 18, y fuera de hora si hace falta (Chequeado, 07/03/2025, con información del SMN); en el archivo hay emisiones de la
+# tarde de hasta las 21:46 (04/12/2026). Entre una ronda temprana (6:00) y una tardía (21:46) pasan casi 16 horas: si el
+# mensaje más nuevo del canal, para todo el país, tiene más que eso, el canal se da por quieto.
+# Que cada ronda deje al menos un mensaje nuevo en el canal se infiere, no está comprobado: por eso el sitio dice que
+# el canal "puede estar atrasado" y no que lo esté.
+CANAL_QUIETO = dt.timedelta(hours=16)
 NS = {"cap": "urn:oasis:names:tc:emergency:cap:1.2"}
 SEVERIDAD = {"Minor": "Menor", "Moderate": "Moderada", "Severe": "Severa", "Extreme": "Extrema", "Unknown": "Desconocida"}
 CERTEZA = {"Observed": "Observado", "Likely": "Probable", "Possible": "Posible", "Unlikely": "Poco probable",
@@ -94,6 +102,29 @@ def hora_de_emision(sent):
         return sent, None
     corregida = t.replace(tzinfo=dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=-3)))
     return corregida.isoformat(), sent
+
+
+def mensaje_mas_nuevo(envios, alertas):
+    """Hora de emisión del mensaje más nuevo del canal (datetime con zona), o None.
+
+    hora_de_emision() solo corrige un mensaje que llega en el futuro, es decir, uno de menos de tres horas: un mensaje
+    viejo con la hora de Greenwich marcada como de la Argentina parece tres horas más nuevo de lo que es. Si el último
+    mensaje del canal que se archivó vino con la hora corrida ("enviado_canal"), se da por hecho que el SMN la sigue
+    corriendo y se leen igual los mensajes viejos; si el SMN la arregla, el próximo mensaje archivado vendrá sin
+    "enviado_canal" y se dejan de leer así.
+    """
+    del_canal = [a for a in alertas if not a.get("carga_manual") and a.get("enviado")]
+    greenwich = bool(del_canal) and "enviado_canal" in max(del_canal, key=lambda a: a["enviado"])
+    mas_nuevo = None
+    for sent in envios:
+        corregida, original = hora_de_emision(sent)
+        try:
+            t = dt.datetime.fromisoformat(a_hora_argentina(sent) if greenwich and not original else corregida)
+        except ValueError:
+            continue
+        if t.tzinfo and (mas_nuevo is None or t > mas_nuevo):
+            mas_nuevo = t
+    return mas_nuevo
 
 
 def a_hora_argentina(valor):
@@ -171,6 +202,7 @@ def main():
     # Mensajes del archivo que el canal sigue publicando ("en_canal"): de ahí salen las alertas vigentes del sitio. Si un mensaje conocido no se puede leer esta vez, cuenta igual: su enlace sigue en el canal.
     por_url = {a["url"]: a["id"] for a in archivo["alertas"]}
     en_canal = set()
+    envios = []  # hora de emisión ("sent") de cada mensaje del canal, para todo el país
     nuevas, errores = 0, 0
     for url in enlaces:
         time.sleep(0.5)
@@ -182,6 +214,8 @@ def main():
             if url in por_url:
                 en_canal.add(por_url[url])
             continue
+        if texto(alerta, "sent"):
+            envios.append(texto(alerta, "sent"))
         identificador = texto(alerta, "identifier")
         if not identificador:
             continue
@@ -259,11 +293,31 @@ def main():
                     "decir que no haya alertas: el SMN puede estar mostrándolas en su página sin publicarlas en el canal.",
         }
     cambio_estado = archivo.get("canal_sin_mensajes") != estado_previo
+    # Canal quieto (ver CANAL_QUIETO): entrega mensajes, pero el más nuevo es viejo. Se anota la hora de ese mensaje, que
+    # no cambia mientras el canal siga quieto, así que no genera un commit por corrida. Si el canal está vacío, vale
+    # "canal_sin_mensajes"; si no se pudo leer ningún mensaje, no se sabe y queda como estaba.
+    quieto_previo = archivo.get("canal_quieto")
+    ultimo_mensaje = mensaje_mas_nuevo(envios, archivo["alertas"])
+    if not enlaces:
+        archivo.pop("canal_quieto", None)
+    elif ultimo_mensaje:
+        if ahora - ultimo_mensaje > CANAL_QUIETO:
+            hora = ultimo_mensaje.astimezone(dt.timezone(dt.timedelta(hours=-3))).replace(microsecond=0).isoformat()
+            archivo["canal_quieto"] = {
+                "ultimo_mensaje": hora,
+                "nota": "El canal del SMN entrega mensajes, pero el más nuevo para todo el país se emitió a esta hora. El "
+                        "SMN renueva sus alertas a las 6 y a las 18: el canal puede estar atrasado respecto de su página.",
+            }
+        else:
+            archivo.pop("canal_quieto", None)
+    cambio_estado = cambio_estado or archivo.get("canal_quieto") != quieto_previo
     if nuevas or cambio_canal or cambio_estado or not ARCHIVO.exists():
         escribir_json(ARCHIVO, archivo)
     print(f"Canal del SMN: {len(enlaces)} alertas y avisos publicados; {nuevas} nuevas para el partido; "
           f"{len(en_canal)} del partido siguen en el canal; {len(archivo['alertas'])} en el archivo desde {archivo['desde']}."
-          + (f" {errores} no se pudieron leer." if errores else ""))
+          + (f" {errores} no se pudieron leer." if errores else "")
+          + (f" Mensaje más nuevo del canal: {ultimo_mensaje.isoformat()}." if ultimo_mensaje else "")
+          + (" Canal quieto." if archivo.get("canal_quieto") else ""))
     return 0
 
 
