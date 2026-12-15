@@ -1660,6 +1660,114 @@
           "Fuente propia: cada colaborador acepta publicar su registro bajo CC BY 4.0 en el formulario; solo se publican los registros aprobados tras revisar la nota de origen."
         ]
       }
+    },
+    {
+      "organismo": "Municipalidad de Necochea (Dirección de Relaciones con la Comunidad y DDHH, Área GIS)",
+      "url_fuente": "https://necochea.gov.ar/mapas-utiles/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM (exportación KML)",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "grupo": "referencia",
+      "activa_al_inicio": false,
+      "mapas": [
+        "playa"
+      ],
+      "cita": "Municipalidad de Necochea, Dirección de Relaciones con la Comunidad y DDHH (Área GIS), mapa de la zona de playa publicado en Mapas Útiles, carpetas \"Circulación zona costera\" y \"Sentido circulación\".",
+      "formato": "GeoJSON armado a mano a partir de la exportación KML del mapa municipal (leída el 15/12/2026): coordenadas tal como vienen, sin redibujar",
+      "id": "circulacion_costera",
+      "nombre": "Circulación vehicular en la costa",
+      "archivo": "circulacion_costera.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#0288d1",
+        "grosor": 3.5,
+        "campo_color": "sentido",
+        "trazo_por_color": true,
+        "colores": {
+          "Hacia el oeste": "#ff5252",
+          "Hacia el este": "#673ab7",
+          "Hacia el norte": "#0288d1",
+          "Hacia el sur": "#e6b800"
+        }
+      },
+      "que_representa": "El sentido de circulación de los vehículos en la zona costera del oeste, de Miguel Lillo a la calle 209: los recorridos de acceso (avenida 2) y de retorno (avenida 10), las calles que suben o bajan hacia la playa y las flechas del mapa municipal que marcan el sentido.",
+      "que_no_representa": "No indica velocidades, horarios ni cortes de tránsito, que pueden cambiar en la temporada. No cubre el resto de la costa.",
+      "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 10 tramos y 10 flechas. Las flechas son dibujos del mapa, no señales ubicadas en la calle.",
+      "estado": "verificada",
+      "elementos": 20,
+      "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026.",
+      "procesado": "2026-12-15T16:30:00+00:00",
+      "por_tipo": {
+        "Hacia el oeste": 4,
+        "Hacia el este": 3,
+        "Hacia el norte": 11,
+        "Hacia el sur": 2
+      },
+      "verificacion": {
+        "fecha": "2026-12-15",
+        "controles": [
+          "20 elementos, todos dentro de la caja del partido.",
+          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
+          "Coordenadas copiadas de la exportación KML y controladas con una suma de verificación (10047 caracteres)."
+        ]
+      },
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
+      }
+    },
+    {
+      "organismo": "Municipalidad de Necochea (Dirección de Relaciones con la Comunidad y DDHH, Área GIS)",
+      "url_fuente": "https://necochea.gov.ar/mapas-utiles/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM (exportación KML)",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "grupo": "referencia",
+      "activa_al_inicio": false,
+      "mapas": [
+        "playa"
+      ],
+      "cita": "Municipalidad de Necochea, Dirección de Relaciones con la Comunidad y DDHH (Área GIS), mapa de la zona de playa publicado en Mapas Útiles, carpeta \"Bajadas 4 x 4\".",
+      "formato": "GeoJSON armado a mano a partir de la exportación KML del mapa municipal (leída el 15/12/2026): coordenadas tal como vienen, sin redibujar; no se copian las fotos que el KML referencia",
+      "id": "bajadas_4x4",
+      "nombre": "Bajadas 4x4 y zonas vehiculares",
+      "archivo": "bajadas_4x4.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#555555",
+        "campo_color": "tipo",
+        "colores": {
+          "Zona vehicular": "#7cb342",
+          "Bajada y subida": "#f9a825",
+          "Bajada": "#0f9d58",
+          "Subida": "#880e4f"
+        }
+      },
+      "que_representa": "Las bajadas y subidas de vehículos a la playa y las dos zonas de la arena donde se permite circular en vehículo (Puerto y Muelle-Kabril), según el mapa municipal.",
+      "que_no_representa": "No dice en qué horario se puede bajar ni si una bajada está habilitada hoy. Fuera de estas zonas, la circulación en la playa no está marcada en el mapa.",
+      "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 8 polígonos. Los límites son los que dibujó el municipio, a la escala de su mapa.",
+      "estado": "verificada",
+      "elementos": 8,
+      "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026.",
+      "procesado": "2026-12-15T16:30:00+00:00",
+      "por_tipo": {
+        "Zona vehicular": 2,
+        "Bajada y subida": 4,
+        "Bajada": 1,
+        "Subida": 1
+      },
+      "verificacion": {
+        "fecha": "2026-12-15",
+        "controles": [
+          "8 elementos, todos dentro de la caja del partido.",
+          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
+          "Coordenadas copiadas de la exportación KML y controladas con una suma de verificación (10047 caracteres)."
+        ]
+      },
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
+      }
     }
   ],
   "grupos_playa": [

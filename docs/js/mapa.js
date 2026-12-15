@@ -387,6 +387,24 @@
     );
   }
 
+  // Circulación vehicular en la costa y bajadas 4x4: polígonos y líneas del mapa municipal de la zona de playa
+  // (pedido de Sebastián, 15/12/2026).
+  function popupCirculacion(p) {
+    return (
+      "<h3>" + esc(p.calle || "Sentido de circulación") + "</h3>" +
+      "<table><tr><td>Sentido de circulación</td><td>" + esc(p.sentido) + "</td></tr></table>" +
+      '<p class="nota">Fuente: ' + enlace("https://necochea.gov.ar/mapas-utiles/", "Municipalidad de Necochea, Mapas Útiles") + ".</p>"
+    );
+  }
+
+  function popupBajada(p) {
+    return (
+      "<h3>" + esc(p.nombre) + "</h3>" +
+      "<table><tr><td>Tipo</td><td>" + esc(p.tipo) + "</td></tr></table>" +
+      '<p class="nota">Fuente: ' + enlace("https://necochea.gov.ar/mapas-utiles/", "Municipalidad de Necochea, Mapas Útiles") + ".</p>"
+    );
+  }
+
   function popupRefugio(p) {
     return (
       "<h3>" + esc(p.nombre || p.tipo) + "</h3>" +
@@ -607,8 +625,10 @@
       // Los puntos ya tienen su estilo en pointToLayer; devolver algo acá lo pisaría.
       if (tipo === "Point" || tipo === "MultiPoint") return {};
       const esArea = tipo === "Polygon" || tipo === "MultiPolygon";
+      // Con "trazo_por_color", el trazo también toma el color de su categoría (circulación costera: uno por sentido).
+      const colorPropio = e.trazo_por_color && e.colores && e.colores[feature.properties[e.campo_color]];
       return {
-        color: e.color,
+        color: colorPropio || e.color,
         weight: capa.id === "limite" ? 2.5 : e.grosor || (esArea ? 1 : 1.8),
         // Trazo por tipo (red hídrica de la cuenca: perenne, intermitente, zanja). En media tensión,
         // los tipos que no están en la lista se agrupan en aéreo o subterráneo.
@@ -705,6 +725,8 @@
           if (capa.id === "organismos") return popupOrganismo(f.properties);
           if (capa.id === "refugios") return popupRefugio(f.properties);
           if (capa.id === "servicios_playa") return popupPlaya(f.properties);
+          if (capa.id === "circulacion_costera") return popupCirculacion(f.properties);
+          if (capa.id === "bajadas_4x4") return popupBajada(f.properties);
           if (capa.id === "portuaria_zonificacion") return popupZona(f.properties);
           if (capa.id === "agua_pozos_bombeo") return popupAgua(f.properties);
           if (capa.id === "red_asistencia") return popupAsistencia(f.properties);

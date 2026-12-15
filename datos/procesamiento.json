@@ -922,5 +922,29 @@
     },
     "png_bytes": 109329,
     "fecha_datos": "Global Surface Water 1.5 del JRC: imágenes Landsat de 1984 a 2024 (publicado el 01/07/2026)."
+  },
+  "circulacion_costera": {
+    "procesado": "2026-12-15T16:30:00+00:00",
+    "archivo_crudo": "exportación KML del mapa municipal, leída el 15/12/2026 en el navegador de Sebastián (el entorno no llega a google.com)",
+    "elementos": 20,
+    "por_tipo": {
+      "Hacia el oeste": 4,
+      "Hacia el este": 3,
+      "Hacia el norte": 11,
+      "Hacia el sur": 2
+    },
+    "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026."
+  },
+  "bajadas_4x4": {
+    "procesado": "2026-12-15T16:30:00+00:00",
+    "archivo_crudo": "exportación KML del mapa municipal, leída el 15/12/2026 en el navegador de Sebastián (el entorno no llega a google.com)",
+    "elementos": 8,
+    "por_tipo": {
+      "Zona vehicular": 2,
+      "Bajada y subida": 4,
+      "Bajada": 1,
+      "Subida": 1
+    },
+    "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026."
   }
 }
