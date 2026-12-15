@@ -372,8 +372,9 @@
       (p.nota ? '<p class="nota">' + conEnlaces(p.nota) + "</p>" : "") +
       '<p class="nota">' + esc(p.vigencia) + (p.url_vigencia ? " " + enlace(p.url_vigencia, "Ver la nota") + "." : "") + "</p>" +
       '<p class="nota">Ubicación: ' + esc(p.origen) + "</p>" +
+      // ref es un elemento de OpenStreetMap o una lista de dos, cuando el punto va entre dos balnearios.
       (p.ref
-        ? '<p class="nota">Fuente: ' + enlace("https://www.openstreetmap.org/" + p.ref, "OpenStreetMap, " + p.ref) + " (ODbL).</p>"
+        ? '<p class="nota">Fuente: OpenStreetMap, ' + [].concat(p.ref).map(function (r) { return enlace("https://www.openstreetmap.org/" + r, r); }).join(" y ") + " (ODbL).</p>"
         : '<p class="nota">Fuente: ' + enlace("https://necochea.gov.ar/mapas-utiles/", "Municipalidad de Necochea, Mapas Útiles") + ".</p>")
     );
   }

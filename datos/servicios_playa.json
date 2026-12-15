@@ -79,6 +79,7 @@
     {"nombre": "Guardavidas Puesto 87", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS PUESTO 87", 28], "vigencia": "guardavidas_2627"},
     {"nombre": "Guardavidas Puesto 91", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS PUESTO 91", 29], "vigencia": "guardavidas_2627"},
     {"nombre": "Guardavidas Ex ACA", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS PUESTO EX ACA", 30], "vigencia": "guardavidas_2627"},
+    {"nombre": "Guardavidas Zeus/Sahara", "tipo": "Guardavidas", "temporada": "verano", "osm_entre": ["way/1547343590", "way/1547343591"], "vigencia": "guardavidas_2627", "origen": "Entre los balnearios Zeus y Sáhara de OpenStreetMap, sobre la arena: punto medio entre los vértices más cercanos de los dos predios. La nota municipal lo llama \"Zeus/Sahara\" y no dice dónde está la torre.", "nota": "La nota del 26/11/2026 lo suma a los puestos municipales; no estaba en el mapa de 2023."},
     {"nombre": "Guardavidas Neptuno", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS PUESTO NEPTUNO", 31], "vigencia": "guardavidas_2627"},
     {"nombre": "Guardavidas Letras de Necochea", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS PUESTO NECO", 40], "vigencia": "guardavidas_2627", "nota": "En el mapa municipal de 2023 figura como \"Puesto Neco\"; está junto al cartel con el nombre de la ciudad."},
     {"nombre": "Guardavidas Sotavento", "tipo": "Guardavidas", "temporada": "verano", "kml": ["GUARDAVIDAS SOTAVENTO", 32], "vigencia": "guardavidas_2627"},
