@@ -95,6 +95,23 @@ button.suave { background: transparent; color: var(--ink); }
 .pista span.rosa { background: var(--pink); }
 .fila.activa button { font-weight: 700; text-decoration: underline var(--pink) 3px; }
 .fila b { text-align: end; font-variant-numeric: tabular-nums; }
+/* Torta (anillo) del reparto por partido: pocas porciones, cada una filtra al tocarla. */
+.torta { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.torta svg { width: 150px; height: 150px; display: block; }
+.torta circle.tajada { fill: none; stroke-width: 26; cursor: pointer; pointer-events: stroke; transition: opacity 0.2s ease; }
+.torta .t0 { stroke: var(--ink); } .torta .t1 { stroke: var(--soft); } .torta .t2 { stroke: var(--line); } .torta .t3 { stroke: var(--ice); }
+.torta .apagada { opacity: 0.3; }
+.torta text { fill: var(--ink); font-family: "Josefin Sans", system-ui, sans-serif; font-weight: 700; text-anchor: middle; }
+.torta ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.torta li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.torta li i { width: 14px; height: 14px; border-radius: 3px; display: block; }
+.torta li .t0 { background: var(--ink); } .torta li .t1 { background: var(--soft); } .torta li .t2 { background: var(--line); } .torta li .t3 { background: var(--ice); border: 1px solid var(--line); }
+.torta li button { all: unset; cursor: pointer; line-height: 1.25; }
+.torta li button:hover, .torta li button:focus-visible { color: var(--pink-texto); text-decoration: underline; }
+.torta li button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.torta li.activa button { font-weight: 700; text-decoration: underline var(--pink) 3px; }
+.torta li b { font-variant-numeric: tabular-nums; }
+.torta li small { color: var(--soft); font-weight: 400; }
 .mas { margin-top: 12px; width: auto; min-height: 40px; }
 .indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
 .ind { border-top: 3px solid var(--ink); padding-top: 10px; }
@@ -150,6 +167,8 @@ button.suave { background: transparent; color: var(--ink); }
   .hecho { grid-template-columns: minmax(0, 1fr); }
   .fila { grid-template-columns: minmax(0, 1fr) 2.6em; }
   .fila .pista { grid-column: 1 / -1; grid-row: 2; }
+  .torta { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .torta ul { width: 100%; }
   .columnas { height: 190px; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

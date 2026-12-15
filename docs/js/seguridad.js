@@ -51,6 +51,27 @@
     }).join("") : '<p class="nota">Sin datos con estos filtros.</p>';
   }
 
+  // Torta (anillo) para repartos de pocas porciones. Cada porción y cada rótulo filtran al tocarlos.
+  function torta(id, pares, filtro) {
+    const total = pares.reduce((t, p) => t + p[1], 0);
+    const activo = estado()[filtro];
+    const r = 50, c = 2 * Math.PI * r;
+    let acum = 0;
+    const tajadas = pares.map(([k, n], i) => {
+      const largo = total ? n / total * c : 0;
+      const t = `<circle class="tajada t${i % 4}${activo && activo !== k ? " apagada" : ""}" cx="75" cy="75" r="${r}" data-f="${filtro}" data-v="${esc(k)}"
+        stroke-dasharray="${largo.toFixed(2)} ${(c - largo).toFixed(2)}" stroke-dashoffset="${(-acum).toFixed(2)}" transform="rotate(-90 75 75)"><title>${esc(`${k}: ${n} (${total ? Math.round(n / total * 100) : 0}%)`)}</title></circle>`;
+      acum += largo;
+      return t;
+    }).join("");
+    $(id).innerHTML = total ? `<svg viewBox="0 0 150 150" role="img" aria-label="${esc(pares.map(([k, n]) => `${k} ${n}`).join(", "))}">${tajadas}
+        <text x="75" y="80" font-size="24">${total}</text><text x="75" y="98" font-size="11" style="font-weight:600">hechos</text></svg>
+      <ul>${pares.map(([k, n], i) => `<li${activo === k ? ' class="activa"' : ""}><i class="t${i % 4}" aria-hidden="true"></i>
+        <button type="button" data-f="${filtro}" data-v="${esc(k)}" aria-pressed="${activo === k}" title="Tocá para filtrar">${esc(k)}</button>
+        <b>${n} <small>${Math.round(n / total * 100)}%</small></b></li>`).join("")}</ul>`
+      : '<p class="nota">Sin datos con estos filtros.</p>';
+  }
+
   function graficoMeses(e) {
     const hs = D.hechos.filter((h) => coincide(h, e, "mes"));
     const meses = D.periodo.meses;
@@ -184,7 +205,7 @@
     $("g-categoria-mas").hidden = cats.length <= CATEGORIAS_VISIBLES;
     $("g-categoria-mas").textContent = todasCategorias ? "Ver solo las más frecuentes" : `Ver las ${cats.length} categorías`;
     const porPartido = D.hechos.filter((h) => coincide(h, e, "partido"));
-    barras("g-partido", contar(porPartido, (h) => h.partido), "partido", gravesPor(porPartido, (h) => h.partido));
+    torta("g-partido", contar(porPartido, (h) => h.partido), "partido");
     barras("g-modalidad", contar(hs, (h) => h.modalidad).filter(([k]) => k !== "Sin dato").slice(0, 8), null, gravesPor(hs, (h) => h.modalidad));
 
     const dicenRobo = hs.filter((h) => h.robo_prensa === "Sí" || h.robo_prensa === "No");
@@ -247,7 +268,7 @@
     document.addEventListener("click", (ev) => {
       const e = ev.target.closest("button[data-enlace]");
       if (e) { abrir(e.dataset.enlace); return; }
-      const b = ev.target.closest("button[data-f]");
+      const b = ev.target.closest("[data-f]");
       if (!b) return;
       const sel = $("f-" + b.dataset.f);
       sel.value = sel.value === b.dataset.v ? "" : b.dataset.v;
