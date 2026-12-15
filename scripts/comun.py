@@ -21,7 +21,7 @@ SITIO_DATOS = RAIZ / "docs" / "datos"
 FUENTES = RAIZ / "datos" / "fuentes.json"
 REGISTRO = RAIZ / "datos" / "registro_descargas.json"
 
-AGENTE = "mapa-riesgos-necochea/1.0 (+https://github.com/jsbertole-ai/mapa-riesgos-necochea)"
+AGENTE = "mapa-riesgos-necochea/1.0 (+https://github.com/Observatorio-Necochea/mapa)"
 
 # Etiquetas de OpenStreetMap que nunca entran al mapa (ver DATOS.md, sección 4).
 EXCLUSIONES_OSM = {

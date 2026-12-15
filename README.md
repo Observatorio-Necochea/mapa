@@ -4,7 +4,7 @@ Mapa interactivo para la gestión del riesgo en el partido de Necochea (provinci
 
 Proyecto de Juan Sebastián Bértole, estudiante del [Instituto Universitario Vucetich](https://iuv.edu.ar/index.html).
 
-Una vez publicado, el sitio queda en https://jsbertole-ai.github.io/mapa-riesgos-necochea/
+Una vez publicado, el sitio queda en https://observatorio-necochea.github.io/mapa/
 
 ## Qué hay en el repositorio
 
@@ -43,7 +43,7 @@ GitHub Pages publica desde una rama y una carpeta. Este sitio está en la carpet
 3. En la barra lateral, sección "Code, planning, and automation", elegí **Pages**.
 4. En "Build and deployment", en "Source", elegí **Deploy from a branch**.
 5. En el selector de rama elegí `main` y en el de carpeta, `/docs`. Tocá **Save**.
-6. A los pocos minutos el sitio aparece en https://jsbertole-ai.github.io/mapa-riesgos-necochea/ y se vuelve a publicar solo cada vez que se sube un cambio a `main`.
+6. A los pocos minutos el sitio aparece en https://observatorio-necochea.github.io/mapa/ y se vuelve a publicar solo cada vez que se sube un cambio a `main`.
 
 Con una cuenta gratuita, GitHub Pages funciona solo si el repositorio es público (este lo es). Fuente: documentación de GitHub, "Configuring a publishing source for your GitHub Pages site", consultada el 26/09/2026.
 
