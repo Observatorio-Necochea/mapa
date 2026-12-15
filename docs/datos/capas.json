@@ -67,6 +67,14 @@
           "1 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "referencia",
+        "activa_al_inicio": true
       }
     },
     {
@@ -543,6 +551,14 @@
           "47 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "verde",
+        "activa_al_inicio": false
       }
     },
     {
@@ -1161,7 +1177,33 @@
           "22 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": true
       }
+    },
+    {
+      "id": "postas_sanitarias_verano",
+      "grupo": "expuestos",
+      "nombre": "Postas sanitarias de verano 2026-2027",
+      "archivo": null,
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": false
+      },
+      "motivo_pendiente": "La Municipalidad de Necochea todavía no informó las postas sanitarias de la temporada 2026-2027 (búsqueda del 15/12/2026 en necochea.gov.ar y medios locales). Las del verano pasado (avenida 2 y 87, playa de Quequén en la escollera y Villa Zabala; notas del 14/01/2026 y del 12/02/2026) no se muestran como si fueran de esta temporada. El año pasado se anunciaron a mediados de enero.",
+      "que_representa": "Las postas de salud que la Municipalidad abre en la costa durante el verano (enfermería y ambulancia).",
+      "que_no_representa": "No reemplaza a la guardia de un hospital. Ante una emergencia, 107.",
+      "url_fuente": "https://necochea.gov.ar/postas-sanitarias-de-verano-la-municipalidad-refuerza-la-atencion-con-cobertura-de-8-a-20/",
+      "estado": "sin_fuente"
     },
     {
       "organismo": "Municipalidad de Necochea, Obras Sanitarias",
@@ -1436,6 +1478,14 @@
           "Licencia confirmada en https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias (leída el 2026-10-07).",
           "Licencia confirmada en https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias-de-la-mujer (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "respuesta",
+        "activa_al_inicio": false
       }
     },
     {
@@ -1564,6 +1614,19 @@
           "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": true,
+        "filtro": "temporada_2627",
+        "nombre": "Guardavidas, temporada 2026-2027",
+        "elementos": 29,
+        "por_tipo": {
+          "Guardavidas": 29
+        }
       }
     },
     {
@@ -1597,6 +1660,28 @@
           "Fuente propia: cada colaborador acepta publicar su registro bajo CC BY 4.0 en el formulario; solo se publican los registros aprobados tras revisar la nota de origen."
         ]
       }
+    }
+  ],
+  "grupos_playa": [
+    {
+      "id": "playa",
+      "nombre": "En la playa"
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud"
+    },
+    {
+      "id": "respuesta",
+      "nombre": "Organismos de respuesta"
+    },
+    {
+      "id": "verde",
+      "nombre": "Forestaciones y bosques"
+    },
+    {
+      "id": "referencia",
+      "nombre": "Referencia"
     }
   ]
 }

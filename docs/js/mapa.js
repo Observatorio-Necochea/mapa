@@ -140,13 +140,21 @@
     { grupo: "portuaria", nombre: "Puerto e industria", icono: "factory", capas: ["sustancias_peligrosas", "envases_fitosanitarios", "puerto_navegacion", "gasoductos"] },
     { grupo: "expuestos", nombre: "Expuestos", icono: "building-2", capas: ["educacion", "salud", "agua_pozos_bombeo", "antenas"] },
     { grupo: "vulnerabilidad", nombre: "Vulnerabilidad", icono: "users", capas: ["vulnerabilidad_radios", "barrios_populares"] },
-    { grupo: "respuesta", nombre: "Respuesta", icono: "shield-plus", capas: ["organismos", "refugios", "red_asistencia", "servicios_playa"] },
+    { grupo: "respuesta", nombre: "Respuesta", icono: "shield-plus", capas: ["organismos", "refugios", "red_asistencia"] },
     { grupo: "inventario", nombre: "Eventos registrados", icono: "history", capas: ["inventario_local"] },
   ];
 
-  const estado = { capas: {}, datos: {}, capasLeaflet: {}, anios: null };
+  // Dos mapas con el mismo código (pedido de Sebastián, 15/12/2026): el de gestión del riesgo (mapa.html) y el de
+  // servicios de playa (playa.html, con <body data-mapa="playa">). Cada capa dice en capas.json en qué mapa va
+  // ("mapas"; sin ese campo, solo en el de riesgo) y, para el de playa, su grupo, si arranca prendida y, si hace
+  // falta, qué elementos muestra ("playa"). Así un cambio en salud u organismos aparece en los dos.
+  const MODO = document.body.dataset.mapa === "playa" ? "playa" : "riesgo";
+  // Mapa de playa: arranca sobre la costa de Necochea y Quequén y se encuadra con los puestos de guardavidas.
+  const VISTA = MODO === "playa" ? { centro: [-38.578, -58.715], zoom: 13 } : VISTA_INICIAL;
 
-  const mapa = L.map("mapa", { preferCanvas: true, zoomSnap: 0.5 }).setView(VISTA_INICIAL.centro, VISTA_INICIAL.zoom);
+  const estado = { capas: {}, datos: {}, capasLeaflet: {}, anios: null, encuadrado: MODO === "playa" };
+
+  const mapa = L.map("mapa", { preferCanvas: true, zoomSnap: 0.5 }).setView(VISTA.centro, VISTA.zoom);
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -623,6 +631,13 @@
     };
   }
 
+  // En el mapa de playa, una capa puede mostrar solo los elementos marcados con un campo (playa.filtro).
+  function filtroPlaya(capa) {
+    const campo = MODO === "playa" && (capa.playa || {}).filtro;
+    if (!campo) return null;
+    return function (f) { return f.properties[campo] === true; };
+  }
+
   function crearCapaLeaflet(capa, datos) {
     const e = capa.estilo || {};
     // Capa de imagen: un PNG ya reproyectado a la proyección del mapa, con sus límites en un JSON.
@@ -652,7 +667,7 @@
     }
     return L.geoJSON(datos, {
       style: estiloDe(capa),
-      filter: filtroAnios(capa),
+      filter: filtroAnios(capa) || filtroPlaya(capa),
       interactive: capa.id !== "limite",
       attribution: capa.id.startsWith("incendios_") ? 'Focos de calor: <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a>'
         : esIgn(capa) ? ATRIBUCION_IGN
@@ -739,6 +754,10 @@
     if (capa.id === "limite" && !estado.encuadrado) {
       mapa.fitBounds(nueva.getBounds(), { padding: [16, 16] });
       estado.encuadrado = true;
+    }
+    if (MODO === "playa" && capa.id === "servicios_playa" && !estado.encuadradoPlaya && nueva.getLayers().length) {
+      mapa.fitBounds(nueva.getBounds(), { padding: [24, 24], maxZoom: 14 });
+      estado.encuadradoPlaya = true;
     }
     // Capas que exceden el partido (la cuenca del Quequén): al activarlas, el mapa se aleja para mostrarlas enteras.
     if ((capa.estilo || {}).encuadrar) mapa.fitBounds(nueva.getBounds(), { padding: [16, 16] });
@@ -908,8 +927,31 @@
     const registro = await r.json();
     const lista = document.getElementById("lista-capas");
     lista.innerHTML = "";
-    registro.grupos.forEach(function (g) {
-      const capas = registro.capas.filter(function (c) { return c.grupo === g.id; });
+    const delMapa = registro.capas.filter(function (c) { return (c.mapas || ["riesgo"]).indexOf(MODO) >= 0; });
+    if (MODO === "playa") {
+      // El grupo (y el color de las marcas) sigue siendo el del mapa de riesgo; en el panel, cada capa va en su
+      // grupo de playa, con su nombre, su cantidad y la capa prendida o apagada según el mapa de playa.
+      delMapa.forEach(function (c) {
+        const p = c.playa || {};
+        c.grupoPanel = p.grupo;
+        c.activa_al_inicio = !!p.activa_al_inicio;
+        if (p.nombre) c.nombre = p.nombre;
+        if (p.elementos != null) {
+          c.elementos = p.elementos;
+          c.por_tipo = p.por_tipo;
+          // La leyenda muestra solo los tipos que hay en el mapa de playa.
+          const colores = (c.estilo || {}).colores;
+          if (colores) {
+            const quedan = {};
+            Object.keys(colores).forEach(function (k) { if ((p.por_tipo || {})[k]) quedan[k] = colores[k]; });
+            c.estilo = Object.assign({}, c.estilo, { colores: quedan });
+          }
+        }
+      });
+    }
+    const grupos = MODO === "playa" ? registro.grupos_playa || [] : registro.grupos;
+    grupos.forEach(function (g) {
+      const capas = delMapa.filter(function (c) { return (MODO === "playa" ? c.grupoPanel : c.grupo) === g.id; });
       if (!capas.length) return;
       const sec = document.createElement("section");
       sec.className = "grupo";
@@ -927,7 +969,7 @@
     Object.values(estado.capas).forEach(function (c) {
       if (c.estado === "verificada" && c.activa_al_inicio) mostrar(c, true).catch(avisarError);
     });
-    armarBotones();
+    if (MODO === "riesgo") armarBotones();
   }
 
   // ---------- Botones por grupo ----------
