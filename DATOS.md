@@ -1056,10 +1056,10 @@ Decisión de Sebastián (15/12/2026): una segunda herramienta, aparte del mapa d
 
 **Postas sanitarias 2026-2027.** Búsqueda del 15/12/2026 en el sitio municipal y en la prensa local: sin anuncio todavía. El año pasado se anunciaron a mediados de enero. Cuando aparezca la nota, se cargan desde ella.
 
-**Pronóstico de playa.** Fuente: canal de WhatsApp "Reporte de playa 🏖️" (https://whatsapp.com/channel/0029VaFebnbHltYFwqmEfy1g), de un guardavidas que trabaja a diario en la playa; Sebastián lo recibe cada mañana y dice que su información puede usarse citando el canal. No es una fuente oficial ni el pronóstico del SMN. Formato: texto del día, tabla de marea (tres horarios) y "ESTADO DE PLAYA" con un emoji. Archivo: `docs/datos/pronostico_playa.json`, con la fecha del día; el texto se copia sin cambios. El sitio compara esa fecha con la de hoy en Necochea y, si no coincide, lo dice ("no es el de hoy"). El entorno no puede leer el canal: cada pronóstico llega por Sebastián.
+**Pronóstico de playa.** Fuente: canal de WhatsApp "Reporte de playa 🏖️" (https://whatsapp.com/channel/0029VaFebnbHltYFwqmEfy1g), de un guardavidas que trabaja a diario en la playa; Sebastián lo recibe cada mañana y dice que su información puede usarse citando el canal. No es una fuente oficial ni el pronóstico del SMN. Formato: texto del día, tabla de marea (tres horarios) y "ESTADO DE PLAYA" con un emoji. Archivo: `docs/datos/pronostico_playa.json`, con la fecha del día; el texto se carga a mano y se corrige la ortografía al cargar, sin cambiar el contenido (pedido de Sebastián, 15/12/2026: "el aviso no puede tener faltas de ortografía"). En el recuadro, la nota dice solo "Fuente: [canal]. Datos extraídos a mano." El sitio compara esa fecha con la de hoy en Necochea y, si no coincide, lo dice ("no es el de hoy"). El entorno no puede leer el canal: cada pronóstico llega por Sebastián.
 
 | Fecha | Cargado desde |
 |---|---|
-| 15/12/2026 | Texto que pasó Sebastián en el hilo del 15/12/2026 |
+| 15/12/2026 | Texto que pasó Sebastián en el hilo del 15/12/2026; ortografía corregida el mismo día ("ira", "dia" dos veces, "estara") |
 
 **Números de emergencia del panel.** 107, 911 y 106 (emergencia náutica, Prefectura Naval), según https://www.argentina.gob.ar/tema/emergencias (consultado el 15/12/2026).

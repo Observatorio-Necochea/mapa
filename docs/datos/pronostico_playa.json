@@ -1,12 +1,12 @@
 {
-  "nota": "Pronóstico de playa cargado a mano, copiado sin cambios del canal de WhatsApp \"Reporte de playa\". Se actualiza cuando Sebastián pasa el texto del día (decisión del 15/12/2026). No se completa ni se estima nada: si falta un dato, no va.",
+  "nota": "Pronóstico de playa cargado a mano desde el canal de WhatsApp \"Reporte de playa\", con la ortografía corregida al cargar (decisión del 15/12/2026). Se actualiza cuando Sebastián pasa el texto del día (decisión del 15/12/2026). No se completa ni se estima nada: si falta un dato, no va.",
   "fuente": {
     "nombre": "Reporte de playa 🏖️ (canal de WhatsApp)",
     "url": "https://whatsapp.com/channel/0029VaFebnbHltYFwqmEfy1g",
     "descripcion": "Canal de un guardavidas que trabaja todos los días en la playa de Necochea."
   },
   "fecha": "2026-12-15",
-  "texto": "Buen día ☁ con viento SUR-SUROESTE que sopla a velocidad media e ira en aumento por la tarde, para reducirse al final del dia. No hay tendencia a que el dia cambie y estara fresco. Existe una muy leve probabilidad de algunas gotas de lluvia 🌧 por la mañana",
+  "texto": "Buen día ☁ con viento SUR-SUROESTE que sopla a velocidad media e irá en aumento por la tarde, para reducirse al final del día. No hay tendencia a que el día cambie y estará fresco. Existe una muy leve probabilidad de algunas gotas de lluvia 🌧 por la mañana",
   "marea": [
     { "tipo": "pleamar", "texto": "Pleamar hasta 10:29" },
     { "tipo": "bajamar", "texto": "Bajamar hasta 17:32" },
