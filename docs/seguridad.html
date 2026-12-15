@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Datos públicos sobre la seguridad · Observatorio Necochea</title>
+  <meta name="description" content="Hechos delictivos publicados por la prensa y novedades de causas judiciales del departamento judicial Necochea (Necochea, Lobería y San Cayetano), clasificados con las categorías del Ministerio Público Fiscal bonaerense. Información pública ordenada para colaborar con la gestión de la política pública de seguridad.">
+  <meta name="theme-color" content="#06222e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="css/seguridad.css">
+  <!-- Sección pedida por Sebastián el 15/12/2026. Datos: docs/datos/seguridad.json, armado con
+       scripts/armar_seguridad.py desde la planilla del relevamiento (DATOS.md, sección 38).
+       Reglas: sin nombres de personas, sin domicilios ni mapa de puntos, solo fuentes públicas. -->
+</head>
+<body>
+<nav class="band barra" aria-label="Secciones">
+  <a class="marca" href="./" title="Volver a la portada">Observatorio <span>Necochea</span></a>
+  <div class="secciones">
+    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#metodologia">Metodología</a>
+  </div>
+</nav>
+
+<header class="band claro tapa">
+  <div>
+    <p class="volanta">Departamento judicial Necochea: Necochea, Lobería y San Cayetano · <span id="periodo">julio a noviembre de 2026</span></p>
+    <h1>Datos públicos sobre la seguridad</h1>
+    <p class="bajada">Hechos delictivos publicados por la prensa local y novedades de causas judiciales, ordenados con las categorías del Ministerio Público Fiscal bonaerense. Es información pública reunida en un solo lugar para colaborar con la gestión de la política pública de seguridad; no es la estadística oficial.</p>
+    <p class="cifra"><span id="total">0</span><span id="total-texto">hechos</span></p>
+    <p id="resumen" class="resumen" aria-live="polite"></p>
+  </div>
+  <form id="filtros" class="filtros" aria-label="Filtros">
+    <label for="f-partido">Partido
+      <select id="f-partido"><option value="">Los tres partidos</option><option>Necochea</option><option>Lobería</option><option>San Cayetano</option></select>
+    </label>
+    <label for="f-mes">Mes
+      <select id="f-mes"></select>
+    </label>
+    <label for="f-categoria">Tipo de hecho
+      <select id="f-categoria"><option value="">Todas las categorías</option></select>
+    </label>
+    <label for="f-estado">Qué hechos
+      <select id="f-estado"><option value="ver">Solo verificados</option><option value="">Todos (incluye los de una sola fuente)</option></select>
+    </label>
+    <label class="casilla" for="f-grave"><input id="f-grave" type="checkbox"> Solo los de mayor pena</label>
+    <label for="f-texto">Buscar en el texto
+      <input id="f-texto" type="search" placeholder="moto, comercio, Quequén..." autocomplete="off">
+    </label>
+    <button type="button" id="f-limpiar">Limpiar filtros</button>
+  </form>
+</header>
+
+<main>
+  <section id="graficos" class="band">
+    <h2>Cómo se reparten</h2>
+    <p class="nota">Tocá una barra para filtrar todo por ese mes, tipo o partido; tocala de nuevo para sacar el filtro.</p>
+    <div class="graficos">
+      <div class="panel ancho">
+        <h3>Por mes</h3>
+        <div id="g-meses" class="columnas" role="group" aria-label="Hechos por mes"></div>
+        <p class="leyenda"><span><i></i>Hechos</span><span><i class="rosa"></i>De ellos, de mayor pena</span></p>
+      </div>
+      <div class="panel">
+        <h3>Por tipo de hecho</h3>
+        <div id="g-categoria" class="barras"></div>
+        <button type="button" id="g-categoria-mas" class="mas suave" hidden>Ver todas las categorías</button>
+      </div>
+      <div class="panel">
+        <h3>Por partido</h3>
+        <div id="g-partido" class="torta"></div>
+        <h3 style="margin-top:18px">Por modalidad</h3>
+        <div id="g-modalidad" class="barras"></div>
+      </div>
+    </div>
+    <div id="indicadores" class="indicadores"></div>
+  </section>
+
+  <section id="informe" class="band claro">
+    <h2>Informe del mes</h2>
+    <div class="informe">
+      <label for="i-mes">Mes del informe
+        <select id="i-mes"></select>
+      </label>
+      <div id="informe-cuerpo" class="informe-cuerpo" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="hechos" class="band">
+    <h2>Hechos</h2>
+    <p class="nota">Del más reciente al más antiguo. La fecha es la del hecho; "aprox." indica que solo se conoce un rango. Los de mayor pena en el Código Penal llevan un borde rosa.</p>
+    <ol id="lista" class="lista"></ol>
+    <p id="vacio" class="vacio" hidden>Ningún hecho coincide con estos filtros.</p>
+    <button type="button" id="lista-mas" class="mas" hidden>Ver más hechos</button>
+  </section>
+
+  <section id="causas" class="band claro">
+    <h2>Novedades de causas</h2>
+    <p class="nota">Detenciones, juicios y avances de causas publicados entre julio y noviembre de 2026, agrupados por causa. Pueden ser de hechos anteriores y no suman a los totales de arriba. Se filtran por partido, por el texto buscado y por la marca de mayor pena.</p>
+    <div id="novedades-lista" class="casos"></div>
+    <button type="button" id="causas-mas" class="mas" hidden>Ver más causas</button>
+  </section>
+
+  <section id="metodologia" class="band">
+    <h2>Qué mide esta base y qué no</h2>
+    <div class="metodo">
+      <p><strong>Mide lo que se publica, no todo lo que pasa.</strong> Cada fila sale de una nota de prensa o de una novedad judicial difundida en público. Los hechos que no se denuncian, o que se denuncian y no llegan a los medios, quedan afuera: es la cifra negra. Por eso estas cantidades no son la estadística oficial de investigaciones penales preparatorias del Ministerio Público Fiscal, aunque usan sus mismas categorías. Una suba o una baja de un mes a otro puede deberse a cuánto se publicó y no a cuánto ocurrió.</p>
+      <p><strong>Para qué sirve.</strong> Es un aporte informativo para la gestión de la política pública de seguridad: ver qué tipos de hechos aparecen, cuándo y dónde, y seguir las causas. No juzga a personas ni a instituciones.</p>
+      <p><strong>Fuentes.</strong> <span id="m-fuentes"></span> Las notas se revisaron una por una; las que no contaban un delito del departamento judicial quedaron afuera.</p>
+      <p><strong>Qué es un hecho verificado.</strong> Un hecho pasa de borrador a verificado si lo cuenta una fuente judicial u oficial o al menos dos medios distintos (dos notas del mismo medio cuentan como uno), si tiene una categoría asignada y si sus datos obligatorios están completos. Los que publicó un solo medio se ven con la opción "Todos" y llevan la marca "una sola fuente". <span id="m-ver"></span></p>
+      <p><strong>Hechos de mayor pena.</strong> Se destacan en rosa los hechos cuya figura tiene en el Código Penal una escala máxima de 15 años de prisión o más: homicidio (art. 79, de ocho a veinticinco años, y art. 80, perpetua), robo con armas (art. 166, inc. 2, de cinco a quince años, un tercio más con arma de fuego) y abuso sexual con acceso carnal o agravado (art. 119, de seis a quince y de ocho a veinte años). La marca sale de la categoría o de la calificación que informó la fuente, no de una sentencia. El resto se muestra sin destacar.</p>
+      <p><strong>"Robo" en la prensa.</strong> Los medios suelen llamar robo a cualquier sustracción. Para el Código Penal hay robo solo si hubo fuerza en las cosas o violencia, amenaza o arma contra la persona; si no, es hurto. <span id="m-robo"></span></p>
+      <p><strong>Cómo se fija la fecha.</strong> Si varios medios dan el día del hecho por su cuenta y al menos dos de tres coinciden, esa es la fecha. Si repiten la misma frase, se presume que copian un mismo parte policial y no cuenta como coincidencia. Cuando hay una sola fuente o los medios no coinciden, se anota un rango (desde y hasta) y el hecho cuenta en el mes en que se conoció. <span id="m-fechas"></span></p>
+      <p><strong>Qué no muestra.</strong> No hay mapa ni domicilios, barrios o calles: es un estudio de conjunto, no una ubicación de casos. No aparecen nombres de personas: cuando el título de una nota nombra a alguien, el nombre se reemplaza por "[nombre omitido]". Cada nota se abre al tocar su título o su medio, pero la dirección no se muestra en la página, porque muchas llevan el nombre de una persona o un domicilio.</p>
+      <p><strong>Hechos múltiples.</strong> Si un mismo episodio afectó a varios comercios o víctimas, va una fila por cada uno, unidas por un código de serie.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band pie">
+  <p id="pie"></p>
+  <p><a href="./">Volver a la portada del Observatorio Necochea</a></p>
+</footer>
+
+<script src="js/seguridad.js"></script>
+<script>
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>

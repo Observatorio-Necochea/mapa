@@ -1,0 +1,4 @@
+{
+  "nota": "Texto escrito de cada informe mensual de la sección de seguridad. Cada informe: {\"mes\": \"MM-AAAA\", \"fecha\": \"DD-MM-AAAA\", \"parrafos\": [\"...\"]}. Se publica solo con la aprobación de Sebastián.",
+  "informes": []
+}
