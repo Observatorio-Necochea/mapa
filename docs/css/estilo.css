@@ -541,3 +541,27 @@ a { color: var(--acento); }
 
 /* Capas de imagen (frecuencia de anegamiento): píxeles nítidos al acercar. */
 .capa-imagen { image-rendering: pixelated; }
+
+/* Mapa de servicios de playa (playa.html, pedido de Sebastián, 15/12/2026): mismo mapa, otra paleta
+   y el pronóstico de playa del día bien visible arriba del mapa. */
+.modo-playa { --acento: #0e7490; --acento-suave: #e0f4f7; }
+.modo-playa .aviso-flotante { right: 12px; max-width: 420px; }
+.modo-playa .aviso-playa { background: #fdecea; color: #7f1d1d; }
+.pronostico-playa { background: var(--superficie); color: var(--texto); border-left: 4px solid #0e7490; font-size: 14px; }
+.pronostico-playa .pp-titulo { margin: 0 28px 4px 0; }
+.pronostico-playa .pp-fecha { color: var(--texto-suave); font-size: 13px; }
+.pronostico-playa.viejo { border-left-color: #b7791f; }
+.pronostico-playa.viejo .pp-fecha { color: var(--aviso); font-weight: 600; }
+.pronostico-playa .pp-texto { margin: 0 0 6px; }
+.pronostico-playa .pp-sub { margin: 0; font-weight: 600; font-size: 13px; }
+.pronostico-playa .pp-marea { margin: 2px 0 6px; padding: 0; list-style: none; }
+.pronostico-playa .pp-estado { margin: 0 0 4px; font-weight: 600; }
+.pronostico-playa .pp-estado span { font-size: 18px; }
+.pronostico-playa .nota { margin: 0; color: var(--texto-suave); font-size: 12px; }
+.pronostico-playa .plegar { float: right; margin: -4px -4px 0 6px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: var(--texto-suave); padding: 2px 6px; }
+.pronostico-playa.plegado .pp-cuerpo { display: none; }
+.pronostico-playa.plegado .pp-titulo { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .modo-playa .aviso-flotante { right: 12px; top: 10px; }
+  .pronostico-playa { font-size: 13px; max-height: 45vh; overflow-y: auto; }
+}

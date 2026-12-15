@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Observatorio Necochea</title>
-  <meta name="description" content="Observatorio Necochea: datos abiertos para conocer las amenazas, lo que queda expuesto y la historia de los eventos del partido de Necochea. Primera herramienta: el mapa para la gestión del riesgo.">
+  <meta name="description" content="Observatorio Necochea: datos abiertos para conocer las amenazas, lo que queda expuesto y la historia de los eventos del partido de Necochea. Herramientas: el mapa para la gestión del riesgo y el mapa de servicios de playa.">
   <meta name="theme-color" content="#020306">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
@@ -288,6 +288,7 @@ h1 span { display: block; color: var(--costa); }
 .entrar:hover { background: var(--tinta); }
 .entrar:hover svg { transform: translateX(4px); }
 .entrar:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
+.entrar-playa { background: #7fd3e0; }
 /* Enlace a Satellites on Fire (pedido de Sebastián, 04/12/2026): incendios en tiempo real en un sitio externo, con la
  * llama de Lucide (la misma del inventario para "Incendio") en el color de los focos de calor.
  * Es solo un enlace: sus términos no permiten distribuir sus datos (ver DATOS.md, amenaza "Incendios"). */
@@ -453,9 +454,14 @@ h1, .bajada, .herramienta { transition: opacity 0.9s ease, transform 0.9s ease; 
     <h1 id="titulo">Observatorio <span>Necochea</span></h1>
     <p class="bajada">Datos abiertos para conocer las amenazas, lo que queda expuesto y la historia de los eventos del partido. En construcción, entre quienes aportan datos.</p>
     <div class="herramienta">
-      <span class="etiqueta">Primera herramienta</span>
+      <span class="etiqueta">Herramientas</span>
       <a class="entrar" href="mapa.html">
         <span>Mapa para la gestión del riesgo<small>Entrar al mapa</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- Segunda herramienta (pedido de Sebastián, 15/12/2026): el mapa de servicios de playa, de diciembre a abril. -->
+      <a class="entrar entrar-playa" href="playa.html">
+        <span>Mapa de servicios de playa<small>Guardavidas, salud y pronóstico de playa · temporada 2026-2027</small></span>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="externo" href="https://app.satellitesonfire.com/" target="_blank" rel="noopener" data-aviso="aviso-sof"

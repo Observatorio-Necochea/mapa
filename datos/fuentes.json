@@ -58,7 +58,15 @@
       "que_representa": "El límite administrativo del partido de Necochea (código 06581) según el IGN, con geometría de origen catastral (ARBA).",
       "que_no_representa": "No reemplaza a una mensura: sirve para ubicarse y para recortar las demás capas.",
       "limitaciones": "Geometría detallada (32.136 vértices). Reemplazó el 26/09/2026 a la versión generalizada de Georef (57 vértices); el cambio movió la asignación al partido de algunos elementos cercanos al borde (por ejemplo, 4 focos MODIS menos y 1 VIIRS más). El IGN no informa la fecha.",
-      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "referencia",
+        "activa_al_inicio": true
+      }
     },
     {
       "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
@@ -361,7 +369,15 @@
       "que_representa": "Forestaciones (36), bosques (7) y plantaciones permanentes (4). Sirven para leer la amenaza de incendio junto con los focos de calor: son vegetación leñosa, un combustible distinto del pastizal.",
       "que_no_representa": "No indica especie, estado ni carga de combustible.",
       "limitaciones": "Escala regional: las forestaciones chicas pueden faltar. El IGN no informa la fecha.",
-      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "verde",
+        "activa_al_inicio": false
+      }
     },
     {
       "id": "incendios_superficie",
@@ -805,7 +821,32 @@
       "que_representa": "Hospitales, salas y centros de salud (22): infraestructura que en una emergencia tiene que seguir funcionando.",
       "que_no_representa": "No informa camas, servicios ni capacidad.",
       "limitaciones": "Puede haber establecimientos cerrados o nuevos que no figuren. El IGN no informa la fecha.",
-      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": true
+      }
+    },
+    {
+      "id": "postas_sanitarias_verano",
+      "grupo": "expuestos",
+      "nombre": "Postas sanitarias de verano 2026-2027",
+      "archivo": null,
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": false
+      },
+      "motivo_pendiente": "La Municipalidad de Necochea todavía no informó las postas sanitarias de la temporada 2026-2027 (búsqueda del 15/12/2026 en necochea.gov.ar y medios locales). Las del verano pasado (avenida 2 y 87, playa de Quequén en la escollera y Villa Zabala; notas del 14/01/2026 y del 12/02/2026) no se muestran como si fueran de esta temporada. El año pasado se anunciaron a mediados de enero.",
+      "que_representa": "Las postas de salud que la Municipalidad abre en la costa durante el verano (enfermería y ambulancia).",
+      "que_no_representa": "No reemplaza a la guardia de un hospital. Ante una emergencia, 107.",
+      "url_fuente": "https://necochea.gov.ar/postas-sanitarias-de-verano-la-municipalidad-refuerza-la-atencion-con-cobertura-de-8-a-20/"
     },
     {
       "organismo": "Municipalidad de Necochea, Obras Sanitarias",
@@ -1007,7 +1048,15 @@
       "activa_al_inicio": false,
       "que_representa": "Los cuerpos que intervienen en la gestión del riesgo y los siniestros en el partido, cada uno con su color: policía (comisarías, subcomisarías, el Comando de Patrullas y, cuando se carguen, la Policía Rural y la Policía Vial), Prefectura Naval, bomberos, Defensa Civil, el Centro Operativo de Monitoreo, guardavidas, guardaparques, Cruz Roja y radioaficionados. Según el municipio, estos organismos trabajan en conjunto ante los temporales (por ejemplo, https://necochea.gov.ar/arboles-y-postes-caidos-techos-volados-y-cuatro-auto-evacuados-por-los-fuertes-vientos/, 26/08/2021). Los radioaficionados están porque la Provincia les asigna un papel en las comunicaciones de emergencia (Decreto 275/2021, Anexo II, acciones de la Dirección Provincial de Defensa Civil). También se muestran, fuera del límite, los cuarteles de bomberos de partidos vecinos que asisten al de Necochea: Bomberos Voluntarios de San Cayetano (cuartel de la ciudad y destacamento del balneario, para el oeste del partido) Bomberos Voluntarios de Benito Juárez (para el norte) y los bomberos de Lobería (cuartel de la ciudad y destacamento de San Manuel).",
       "que_no_representa": "No indica dotación, equipamiento, horarios ni área de cobertura. Los guardavidas funcionan solo en temporada de verano. No incluye cámaras de videovigilancia ni datos de las personas que trabajan en cada organismo.",
-      "limitaciones": "Fuentes en orden de prioridad: las comisarías de la Provincia (autoridad sobre su policía; junio de 2026), el IGN (posiciones confirmadas por un colaborador en el visor del IGN; sin fecha informada), ubicaciones fijadas en OpenStreetMap y el resto de OpenStreetMap. Si dos fuentes traen el mismo organismo a menos de 200 m o con el mismo nombre, queda la primera. La Comisaría Necochea 1ª figura en la Provincia sin coordenadas, así que se usa el punto del IGN. La coordenada que la Provincia da para la Comisaría de la Mujer no cae en su propia dirección (Calle 24 N° 4242, confirmada por un colaborador) sino en Calle 24 y 67: se usa el punto del IGN, que está en esa dirección. La Provincia no publica en datos abiertos la ubicación del Comando de Patrullas, la Policía Rural ni la Policía Vial, y ninguna de las tres figura en el IGN ni en OpenStreetMap (búsqueda del 27/09/2026); lo mismo pasa con los radio clubes. El Comando de Patrullas se publica con el punto que aportó un colaborador que conoce el lugar (28/09/2026), y la ventana lo dice. Los bomberos voluntarios de Ramón Santamarina no tienen cuartel propio publicado: su punto marca el pueblo y no señala ninguna vivienda. La cobertura de los cuarteles de San Cayetano, Benito Juárez y Lobería la informa un colaborador que vive en el partido; la de Lobería la confirma el municipio (incendio de Costa Bonita, 17/12/2020). Sus puntos salen de OpenStreetMap, salvo el de San Manuel. Guardavidas, guardaparques, Cruz Roja, esas tres dependencias policiales y los radio clubes aparecen a medida que se cargan en OpenStreetMap. Los predios y edificios se muestran como su punto central."
+      "limitaciones": "Fuentes en orden de prioridad: las comisarías de la Provincia (autoridad sobre su policía; junio de 2026), el IGN (posiciones confirmadas por un colaborador en el visor del IGN; sin fecha informada), ubicaciones fijadas en OpenStreetMap y el resto de OpenStreetMap. Si dos fuentes traen el mismo organismo a menos de 200 m o con el mismo nombre, queda la primera. La Comisaría Necochea 1ª figura en la Provincia sin coordenadas, así que se usa el punto del IGN. La coordenada que la Provincia da para la Comisaría de la Mujer no cae en su propia dirección (Calle 24 N° 4242, confirmada por un colaborador) sino en Calle 24 y 67: se usa el punto del IGN, que está en esa dirección. La Provincia no publica en datos abiertos la ubicación del Comando de Patrullas, la Policía Rural ni la Policía Vial, y ninguna de las tres figura en el IGN ni en OpenStreetMap (búsqueda del 27/09/2026); lo mismo pasa con los radio clubes. El Comando de Patrullas se publica con el punto que aportó un colaborador que conoce el lugar (28/09/2026), y la ventana lo dice. Los bomberos voluntarios de Ramón Santamarina no tienen cuartel propio publicado: su punto marca el pueblo y no señala ninguna vivienda. La cobertura de los cuarteles de San Cayetano, Benito Juárez y Lobería la informa un colaborador que vive en el partido; la de Lobería la confirma el municipio (incendio de Costa Bonita, 17/12/2020). Sus puntos salen de OpenStreetMap, salvo el de San Manuel. Guardavidas, guardaparques, Cruz Roja, esas tres dependencias policiales y los radio clubes aparecen a medida que se cargan en OpenStreetMap. Los predios y edificios se muestran como su punto central.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "respuesta",
+        "activa_al_inicio": false
+      }
     },
     {
       "organismo": "OpenStreetMap (colaboradores), vía su API; selección de un colaborador",
@@ -1094,7 +1143,16 @@
       "activa_al_inicio": false,
       "que_representa": "Los puestos de guardavidas de las playas y de los balnearios del río Quequén Grande, las tres postas sanitarias de verano, la posta de seguridad de Villa Zabala, y el puesto de verano de Prefectura. Todos funcionan en temporada de verano; la base de guardaparques, que funciona todo el año, está en \"Organismos de respuesta\".",
       "que_no_representa": "No indica si el puesto está abierto hoy ni sus horarios, que cambian cada temporada y dentro de ella (la Municipalidad los informa cada año). No incluye los guardavidas privados de cada balneario. Un puesto sin guardavidas no es una playa segura para bañarse.",
-      "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026 y con la de la segunda etapa de la temporada 2026-2027 (26/11/2026); los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, el paso entre dos balnearios, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada."
+      "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026 y con la de la segunda etapa de la temporada 2026-2027 (26/11/2026); los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, el paso entre dos balnearios, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada.",
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": true,
+        "filtro": "temporada_2627",
+        "nombre": "Guardavidas, temporada 2026-2027"
+      }
     },
     {
       "id": "inventario_local",
@@ -1119,6 +1177,28 @@
       "mensaje_sin_archivo": "Todavía no hay registros aprobados.",
       "limitaciones": "Abarca los eventos desde el 1/1/1980 (criterio del proyecto, 28/09/2026: incluye la inundación de abril de 1980, la mayor registrada en la ciudad). Los registros anteriores a los años 2000 salen casi todos de notas de aniversario, que recuerdan solo los eventos grandes: la cantidad de eventos por década no sirve para ver tendencias. Los registros sin punto propio se muestran juntos en el punto de su localidad (IGN), que no es el lugar del evento; los de zona rural sin punto solo cuentan en el resumen. Las cifras de efectos son las que informó la nota, sin verificación independiente; un campo vacío significa sin dato, no cero. Los primeros registros salen de crónicas de Ecos Diarios que repasan eventos históricos; cuando una nota no nombra la localidad y se la asigna por el contexto, el registro lo dice en sus observaciones.",
       "url_formulario": "https://ee.kobotoolbox.org/x/JsHKYrg5"
+    }
+  ],
+  "grupos_playa": [
+    {
+      "id": "playa",
+      "nombre": "En la playa"
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud"
+    },
+    {
+      "id": "respuesta",
+      "nombre": "Organismos de respuesta"
+    },
+    {
+      "id": "verde",
+      "nombre": "Forestaciones y bosques"
+    },
+    {
+      "id": "referencia",
+      "nombre": "Referencia"
     }
   ]
 }

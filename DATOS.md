@@ -387,7 +387,9 @@ Si un sitio no deja descargar, cada archivo se puede bajar a mano y dejar en `da
 | Respuesta: Defensa Civil | OpenStreetMap (corregido el 26/09/2026) | Verificada, ODbL | Publicada, apagada al inicio (1) |
 | Respuesta: Centro Operativo de Monitoreo | OpenStreetMap | Verificada, ODbL; sin cámaras | Publicada, apagada al inicio (1) |
 | Expuestos: pozos de agua y cámaras de bombeo | Municipio, Obras Sanitarias (sección 26) | Verificada, información pública municipal con cita | Publicada, apagada al inicio (59), sin el estado de funcionamiento |
-| Respuesta: servicios de playa | Municipalidad de Necochea (mapa de 2023 y notas de 2025-2026) y OpenStreetMap (sección 25) | Verificada, información pública municipal con cita y ODbL | Publicada, apagada al inicio (41; falta el puesto 61) |
+| Playa: servicios de playa | Municipalidad de Necochea (mapa de 2023 y notas de 2025-2026) y OpenStreetMap (sección 25) | Verificada, información pública municipal con cita y ODbL | Desde el 15/12/2026, solo en el mapa de playa (sección 35): 29 puestos con información de la temporada 2026-2027 |
+| Playa: postas sanitarias de verano | Municipalidad de Necochea (sección 35) | Sin fuente de la temporada 2026-2027 | Pendiente de fuente, solo en el mapa de playa |
+| Playa: pronóstico de playa | Canal de WhatsApp "Reporte de playa" (sección 35) | Carga manual, con fecha y cita | Mapa de playa |
 | Pronóstico de corto plazo (barra superior) | Google DeepMind, WeatherNext 3 (sección 28) | Identificada; los términos del pronóstico no permiten publicarlo | No se usa; se reconsidera en la Fase 3 |
 
 ---
@@ -1034,3 +1036,28 @@ Decisión de Sebastián (12/12/2026): publicar en la portada, aparte de las aler
 |---|---|---|---|
 | 12/12/2026 17:12 | Lluvia sobre Orense, en avance hacia Necochea; tormenta eléctrica a unos 125 km | Lectura de Sebastián del radar de Alarma de Lluvia (datos de los radares del SMN), cruzada con otros datos (captura de la aplicación a las 17:12: "Tormenta más allá de 125 km", 0,0 mm y 23 °C en Necochea) | Hasta las 18:15 |
 
+## 35. Mapa de servicios de playa (pedido de Sebastián, 15/12/2026) · **Reutiliza capas verificadas; pronóstico cargado a mano** · `docs/playa.html`
+
+Decisión de Sebastián (15/12/2026): una segunda herramienta, aparte del mapa de riesgo, con lo que se consulta en la playa de diciembre a abril, y un botón en la portada. Sus palabras sobre los datos: "lo que va debe salir de información 2026-2027".
+
+**Capas.** Usa el mismo código que el mapa de riesgo (`docs/js/mapa.js`, con `<body data-mapa="playa">`); cada capa dice en `datos/fuentes.json` en qué mapa va (`mapas`) y su grupo y su estado inicial en el de playa (`playa`).
+
+| Capa | Mapa de riesgo | Mapa de playa |
+|---|---|---|
+| Servicios de playa (sección 25) | Sale | Solo los 29 puntos con `temporada_2627`: 27 puestos municipales que nombra la nota del 26/11/2026 y los 2 sectores privados que nombra la misma nota |
+| Establecimientos de salud | Igual | Igual, prendida al inicio |
+| Postas sanitarias de verano | No va | Pendiente de fuente |
+| Organismos de respuesta (sección 9) | Igual | Igual, apagada al inicio |
+| Forestaciones | Igual | Igual, apagada al inicio |
+
+**Lo que queda afuera del mapa de playa y por qué.** Los 8 puestos de guardavidas que la nota del 26/11/2026 no nombra (65, 67, 71, Cisnes, Espigón y los tres de la Bajada 4x4, marcados `guardavidas_2627_no_figura`): pueden seguir funcionando, pero no hay fuente de esta temporada. Las tres postas sanitarias del verano pasado (av. 2 y 87, escollera de Quequén y Villa Zabala; notas municipales del 14/01/2026 y del 12/02/2026), la posta de seguridad de Villa Zabala y el puesto de verano de Prefectura (fuente: un colaborador, sin confirmación de 2026-2027). Siguen en `docs/datos/servicios_playa.geojson`, con su vigencia, por si se confirman.
+
+**Postas sanitarias 2026-2027.** Búsqueda del 15/12/2026 en el sitio municipal y en la prensa local: sin anuncio todavía. El año pasado se anunciaron a mediados de enero. Cuando aparezca la nota, se cargan desde ella.
+
+**Pronóstico de playa.** Fuente: canal de WhatsApp "Reporte de playa 🏖️" (https://whatsapp.com/channel/0029VaFebnbHltYFwqmEfy1g), de un guardavidas que trabaja a diario en la playa; Sebastián lo recibe cada mañana y dice que su información puede usarse citando el canal. No es una fuente oficial ni el pronóstico del SMN. Formato: texto del día, tabla de marea (tres horarios) y "ESTADO DE PLAYA" con un emoji. Archivo: `docs/datos/pronostico_playa.json`, con la fecha del día; el texto se copia sin cambios. El sitio compara esa fecha con la de hoy en Necochea y, si no coincide, lo dice ("no es el de hoy"). El entorno no puede leer el canal: cada pronóstico llega por Sebastián.
+
+| Fecha | Cargado desde |
+|---|---|
+| 15/12/2026 | Texto que pasó Sebastián en el hilo del 15/12/2026 |
+
+**Números de emergencia del panel.** 107, 911 y 106 (emergencia náutica, Prefectura Naval), según https://www.argentina.gob.ar/tema/emergencias (consultado el 15/12/2026).

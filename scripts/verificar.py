@@ -191,12 +191,24 @@ def main():
         if capa["id"].startswith("incendios_"):
             c["focos_por_anio"] = proc.get("focos_por_anio")
             c["focos_por_tipo"] = proc.get("focos_por_tipo")
+        # Mapa de servicios de playa: una capa puede mostrar ahí solo una parte de sus elementos (por ejemplo,
+        # los puestos de guardavidas con información de la temporada en curso). Se cuentan para su leyenda.
+        filtro = (capa.get("playa") or {}).get("filtro")
+        if verificada and filtro:
+            fc = json.loads((SITIO_DATOS / capa["archivo"]).read_text(encoding="utf-8"))
+            elegidos = [f for f in fc["features"] if (f.get("properties") or {}).get(filtro)]
+            por_tipo_playa = {}
+            for f in elegidos:
+                t = f["properties"].get("tipo")
+                por_tipo_playa[t] = por_tipo_playa.get(t, 0) + 1
+            c["playa"] = {**capa["playa"], "elementos": len(elegidos), "por_tipo": por_tipo_playa}
         c["verificacion"] = {"fecha": hoy(), "controles": [m for _, m in controles]}
         salida.append(c)
         print(f"{capa['id']:26} {c['estado']}: " + " | ".join(m for _, m in controles))
 
     escribir_json(LICENCIAS, cache)
-    escribir_json(SITIO_DATOS / "capas.json", {"generado": ahora(), "grupos": fuentes["grupos"], "capas": salida})
+    escribir_json(SITIO_DATOS / "capas.json", {"generado": ahora(), "grupos": fuentes["grupos"],
+                                           "grupos_playa": fuentes.get("grupos_playa", []), "capas": salida})
     return 0
 
 

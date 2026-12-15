@@ -125,7 +125,10 @@ def main():
         features.append({"type": "Feature", "geometry": punto(x, y), "properties": {
             "nombre": r["nombre"], "tipo": r["tipo"], "temporada": r["temporada"], "origen": origen,
             **({"ref": ref} if ref else {}), **({"nota": r["nota"]} if r.get("nota") else {}),
-            "vigencia": vig["texto"], **({"url_vigencia": vig["url"]} if vig.get("url") else {})}})
+            "vigencia": vig["texto"], **({"url_vigencia": vig["url"]} if vig.get("url") else {}),
+            # El mapa de servicios de playa muestra solo los puestos que nombra la nota municipal de la temporada en
+            # curso (pedido de Sebastián, 15/12/2026: "lo que va debe salir de información 2026-2027").
+            "temporada_2627": r["vigencia"].startswith("guardavidas_2627") and r["vigencia"] != "guardavidas_2627_no_figura"}})
     escribir_json(SITIO_DATOS / "servicios_playa.geojson", coleccion(features), compacto=True)
     por_tipo = {}
     for f in features:
