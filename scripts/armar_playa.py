@@ -128,7 +128,7 @@ def main():
             "vigencia": vig["texto"], **({"url_vigencia": vig["url"]} if vig.get("url") else {}),
             # El mapa de servicios de playa muestra solo los puestos que nombra la nota municipal de la temporada en
             # curso (pedido de Sebastián, 15/12/2026: "lo que va debe salir de información 2026-2027").
-            "temporada_2627": r["vigencia"].startswith("guardavidas_2627") and r["vigencia"] != "guardavidas_2627_no_figura"}})
+            "temporada_2627": r["vigencia"].startswith("guardavidas_2627") and r["vigencia"] not in ("guardavidas_2627_no_figura", "guardavidas_2627_privado")}})
     escribir_json(SITIO_DATOS / "servicios_playa.geojson", coleccion(features), compacto=True)
     por_tipo = {}
     for f in features:

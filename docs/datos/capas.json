@@ -1623,9 +1623,9 @@
         "activa_al_inicio": true,
         "filtro": "temporada_2627",
         "nombre": "Guardavidas, temporada 2026-2027",
-        "elementos": 29,
+        "elementos": 27,
         "por_tipo": {
-          "Guardavidas": 29
+          "Guardavidas": 27
         }
       }
     },
