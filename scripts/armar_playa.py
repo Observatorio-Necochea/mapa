@@ -112,7 +112,7 @@ def main():
         "por_tipo": por_tipo,
         "no_publicados": faltan,
         "pendientes": [p["nombre"] for p in lista.get("pendientes", [])],
-        "fecha_datos": ("Mapa municipal de 2023; vigencia según notas municipales de la temporada 2025-2026"
+        "fecha_datos": ("Mapa municipal de 2023; vigencia según la nota municipal de la segunda etapa de la temporada 2026-2027 (26/11/2026)"
                         + (f"; OpenStreetMap al {max(fechas_osm)} (UTC)." if fechas_osm else ".")),
     })
     print(f"Servicios de playa: {len(features)} ({por_tipo}); no publicados: {faltan}.")

@@ -1546,10 +1546,10 @@
       "activa_al_inicio": false,
       "que_representa": "Los puestos de guardavidas de las playas y de los balnearios del río Quequén Grande, las tres postas sanitarias de verano, la posta de seguridad de Villa Zabala, y el puesto de verano de Prefectura. Todos funcionan en temporada de verano; la base de guardaparques, que funciona todo el año, está en \"Organismos de respuesta\".",
       "que_no_representa": "No indica si el puesto está abierto hoy ni sus horarios, que cambian cada temporada y dentro de ella (la Municipalidad los informa cada año). No incluye los guardavidas privados de cada balneario. Un puesto sin guardavidas no es una playa segura para bañarse.",
-      "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026; los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada.",
+      "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026 y con la de la segunda etapa de la temporada 2026-2027 (26/11/2026); los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada.",
       "estado": "verificada",
       "elementos": 41,
-      "fecha_datos": "Mapa municipal de 2023; vigencia según notas municipales de la temporada 2025-2026; OpenStreetMap al 2026-08-04 (UTC).",
+      "fecha_datos": "Mapa municipal de 2023; vigencia según la nota municipal de la segunda etapa de la temporada 2026-2027 (26/11/2026); OpenStreetMap al 2026-08-04 (UTC).",
       "procesado": "2026-10-05T02:57:38+00:00",
       "por_tipo": {
         "Posta sanitaria": 3,
