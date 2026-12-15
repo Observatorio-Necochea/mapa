@@ -1064,3 +1064,19 @@ Decisión de Sebastián (15/12/2026): una segunda herramienta, aparte del mapa d
 | 15/12/2026 | Texto que pasó Sebastián en el hilo del 15/12/2026; ortografía corregida el mismo día ("ira", "dia" dos veces, "estara") |
 
 **Números de emergencia del panel.** Desde el 15/12/2026 (pedido de Sebastián: "todo se canaliza por el 147 en sus dos versiones o el 911"), el cartel rojo muestra, con ícono, el 147 (Sistema Único de Atención Vecinal del Municipio, https://necochea.gov.ar/atencion-al-vecino/), Necochea Boty (la versión por WhatsApp del 147, +54 9 3764 50-0055, número del proveedor del bot según Sebastián) y el 911 (policía, bomberos y lo que depende de la Provincia). El 107 y el 106 salen del cartel; queda el enlace "Otros números de emergencia" a https://www.argentina.gob.ar/tema/emergencias. Íconos de Lucide (phone, message-circle y siren, lucide-static 1.59.0, licencia ISC), copiados dentro de la página. El aviso de cabecera de las páginas del mapa, del mapa de playa y de la metodología dice solo "Sitio en construcción.".
+
+## 36. Circulación vehicular en la costa y bajadas 4x4 (Municipalidad de Necochea) · **Verificada** · mapa de playa, desde el 15/12/2026
+
+Capas aprobadas por Sebastián el 15/12/2026 ("Sí, sumalas"; "Agregarlas"), solo en el mapa de playa, grupo "En la playa", apagadas al inicio.
+
+| Campo | Valor |
+|---|---|
+| Fuente | El mismo mapa municipal de la sección 25: "Municipalidad de Necochea - Info Zona Playa - 2023", Dirección de Relaciones con la Comunidad y DDHH (Área GIS), publicado el 18/04/2023 y enlazado desde "Mapas Útiles" (https://necochea.gov.ar/mapas-utiles/) y desde Necochea Boty (opción 18, "Playa segura"). Visor: https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM. Exportación: https://www.google.com/maps/d/kml?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM&forcekml=1 |
+| Carpetas usadas | "CIRCULACION ZONA COSTERA" (10 líneas, con calle y sentido), "SENTIDO CIRCULACION" (10 polígonos en forma de flecha) y "BAJADAS 4 X 4" (8 polígonos: 2 zonas vehiculares, Puerto y Muelle-Kabril; 4 bajadas y subidas, Calle 157, Molino Viejo - Calle 187, Raimondi y Escollera; la bajada Kabril y la subida El Muelle) |
+| Cómo se leyó | El 15/12/2026, desde el navegador de Sebastián (el entorno no llega a google.com): se descargó la exportación KML (74.872 bytes; la de octubre pesaba 74.924), se extrajeron nombre, campos y coordenadas, y se copiaron al repositorio con una suma de control sobre el texto completo (10.047 caracteres). Las coordenadas van tal como vienen, con seis decimales, sin redibujar. En "Calle 209" el KML trae un espacio duro, que se normalizó |
+| Qué no se copió | El campo "foto" de las bajadas: es una ruta a una carpeta de la computadora de un empleado municipal, no una imagen publicada |
+| Transformaciones | El sentido "oeste", "este", "norte" o "sur" se muestra como "Hacia el oeste" y así; el tipo "BAJAYSUBE" como "Bajada y subida" y "ZONA" como "Zona vehicular". Colores tomados del mapa municipal, salvo el amarillo del sentido sur, apenas más oscuro para que se lea sobre el fondo |
+| Licencia | La de la sección 25 (información pública municipal, citando la fuente; decisión de Sebastián, 05/10/2026) |
+| Fecha | El mapa es de 2023. No se lo aclara en el mapa (decisión de Sebastián, 15/12/2026: "no aclares que son de 2023 porque siguen así"); la ficha dice "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026" |
+| Alcance | La circulación cubre solo el tramo oeste de la costa, de Miguel Lillo a la calle 209: el mapa municipal no dibuja el resto |
+
