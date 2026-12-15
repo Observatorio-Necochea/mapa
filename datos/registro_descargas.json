@@ -836,5 +836,19 @@
     "last_modified": null,
     "bytes": 1267,
     "sha256": "eb60c781a0921681358c23071f5abf989fd588ac9da0ce7477e2bce5c07d8a00"
+  },
+  "datos/crudos/osm/playa/way_1547343590.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1547343590/full.json",
+    "descargado": "2026-12-15T03:37:55+00:00",
+    "last_modified": null,
+    "bytes": 1914,
+    "sha256": "bec6ae007b01747572d7878cc404521a664ce09a0d934b7ee9a2765de247db26"
+  },
+  "datos/crudos/osm/playa/way_1547343591.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1547343591/full.json",
+    "descargado": "2026-12-15T03:37:56+00:00",
+    "last_modified": null,
+    "bytes": 2099,
+    "sha256": "7c7759fa83ce7984781d680a67d021f270a7c468d0d3ca8b0ccdd416668bda86"
   }
 }

@@ -865,12 +865,12 @@
     "procesado": "2026-10-05T02:57:38+00:00",
     "archivo_crudo": "municipio/info_zona_playa.kml",
     "sha256_kml": "6f1c58a45c0915ae8f3026fd5c4e1acf21cfcfd9ca01a50f25bee75905656a1b",
-    "elementos": 41,
+    "elementos": 42,
     "por_tipo": {
       "Posta sanitaria": 3,
       "Posta de seguridad": 1,
       "Prefectura Naval (puesto de verano)": 1,
-      "Guardavidas": 36
+      "Guardavidas": 37
     },
     "no_publicados": [],
     "pendientes": [
