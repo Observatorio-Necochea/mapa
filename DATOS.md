@@ -1080,3 +1080,17 @@ Capas aprobadas por Sebastián el 15/12/2026 ("Sí, sumalas"; "Agregarlas"), sol
 | Fecha | El mapa es de 2023. No se lo aclara en el mapa (decisión de Sebastián, 15/12/2026: "no aclares que son de 2023 porque siguen así"); la ficha dice "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026" |
 | Alcance | La circulación cubre solo el tramo oeste de la costa, de Miguel Lillo a la calle 209: el mapa municipal no dibuja el resto |
 
+
+## 37. Aviso del lanzamiento del Operativo Sol a Sol 2026-2027 · **Aviso temporal, no es capa** · mapa de playa, del 15/12/2026 al 22/12/2026
+
+Pedido de Sebastián (15/12/2026): avisar en el mapa de playa que el lanzamiento del operativo de verano de la Provincia se hace en Necochea, visible una semana.
+
+| Campo | Detalle |
+|---|---|
+| Texto | "Operativo Sol a Sol 2026-2027. Se lanza en Necochea el viernes 18 de diciembre, si el clima lo permite." |
+| Fuente enlazada | Ecos Diarios, "El Operativo Sol se lanzaría el 18 en Necochea", 09/12/2026: https://elecos.com.ar/el-operativo-sol-se-lanzaria-el-18-en-necochea . La Municipalidad confirmó la sede y el secretario de Gobierno, Jorge Martínez, la fecha, condicionada al clima |
+| Otras fuentes leídas el 15/12/2026 | Infobrisas (09/12), La Noticia 1 (10/12), Ahora Info (11/12) y Diario Necochea (15/12). Todas dan el viernes 18 en Necochea y el nombre "Operativo Sol a Sol 2026-2027" (o "Operativo Sol") |
+| Lo que no va | La hora (11) y el lugar (avenidas 2 y 75) solo los da Ahora Info (11/12); Diario Necochea (15/12) no los menciona. La presencia del gobernador y del ministro no está confirmada. Hasta el 15/12/2026 no hay nota oficial de la Provincia ni del Municipio sobre el lanzamiento 2026-2027 |
+| Nombre | Las notas oficiales de años anteriores lo llaman "Operativo de Sol a Sol" (por ejemplo, gba.gob.ar, "Kicillof presentó el Operativo de Sol a Sol 2025/26", 19/12/2025). Para esta temporada se usa el que dan los medios locales |
+| Logo | No se encontró un logo oficial del operativo en gba.gob.ar ni en mseg.gba.gov.ar (las notas oficiales solo traen fotos). El aviso usa el ícono "sun" de Lucide (licencia ISC), no un logo |
+| Vigencia | Se muestra del 15/12/2026 al 22/12/2026 inclusive, en fecha de Necochea (`js/aviso_temporal.js`), y después desaparece solo |

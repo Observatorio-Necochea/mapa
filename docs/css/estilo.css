@@ -571,7 +571,16 @@ a { color: var(--acento); }
 .pronostico-playa .plegar { float: right; margin: -4px -4px 0 6px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: var(--texto-suave); padding: 2px 6px; }
 .pronostico-playa.plegado .pp-cuerpo { display: none; }
 .pronostico-playa.plegado .pp-titulo { margin-bottom: 0; }
+/* Aviso con fecha de vencimiento (Operativo Sol a Sol, 15 al 22/12/2026): arriba de todo en la columna derecha. */
+.aviso-temporal { position: relative; display: flex; align-items: center; gap: 10px; background: #fff8e1; color: #4a3500; border-left: 4px solid #f2b705; font-size: 14px; padding-right: 30px; }
+.aviso-temporal[hidden] { display: none; }
+.aviso-temporal p { margin: 0; }
+.aviso-temporal a { color: #4a3500; font-weight: 600; }
+.aviso-temporal .at-icono { flex: none; color: #d97706; }
+.aviso-temporal .cerrar { position: absolute; top: 2px; right: 2px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: #6b5a2a; padding: 4px 8px; }
 @media (max-width: 760px) {
   .modo-playa .aviso-flotante { right: 12px; top: 10px; }
+  .aviso-temporal { font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
+  .aviso-temporal .at-icono { width: 22px; height: 22px; }
   .pronostico-playa { font-size: 13px; max-height: 45vh; overflow-y: auto; }
 }
