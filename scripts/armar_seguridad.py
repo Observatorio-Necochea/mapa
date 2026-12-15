@@ -17,6 +17,7 @@ si encuentra en el texto publicado un nombre de la lista.
 Fuera de la planilla, el script solo calcula la marca "mayor pena" (ver MAYOR_PENA).
 """
 
+import base64
 import collections
 import datetime
 import json
@@ -38,23 +39,16 @@ NOMBRES = [
     (r"\b(?:Aprea|Appella|Dufau|Fontela|Magalí)\b", "[nombre omitido]"),
 ]
 
-# Las direcciones (URL) de las notas también pueden llevar el nombre de una persona aunque el título ya
-# no lo muestre. Mientras Sebastián no diga otra cosa, esos links no se publican: se ven el medio, la
-# fecha y el título. Se ocultan si la planilla lo marca, si el título tenía un nombre omitido o si la
-# dirección trae uno de estos nombres (víctimas, acusados y funcionarios citados en las notas).
-NOMBRES_EN_LINKS = re.compile(
-    r"apella|appella|aprea|brandi|coqueti|maldonado|dufau|duffau|ermiaga|garda-sanchez|frascuelli|ferloni|"
-    r"cipolletti|sabatini|larrarte|pierrestegui|lhez|soplan|ohaco|roldan|fontela|magali|mauricio-san-roman|"
-    r"mariano-gonzalez")
-
-
-def link(x, titulo):
-    url = x["fuente_url"]
-    if x["link_publicable"] != "Sí" or not url:
+# Links a las notas (decisión de Sebastián, 15/12/2026: "Vos enlazá el link directamente a cada medio,
+# pero sin publicar el link entero visible"). Muchas direcciones llevan el nombre de una persona o un
+# domicilio, así que la dirección no se publica en texto: va codificada (base64) en el campo "enlace" y
+# la página la abre al tocar el título o el medio, sin mostrarla. No es un secreto, solo evita que la
+# dirección se lea en la página, en el archivo o en los buscadores.
+def link(x):
+    url = (x["fuente_url"] or "").strip()
+    if not re.match(r"https?://", url):
         return None
-    if "omitid" in (titulo or "").lower() or NOMBRES_EN_LINKS.search(url.lower()):
-        return None
-    return url
+    return base64.b64encode(url.encode("utf-8")).decode("ascii")
 
 
 # Referencias de calle y barrio dentro de los textos (misma limpieza que el prototipo): la sección
@@ -153,8 +147,7 @@ def main():
         t = texto(x["fuente_titulo"], x["id_hecho"] + " título", cambios)
         fuentes[x["id_hecho"]].append({
             "medio": x["fuente_nombre"], "fecha": fecha(x["fecha_publicacion"]), "titulo": t,
-            # Link oculto si la dirección nombra a alguien o da un domicilio (ver link()).
-            "url": link(x, t),
+            "enlace": link(x),
         })
 
     hechos = []
@@ -164,7 +157,7 @@ def main():
         i = x["id_hecho"]
         t = texto(x["fuente_titulo"], i + " título", cambios)
         fs = fuentes.get(i) or [{
-            "medio": x["fuente_nombre"], "fecha": fecha(x["fecha_publicacion"]), "titulo": t, "url": link(x, t),
+            "medio": x["fuente_nombre"], "fecha": fecha(x["fecha_publicacion"]), "titulo": t, "enlace": link(x),
         }]
         calif = texto(x["calificacion_informada"], i + " calificación", cambios)
         hechos.append({
@@ -197,7 +190,7 @@ def main():
             "partido": x["partido"], "fecha": fecha(f), "medio": x["medio"],
             "titulo": titulo, "informa": informa,
             "estado": texto(x["estado_procesal_informado"], i + " estado", cambios), "ufi": x["ufi_o_juzgado"],
-            "url": link(x, titulo),
+            "enlace": link(x),
             "mayor_pena": mayor_pena(caso, informa),
         })
 
@@ -210,11 +203,11 @@ def main():
         m = re.search(p, publicado)
         if m:
             sys.exit(f"Quedó un nombre en el texto publicado: {m.group(0)}")
-    for f in [f for h in hechos for f in h["fuentes"]] + novedades:
-        if f["url"] and NOMBRES_EN_LINKS.search(f["url"].lower()):
-            sys.exit(f"Quedó un nombre en un link publicado: {f['url']}")
-    ocultos = sum(1 for h in hechos for f in h["fuentes"] if not f["url"]) + sum(1 for n in novedades if not n["url"])
-    aviso(f"Links no publicados (nombre o domicilio en la dirección): {ocultos}")
+    # Ninguna dirección puede quedar en texto plano en lo publicado.
+    if re.search(r"https?://", publicado):
+        sys.exit("Quedó una dirección en texto plano en lo publicado")
+    sin = sum(1 for h in hechos for f in h["fuentes"] if not f["enlace"]) + sum(1 for n in novedades if not n["enlace"])
+    aviso(f"Notas sin link en la planilla: {sin}")
 
     datos = {
         "generado": datetime.date.today().strftime("%d-%m-%Y"),

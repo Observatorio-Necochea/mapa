@@ -124,7 +124,10 @@ button.suave { background: transparent; color: var(--ink); }
 .chips li.grave { border-color: var(--pink); background: var(--pink); color: #fff; font-weight: 600; }
 .chips li.borrador { border-style: dashed; }
 .fuentes { font-size: 14px; margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-.fuentes .oculto { color: var(--soft); }
+.enlace { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px; cursor: pointer; }
+.enlace:hover { color: var(--pink-texto); text-decoration-thickness: 2px; }
+.enlace:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 2px; }
 .vacio { font-weight: 600; }
 .casos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .caso { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }

@@ -73,10 +73,20 @@
     return `<b>${esc(h.fecha)}</b><small>aprox.</small>${rango}`;
   }
 
+  // La dirección de cada nota viaja codificada ("enlace") y no se muestra: muchas llevan el nombre de una
+  // persona o un domicilio (decisión de Sebastián, 15/12/2026). Se abre al tocar el título o el medio.
+  const nota = (enlace, texto, titulo) => enlace
+    ? `<button type="button" class="enlace" data-enlace="${esc(enlace)}" title="${esc(titulo)}">${esc(texto)}</button>`
+    : esc(texto);
+
+  function abrir(enlace) {
+    let url = "";
+    try { url = new TextDecoder().decode(Uint8Array.from(atob(enlace), (c) => c.charCodeAt(0))); } catch { return; }
+    if (/^https?:\/\//.test(url)) window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   function fuentesHtml(fs) {
-    return `<ul class="fuentes">${fs.map((f) => f.url
-      ? `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titulo || f.medio)}</a> <span class="meta">${esc(f.medio)}, ${esc(f.fecha)}</span></li>`
-      : `<li class="oculto">${esc(f.titulo || "")} <span class="meta">${esc(f.medio)}, ${esc(f.fecha)} (link no publicado: la dirección incluye un nombre o un domicilio)</span></li>`).join("")}</ul>`;
+    return `<ul class="fuentes">${fs.map((f) => `<li>${nota(f.enlace, f.titulo || f.medio, `Abrir la nota en ${f.medio} (otra pestaña)`)} <span class="meta">${esc(f.medio)}, ${esc(f.fecha)}</span></li>`).join("")}</ul>`;
   }
 
   function hechoHtml(h, series, ligadas) {
@@ -120,7 +130,7 @@
       <p class="meta">${esc(v[0].partido)}${hecho ? ` · <a href="#${esc(hecho)}">ver el hecho</a>` : ""} · ${plural(v.length, "nota", "notas")}</p>
       ${grave ? `<ul class="chips"><li class="grave">${esc(`Mayor pena: ${grave}`)}</li></ul>` : ""}
       <ol>${v.map((n) => `<li>
-        <div class="meta">${esc(n.fecha)} · ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.medio)}</a>` : `${esc(n.medio)} (link no publicado: la dirección incluye un nombre)`}</div>
+        <div class="meta">${esc(n.fecha)} · ${nota(n.enlace, n.medio, `Abrir la nota en ${n.medio} (otra pestaña)`)}</div>
         <p><strong>${esc(n.titulo)}</strong></p>
         <p>${esc(n.informa)}</p>
         ${n.estado || n.ufi ? `<p class="meta">${esc([n.estado, n.ufi].filter(Boolean).join(" · "))}</p>` : ""}
@@ -235,6 +245,8 @@
     $("causas-mas").addEventListener("click", () => { paginaCausas++; dibujar(); });
     $("g-categoria-mas").addEventListener("click", () => { todasCategorias = !todasCategorias; dibujar(); });
     document.addEventListener("click", (ev) => {
+      const e = ev.target.closest("button[data-enlace]");
+      if (e) { abrir(e.dataset.enlace); return; }
       const b = ev.target.closest("button[data-f]");
       if (!b) return;
       const sel = $("f-" + b.dataset.f);
