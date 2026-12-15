@@ -33,7 +33,7 @@
   --c3: light-dark(#00b894, #00a888);
   --c4: light-dark(#f2a600, #d28e05);
   --c5: light-dark(#6a4ce2, #9887ef);
-  --c6: light-dark(#008a17, #0aac23);
+  --c6: light-dark(#a0522d, #b0603c);
   --c0: light-dark(#8a99a1, #6f8893);
 }
 .c1 { --c: var(--c1); } .c2 { --c: var(--c2); } .c3 { --c: var(--c3); } .c4 { --c: var(--c4); }

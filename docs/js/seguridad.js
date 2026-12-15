@@ -13,7 +13,7 @@
   const COLOR = {
     "Delitos contra la propiedad": 1, "Delitos contra la Administración Pública": 2,
     "Delitos contra la seguridad pública": 3, "Delitos contra la libertad": 4,
-    "Delitos contra las personas": 5, "Delitos contra la integridad sexual": 6,
+    "Delitos contra la integridad sexual": 5, "Delitos contra las personas": 6,
   };
   const OTRAS = "Otras categorías";
   const color = (bien) => `c${COLOR[bien] || 0}`;
