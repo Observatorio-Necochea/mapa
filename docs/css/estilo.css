@@ -547,6 +547,16 @@ a { color: var(--acento); }
 .modo-playa { --acento: #0e7490; --acento-suave: #e0f4f7; }
 .modo-playa .aviso-flotante { right: 12px; max-width: 420px; }
 .modo-playa .aviso-playa { background: #fdecea; color: #7f1d1d; }
+.aviso-playa { font-size: 14px; border-left: 4px solid #b91c1c; }
+.aviso-playa p { margin: 0; }
+.aviso-playa .ap-numeros { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.aviso-playa .ap-numeros a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--radio); background: #ffffff; color: #7f1d1d; text-decoration: none; min-height: 40px; }
+.aviso-playa .ap-numeros a:hover, .aviso-playa .ap-numeros a:focus-visible { background: #fff5f5; outline: 2px solid #b91c1c; outline-offset: 1px; }
+.aviso-playa .ap-icono { flex: none; color: #b91c1c; }
+.aviso-playa .ap-numeros b { display: block; font-size: 17px; line-height: 1.15; }
+.aviso-playa .ap-numeros span { font-size: 13px; line-height: 1.3; }
+.aviso-playa .ap-otros { font-size: 13px; }
+.aviso-playa .ap-otros a { color: #7f1d1d; }
 .pronostico-playa { background: var(--superficie); color: var(--texto); border-left: 4px solid #0e7490; font-size: 14px; }
 .pronostico-playa .pp-titulo { margin: 0 28px 4px 0; }
 .pronostico-playa .pp-fecha { color: var(--texto-suave); font-size: 13px; }
