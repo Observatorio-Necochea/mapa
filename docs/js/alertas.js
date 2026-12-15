@@ -253,7 +253,20 @@
         cuerpo += '<p class="alertas-nota">El canal de datos del SMN no entrega mensajes desde el ' + fechaHora(a.canal_sin_mensajes.desde) +
           ": se muestran las alertas que publicó antes y que todavía no vencieron. Puede haber cambios: " +
           '<a href="' + PAGINA_SMN + '" target="_blank" rel="noopener">alertas en smn.gob.ar</a>.</p>';
+      } else if (a.canal_quieto) {
+        // Canal quieto (pedido de Sebastián, 15/12/2026): entrega mensajes, pero ninguno nuevo desde hace más de 16 horas.
+        cuerpo += '<p class="alertas-nota">El canal de datos del SMN no publica mensajes nuevos desde el ' + fechaHora(a.canal_quieto.ultimo_mensaje) +
+          ", aunque el SMN renueva sus alertas a las 6 y a las 18: puede estar atrasado y haber cambios que todavía no llegaron. " +
+          '<a href="' + PAGINA_SMN + '" target="_blank" rel="noopener">Alertas en smn.gob.ar</a>.</p>';
       }
+    } else if (a.canal_quieto && !a.canal_sin_mensajes) {
+      // Canal quieto sin alertas para el partido: no se puede afirmar que no las haya. Mismo cartel que el del canal vacío.
+      resumen = '<h2 class="alertas-titulo alertas-sin-publicar">' + MOTOSIERRA + "Alertas del SMN sin actualizar</h2>" +
+        '<span class="alerta-dato">El canal del SMN puede estar atrasado. Puede haber alertas vigentes: consultá smn.gob.ar.</span>';
+      cuerpo = '<p class="alerta-dato">Desde el ' + fechaHora(a.canal_quieto.ultimo_mensaje) + " el canal de datos del Servicio Meteorológico " +
+        "Nacional no publica mensajes nuevos para el país, aunque el SMN renueva sus alertas todos los días a las 6 y a las 18. " +
+        "Por eso este sitio no puede confirmar que no haya alertas para el partido. " +
+        '<a href="' + PAGINA_SMN + '" target="_blank" rel="noopener">Ver las alertas en smn.gob.ar</a>.</p>';
     } else if (a.canal_sin_mensajes) {
       // El canal del SMN no entrega mensajes: no se puede afirmar que no haya alertas (pedido de Sebastián, 08/12/2026).
       // Cartel con una motosierra (pedido de Sebastián, 10/12/2026: "agrega un cartel diciendo que no se publican las alertas
