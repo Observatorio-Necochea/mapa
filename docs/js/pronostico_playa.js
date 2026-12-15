@@ -37,7 +37,7 @@
         '<p class="pp-texto">' + esc(p.texto) + "</p>" +
         (marea ? '<p class="pp-sub">Tabla de marea</p><ul class="pp-marea">' + marea + "</ul>" : "") +
         (p.estado_playa ? '<p class="pp-estado">Estado de playa: <span>' + esc(p.estado_playa) + "</span></p>" : "") +
-        '<p class="nota">Fuente: <a href="' + esc(p.fuente.url) + '" target="_blank" rel="noopener">' + esc(p.fuente.nombre) + "</a>, de un guardavidas. Copiado a mano, sin cambios.</p>" +
+        '<p class="nota">Fuente: <a href="' + esc(p.fuente.url) + '" target="_blank" rel="noopener">' + esc(p.fuente.nombre) + "</a>. Datos extraídos a mano.</p>" +
         "</div>";
       const b = el.querySelector(".plegar");
       b.addEventListener("click", function () {
