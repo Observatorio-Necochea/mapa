@@ -1235,18 +1235,18 @@
       "limitaciones": "Depende de lo cargado en OpenStreetMap. Un colaborador relevó y cargó las antenas de Necochea y Quequén el 30/09 y el 01/10/2026: la descarga del 01/10/2026 (base de OSM de las 12:49 UTC) trae 22, todas clasificadas por servicio (antes había 12, casi todas rurales y sin clasificar). El municipio lleva un Registro Municipal de Prestadores de Servicios de Telefonía Celular y Telecomunicaciones (Ordenanza 9010/2016, artículo 9) que no es público. La planilla de repetidoras de radioaficionados de ENACOM no trae coordenadas (DATOS.md, sección 15).",
       "estado": "verificada",
       "elementos": 23,
-      "fecha_datos": "Base de OpenStreetMap al 2026-10-01T12:49:26Z (UTC).",
-      "procesado": "2026-10-01T12:52:08+00:00",
+      "fecha_datos": "Base de OpenStreetMap al 2026-10-21T13:24:36Z (UTC).",
+      "procesado": "2026-10-21T13:28:01+00:00",
       "por_tipo": {
         "Radio y televisión": 9,
         "Telefonía móvil": 12,
         "Usos múltiples": 2
       },
       "verificacion": {
-        "fecha": "2026-10-07",
+        "fecha": "2026-12-15",
         "controles": [
-          "22 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "La respuesta cruda de Overpass no trae elementos de vigilancia.",
+          "23 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
           "Licencia confirmada en https://opendatacommons.org/licenses/odbl/1-0/ (leída el 2026-10-07)."
         ]
       }
