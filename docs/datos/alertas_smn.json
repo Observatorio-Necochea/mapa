@@ -6546,5 +6546,9 @@
     }
   ],
   "en_canal": [],
-  "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado."
+  "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado.",
+  "canal_sin_mensajes": {
+    "desde": "2026-12-15T07:10:31-03:00",
+    "nota": "El canal del SMN no entregó ningún mensaje para el país en las lecturas desde esta hora. No quiere decir que no haya alertas: el SMN puede estar mostrándolas en su página sin publicarlas en el canal."
+  }
 }
