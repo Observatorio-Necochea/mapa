@@ -1039,7 +1039,7 @@
     },
     {
       "organismo": "Colaboradores del proyecto",
-      "url_fuente": "https://github.com/jsbertole-ai/mapa-riesgos-necochea/blob/main/datos/asistencia.json",
+      "url_fuente": "https://github.com/Observatorio-Necochea/mapa/blob/main/datos/asistencia.json",
       "url_datos": "datos/asistencia.json (repositorio del proyecto)",
       "licencia": "CC BY 4.0 (aporte de colaboradores del proyecto)",
       "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
