@@ -159,6 +159,47 @@
     $("sv-m-fechas").textContent = `En la selección actual: ${crit.get("Coincidencia de 2 o más medios independientes") || 0} fechas por coincidencia de medios, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${ss.length - (crit.get("Coincidencia de 2 o más medios independientes") || 0) - (crit.get("Día explícito en una sola fuente") || 0)} aproximadas.`;
   }
 
+  // Informe mensual propio de seguridad vial (pedido de Sebastián, 16/12/2026): sale solo de esta capa, para
+  // seguir mes a mes los siniestros publicados. Cuenta los tres partidos (sin los de partido a confirmar).
+  function informe() {
+    const meses = D.periodo.meses;
+    const m = $("sv-i-mes").value;
+    const i = meses.indexOf(m);
+    const ultimo = meses[meses.length - 1];
+    const parcial = m === ultimo && mesParcial();
+    const previo = i > 0 ? meses[i - 1] : null;
+    const delMes = (mm) => D.siniestros.filter((s) => s.mes === mm && s.partido !== A_CONFIRMAR);
+    const ss = delMes(m);
+    const ant = previo ? delMes(previo) : null;
+    const comparar = (n, a) => (a === null || parcial ? "" : n === a ? `, igual que en ${mesTexto(previo)}`
+      : `, ${Math.abs(n - a)} ${n > a ? "más" : "menos"} que en ${mesTexto(previo)} (${a})`);
+    const completos = meses.filter((mm) => !(mm === ultimo && mesParcial()));
+    const totalCompletos = completos.reduce((t, mm) => t + delMes(mm).length, 0);
+    const promedio = completos.length ? totalCompletos / completos.length : 0;
+    const prom = promedio.toLocaleString("es-AR", { maximumFractionDigits: 1 });
+    const enLista = (pares) => pares.map(([k, n]) => `${k.toLowerCase()} (${n})`).join(", ");
+    const partidos = contar(ss, (s) => s.partido).map(([k, n]) => `${k} ${n}`).join(", ");
+    const veh = contar(ss, (s) => [...new Set(s.vehiculos)]).slice(0, 4);
+    const her = suma(ss, "heridos");
+    const fall = suma(ss, "fallecidos");
+    const fallAnt = ant ? suma(ant, "fallecidos") : null;
+    const graves = suma(ss, "graves");
+    const fiscalia = ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length;
+    const ver = ss.filter((s) => s.verificado).length;
+    $("sv-informe-cuerpo").innerHTML = ss.length ? `
+      <p>En ${esc(mesTexto(m))}${parcial ? ` (hasta el ${esc(D.periodo.hasta)}, el mes no terminó)` : ""} la prensa publicó <strong>${plural(ss.length, "siniestro vial", "siniestros viales")}</strong> en los tres partidos${partidos ? ` (${esc(partidos)})` : ""}${esc(comparar(ss.length, ant && ant.length))}. ${plural(ver, "está verificado", "están verificados")} por dos medios o más.</p>
+      <ul>
+        <li>Por tipo: ${esc(enLista(contar(ss, (s) => s.tipo)))}.</li>
+        ${veh.length ? `<li>Vehículos que más aparecen: ${esc(enLista(veh))}. Un siniestro con varios vehículos cuenta en cada uno.</li>` : ""}
+        <li>Personas heridas informadas: ${her}, en ${plural(ss.filter((s) => s.heridos).length, "siniestro", "siniestros")}${graves ? `; de ellas, ${graves} de gravedad` : ""}.</li>
+        <li>Personas fallecidas: ${fall}${esc(comparar(fall, fallAnt))}.</li>
+        <li>Con fiscalía o causa penal informada: ${fiscalia}. Con fuga del conductor: ${ss.filter((s) => s.fuga).length}. Con alcohol informado: ${ss.filter((s) => s.alcohol).length}.</li>
+        <li>${parcial ? `Como referencia, el promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes.` : `El promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes; este mes quedó ${ss.length > promedio ? "por encima" : ss.length < promedio ? "por debajo" : "en el promedio"}.`}</li>
+      </ul>
+      <p class="meta">Resumen automático que sale de esta capa, no de la base de delitos. Son siniestros publicados, no todos los que ocurrieron: una diferencia entre meses puede deberse a cuánto se publicó.</p>`
+      : `<p>En ${esc(mesTexto(m))} no hay siniestros viales publicados en esta capa.</p>`;
+  }
+
   function redibujar() { pagina = 1; dibujar(); }
 
   function iniciar() {
@@ -169,6 +210,12 @@
     const confirmar = D.siniestros.filter((s) => s.partido === A_CONFIRMAR).length;
     if (confirmar) $("sf-partido").insertAdjacentHTML("beforeend", `<option value="${A_CONFIRMAR}">Partido a confirmar (${confirmar})</option>`);
     $("sv-hasta").textContent = D.periodo.hasta || "";
+    // El informe abre en el último mes completo; el mes en curso aparece marcado como parcial.
+    const ultimo = meses[meses.length - 1];
+    $("sv-i-mes").innerHTML = [...meses].reverse().map((m) => `<option value="${esc(m)}">${esc(mesTexto(m))}${m === ultimo && mesParcial() ? ` (hasta el ${esc(D.periodo.hasta)})` : ""}</option>`).join("");
+    if (mesParcial() && meses.length > 1) $("sv-i-mes").value = meses[meses.length - 2];
+    $("sv-i-mes").addEventListener("change", informe);
+    informe();
     $("sv-a-confirmar").textContent = confirmar ? `${plural(confirmar, "siniestro ocurrió", "siniestros ocurrieron")} en rutas donde la nota no permite saber de qué lado del límite del partido fue: no se cuentan en los tres partidos y se ven con la opción "Partido a confirmar".` : "";
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
     $("sv-m-fuentes").textContent = `La capa usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
