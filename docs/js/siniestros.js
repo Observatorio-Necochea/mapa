@@ -139,6 +139,8 @@
     const porPartido = D.siniestros.filter((s) => coincide(s, e, "partido"));
     barras("sg-partido", contar(porPartido, (s) => s.partido), "partido", null, porPartido.length);
 
+    // Con 1, los rótulos van en singular ("persona fallecida", "siniestro con...").
+    const uno = (t) => t.replace(/^personas (\w+)as/, "persona $1a").replace(/ informadas$/, " informada").replace(/^siniestros /, "siniestro ");
     const ind = [
       [suma(ss, "heridos"), "personas heridas informadas"],
       [ss.filter((s) => s.heridos).length, "siniestros con al menos una persona herida"],
@@ -146,7 +148,7 @@
       [ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length, "con fiscalía o causa penal informada"],
       [ss.filter((s) => s.delitos.length).length, "también en la base de hechos delictivos"],
     ];
-    $("sv-indicadores").innerHTML = ind.map(([n, t, c]) => `<div class="ind${c ? ` ${c}` : ""}"><strong>${n}</strong><span>${esc(t)}</span></div>`).join("");
+    $("sv-indicadores").innerHTML = ind.map(([n, t, c]) => `<div class="ind${c ? ` ${c}` : ""}"><strong>${n}</strong><span>${esc(n === 1 ? uno(t) : t)}</span></div>`).join("");
 
     const visibles = ss.slice(0, pagina * POR_PAGINA);
     $("sv-lista").innerHTML = visibles.map(siniestroHtml).join("");
@@ -160,7 +162,7 @@
     $("sv-m-fechas").textContent = `En la selección actual: ${crit.get("Coincidencia de 2 o más medios independientes") || 0} fechas por coincidencia de medios, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${ss.length - (crit.get("Coincidencia de 2 o más medios independientes") || 0) - (crit.get("Día explícito en una sola fuente") || 0)} aproximadas.`;
   }
 
-  // Informe mensual propio de seguridad vial (pedido de Sebastián, 16/12/2026): sale solo de esta capa, para
+  // Informe mensual propio de seguridad vial (pedido de Sebastián, 16/12/2026): sale solo de estos datos, para
   // seguir mes a mes los siniestros publicados. Cuenta los tres partidos (sin los de partido a confirmar).
   function informe() {
     const meses = D.periodo.meses;
@@ -197,8 +199,8 @@
         <li>Con fiscalía o causa penal informada: ${fiscalia}. Con fuga del conductor: ${ss.filter((s) => s.fuga).length}. Con alcohol informado: ${ss.filter((s) => s.alcohol).length}.</li>
         <li>${parcial ? `Como referencia, el promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes.` : `El promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes; este mes quedó ${ss.length > promedio ? "por encima" : ss.length < promedio ? "por debajo" : "en el promedio"}.`}</li>
       </ul>
-      <p class="meta">Resumen automático que sale de esta capa, no de la base de delitos. Son siniestros publicados, no todos los que ocurrieron: una diferencia entre meses puede deberse a cuánto se publicó.</p>`
-      : `<p>En ${esc(mesTexto(m))} no hay siniestros viales publicados en esta capa.</p>`;
+      <p class="meta">Resumen automático que sale de los datos de esta página, no de los de delitos. Son siniestros publicados, no todos los que ocurrieron: una diferencia entre meses puede deberse a cuánto se publicó.</p>`
+      : `<p>En ${esc(mesTexto(m))} no hay siniestros viales publicados.</p>`;
   }
 
   function redibujar() { pagina = 1; dibujar(); }
@@ -220,7 +222,7 @@
     $("sv-a-confirmar").textContent = confirmar ? `${plural(confirmar, "siniestro ocurrió", "siniestros ocurrieron")} en rutas donde la nota no permite saber de qué lado del límite del partido fue: no se cuentan en los tres partidos y se ven con la opción "Partido a confirmar".` : "";
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
     if (D.generado) $("sv-pie").textContent = `Datos: relevamiento de notas de prensa del 01-07-2026 al ${D.periodo.hasta || ""}; actualizados el ${D.generado}. Solo fuentes públicas. Sitio en construcción.`;
-    $("sv-m-fuentes").textContent = `La capa usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
+    $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
 
     $("sv-filtros").addEventListener("input", redibujar);
     $("sv-filtros").addEventListener("submit", (ev) => ev.preventDefault());
