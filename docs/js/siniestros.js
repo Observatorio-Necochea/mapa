@@ -103,7 +103,7 @@
     const chips = [];
     if (s.fallecidos) chips.push([`${plural(s.fallecidos, "persona fallecida", "personas fallecidas")}`, "fatal"]);
     if (s.heridos) chips.push([`${plural(s.heridos, "persona herida", "personas heridas")}${s.graves ? `, ${s.graves} de gravedad` : ""}`]);
-    else if (s.heridos === 0) chips.push(["Sin heridos informados"]);
+    else if (s.heridos === 0 && !s.fallecidos) chips.push(["Sin heridos informados"]);
     if (!s.verificado) chips.push(["Una sola fuente", "borrador"]);
     if (s.fuga) chips.push(["Un conductor se fue del lugar"]);
     if (s.alcohol) chips.push(["Alcohol informado por la fuente"]);
