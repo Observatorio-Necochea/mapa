@@ -6,6 +6,16 @@
     "descripcion": "Canal de un guardavidas que trabaja todos los días en la playa de Necochea."
   },
   "fecha": "2026-12-16",
-  "texto": "Adelanto del miércoles 16 de diciembre: día soleado por la mañana, con mayor nubosidad por la tarde. Viento del sector NOROESTE leve, con algunas ráfagas. La máxima rondará los 28 °C 🏝",
-  "marea": []
+  "texto": "Buen día, soleado ☀ con viento NOR-NOROESTE leve durante la mayor parte del día. Cerca del mediodía aparecerán algunas nubes ☁. El ☀ está fuerte y es importante la protección solar y la sombrilla ⛱",
+  "marea": [
+    {
+      "tipo": "pleamar",
+      "texto": "Pleamar hasta 11:07"
+    },
+    {
+      "tipo": "bajamar",
+      "texto": "Bajamar hasta 18:13"
+    }
+  ],
+  "estado_playa": "👍"
 }
