@@ -192,20 +192,10 @@ button.suave { background: transparent; color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* Capa "Siniestros viales" (pedido de Sebastián, 15/12/2026: "Capa aparte"). Reusa los gráficos y el
-   listado de arriba; el color es por tipo de siniestro. Sin rosa: queda para los delitos de mayor pena. */
-.sv-cabeza { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: end; margin-bottom: 22px; }
-.sv-cabeza .cifra { margin-top: 0; }
-#sv-total { font-size: clamp(56px, 10vw, 104px); font-weight: 700; letter-spacing: -0.02em; }
+/* Página "Datos sobre seguridad vial" (seguridad-vial.html, pedido de Sebastián, 16/12/2026: página aparte).
+   Usa los mismos gráficos y listado que la página de delitos; el color es por tipo de siniestro. Sin rosa:
+   queda para los delitos de mayor pena. */
+#sv-total { font-size: clamp(64px, 12vw, 128px); font-weight: 700; letter-spacing: -0.02em; }
 #sv-total-texto { font-size: clamp(18px, 2.2vw, 24px); }
-.sv-listado { font-size: clamp(20px, 2.4vw, 26px); margin: 32px auto 8px; }
-.sv-metodo { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
 .chips li.fatal { border-color: var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; }
 .ind.fatal { border-color: var(--soft); }
-@media (max-width: 860px) {
-  .sv-cabeza { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Informe mensual de seguridad vial, dentro de la capa de siniestros. */
-.sv-informe { margin: 8px 0 28px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
-.sv-informe h3 { margin: 0 0 14px; }

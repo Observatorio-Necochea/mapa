@@ -10,7 +10,7 @@ Una vez publicado, el sitio queda en https://observatorio-necochea.github.io/map
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `docs/` | El sitio completo: `index.html` (portada "Observatorio Necochea"), `mapa.html` (mapa), `metodologia.html`, `playa.html` (mapa de servicios de playa), `seguridad.html` (datos públicos sobre la seguridad, DATOS.md sección 38, con la capa de siniestros viales de la sección 39), estilos, código, íconos, manifiesto y service worker. |
+| `docs/` | El sitio completo: `index.html` (portada "Observatorio Necochea"), `mapa.html` (mapa), `metodologia.html`, `playa.html` (mapa de servicios de playa), `seguridad.html` (datos públicos sobre la seguridad, DATOS.md sección 38), `seguridad-vial.html` (datos sobre seguridad vial, sección 39), estilos, código, íconos, manifiesto y service worker. |
 | `docs/datos/` | Las capas ya procesadas (GeoJSON) y `capas.json`, el registro que lee el sitio con fuente, fecha, licencia y estado de cada capa. |
 | `docs/vendor/leaflet/` | Leaflet 1.9.4 (licencia BSD de 2 cláusulas), copiado desde npm. |
 | `docs/vendor/lucide/` | Íconos de las marcas y los botones del mapa, de Lucide (`lucide-static` 1.59.0, licencia ISC; algunos íconos, MIT), armados con `scripts/armar_iconos.py`. |

@@ -18,7 +18,7 @@
 <nav class="band barra" aria-label="Secciones">
   <a class="marca" href="./" title="Volver a la portada">Observatorio <span>Necochea</span></a>
   <div class="secciones">
-    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#siniestros">Siniestros viales</a><a href="#sv-informe">Informe vial</a><a href="#metodologia">Metodología</a>
+    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#metodologia">Metodología</a>
   </div>
 </nav>
 
@@ -105,80 +105,6 @@
     <button type="button" id="causas-mas" class="mas" hidden>Ver más causas</button>
   </section>
 
-  <section id="siniestros" class="band siniestros">
-    <h2>Siniestros viales</h2>
-    <p class="nota">Capa aparte: choques, vuelcos, despistes, atropellos y caídas publicados por la prensa entre el 01-07-2026 y el <span id="sv-hasta"></span>. Tiene su propio conteo y no se suma a los hechos delictivos de arriba. Cuando un siniestro también está en esa base, porque intervino una fiscalía o hubo una persecución, se indica y no se cuenta dos veces.</p>
-    <div id="sv-informe" class="sv-informe">
-      <h3>Informe del mes de seguridad vial</h3>
-      <div class="informe">
-        <label for="sv-i-mes">Mes del informe
-          <select id="sv-i-mes"></select>
-        </label>
-        <div id="sv-informe-cuerpo" class="informe-cuerpo" aria-live="polite"></div>
-      </div>
-    </div>
-    <div class="sv-cabeza">
-      <div>
-        <p class="cifra"><span id="sv-total">0</span><span id="sv-total-texto">siniestros viales</span></p>
-        <p id="sv-resumen" class="resumen" aria-live="polite"></p>
-      </div>
-      <form id="sv-filtros" class="filtros" aria-label="Filtros de siniestros viales">
-        <label for="sf-partido">Partido
-          <select id="sf-partido"><option value="">Los tres partidos</option><option>Necochea</option><option>Lobería</option><option>San Cayetano</option></select>
-        </label>
-        <label for="sf-mes">Mes
-          <select id="sf-mes"></select>
-        </label>
-        <label for="sf-tipo">Tipo de siniestro
-          <select id="sf-tipo"></select>
-        </label>
-        <label for="sf-vehiculo">Vehículo involucrado
-          <select id="sf-vehiculo"></select>
-        </label>
-        <label for="sf-estado">Qué siniestros
-          <select id="sf-estado"><option value="">Todos (incluye los de una sola fuente)</option><option value="ver">Solo verificados</option></select>
-        </label>
-        <label for="sf-texto">Buscar en el texto
-          <input id="sf-texto" type="search" placeholder="moto, ruta, Quequén..." autocomplete="off">
-        </label>
-        <button type="button" id="sf-limpiar">Limpiar filtros</button>
-      </form>
-    </div>
-    <p class="nota">Tocá una barra para filtrar por ese mes, tipo, vehículo o partido; tocala de nuevo para sacar el filtro. Cada tipo de siniestro tiene su color.</p>
-    <div class="graficos">
-      <div class="panel ancho">
-        <h3>Por mes</h3>
-        <div id="sg-meses" class="columnas" role="group" aria-label="Siniestros viales por mes"></div>
-        <p id="sg-meses-leyenda" class="leyenda"></p>
-        <p id="sg-parcial" class="meta" hidden></p>
-      </div>
-      <div class="panel">
-        <h3>Por tipo de siniestro</h3>
-        <div id="sg-tipo" class="barras"></div>
-      </div>
-      <div class="panel">
-        <h3>Vehículos involucrados</h3>
-        <div id="sg-vehiculo" class="barras"></div>
-        <p class="meta">Un siniestro con un auto y una moto cuenta en las dos barras.</p>
-        <h3 style="margin-top:18px">Por partido</h3>
-        <div id="sg-partido" class="barras"></div>
-      </div>
-    </div>
-    <div id="sv-indicadores" class="indicadores"></div>
-    <h3 class="sv-listado">Siniestros</h3>
-    <p class="nota">Del más reciente al más antiguo. La fecha es la del siniestro; "aprox." indica que solo se conoce un rango.</p>
-    <ol id="sv-lista" class="lista"></ol>
-    <p id="sv-vacio" class="vacio" hidden>Ningún siniestro coincide con estos filtros.</p>
-    <button type="button" id="sv-mas" class="mas" hidden>Ver más siniestros</button>
-    <div class="metodo sv-metodo">
-      <p><strong>Qué entra.</strong> Todo siniestro de tránsito ocurrido en los partidos de Necochea, Lobería o San Cayetano que publicó al menos un medio, haya o no intervención judicial: choques entre vehículos, contra objetos fijos o animales, vuelcos, despistes, atropellos y caídas de moto o bicicleta. Las notas que solo recuerdan un siniestro anterior a julio, o que ocurrió fuera del departamento judicial, quedan afuera. <span id="sv-a-confirmar"></span></p>
-      <p><strong>Por qué va aparte.</strong> En la base de hechos delictivos un siniestro vial entra solo si la prensa informa una fiscalía o una denuncia; acá entran todos. Por eso esta capa no se suma a aquella, y cuando un siniestro está en las dos se anota el código del hecho.</p>
-      <p><strong>Verificado y fechas.</strong> Un siniestro es verificado si lo publicaron al menos dos medios distintos. La fecha es la del siniestro si dos medios la dan por su cuenta o si una nota da el día; si no, se anota un rango y cuenta en el mes en que se publicó. <span id="sv-m-ver"></span> <span id="sv-m-fechas"></span></p>
-      <p><strong>Fuentes y huecos.</strong> <span id="sv-m-fuentes"></span> Faltan por revisar las notas de noviembre y parte de diciembre de Ahora!; de Ecos Diarios, la primera mitad de noviembre se revisó solo en su sección de policiales. Necochea Digital y NDEN no tienen un listado que se pueda recorrer. Lo que no llegó a la prensa no está, y es probable que eso pase más con los choques sin heridos.</p>
-      <p><strong>Qué no muestra.</strong> No hay mapa ni esquinas, calles o kilómetros: solo el partido, la localidad y, fuera de la ciudad, la ruta o la zona. No aparecen nombres de personas. Cada nota se abre al tocar su título, sin mostrar la dirección.</p>
-    </div>
-  </section>
-
   <section id="metodologia" class="band claro">
     <h2>Qué mide esta base y qué no</h2>
     <div class="metodo">
@@ -201,7 +127,6 @@
 </footer>
 
 <script src="js/seguridad.js"></script>
-<script src="js/siniestros.js"></script>
 <script>
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
