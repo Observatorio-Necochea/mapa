@@ -18,7 +18,7 @@
 <nav class="band barra" aria-label="Secciones">
   <a class="marca" href="./" title="Volver a la portada">Observatorio <span>Necochea</span></a>
   <div class="secciones">
-    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#siniestros">Siniestros viales</a><a href="#metodologia">Metodología</a>
+    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#siniestros">Siniestros viales</a><a href="#sv-informe">Informe vial</a><a href="#metodologia">Metodología</a>
   </div>
 </nav>
 
@@ -108,6 +108,15 @@
   <section id="siniestros" class="band siniestros">
     <h2>Siniestros viales</h2>
     <p class="nota">Capa aparte: choques, vuelcos, despistes, atropellos y caídas publicados por la prensa entre el 01-07-2026 y el <span id="sv-hasta"></span>. Tiene su propio conteo y no se suma a los hechos delictivos de arriba. Cuando un siniestro también está en esa base, porque intervino una fiscalía o hubo una persecución, se indica y no se cuenta dos veces.</p>
+    <div id="sv-informe" class="sv-informe">
+      <h3>Informe del mes de seguridad vial</h3>
+      <div class="informe">
+        <label for="sv-i-mes">Mes del informe
+          <select id="sv-i-mes"></select>
+        </label>
+        <div id="sv-informe-cuerpo" class="informe-cuerpo" aria-live="polite"></div>
+      </div>
+    </div>
     <div class="sv-cabeza">
       <div>
         <p class="cifra"><span id="sv-total">0</span><span id="sv-total-texto">siniestros viales</span></p>
