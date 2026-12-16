@@ -1,4 +1,4 @@
-"""Arma docs/datos/siniestros.json, la capa "Siniestros viales" de la página de seguridad
+"""Arma docs/datos/siniestros.json, los datos de la página "Datos sobre seguridad vial" (seguridad-vial.html)
 (pedido de Sebastián, 15/12/2026: relevar los accidentes de tránsito de julio a hoy, "Capa aparte").
 
 Uso:  python3 scripts/armar_siniestros.py RUTA_DE_LA_PLANILLA.xlsx

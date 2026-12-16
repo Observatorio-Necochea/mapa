@@ -1112,9 +1112,9 @@ Pedido de Sebastián (15/12/2026): un botón en la portada, "Datos públicos sob
 | Informe del mes | La página arma un resumen de cada mes con los datos verificados. El texto escrito de cada informe va en `docs/datos/seguridad_informes.json` y se publica solo con la aprobación de Sebastián |
 | Limitaciones | Son hechos publicados, no estadística oficial: lo que no se denuncia ni se publica (la cifra negra) no está. Una diferencia entre meses puede deberse a cuánto se publicó. Las fuentes de Facebook (policía comunal, DDI, Fiscalía) quedan para más adelante |
 
-## 39. Siniestros viales · **Relevamiento propio de prensa, capa aparte** · página `seguridad.html`, en revisión desde el 16/12/2026
+## 39. Siniestros viales · **Relevamiento propio de prensa, página propia** · página `seguridad-vial.html`, en revisión desde el 16/12/2026
 
-Pedido de Sebastián (15/12/2026): relevar los accidentes de tránsito publicados desde julio ("entre una moto y un auto, entre dos autos, camioneta, lo que sea. O incluso alguna persona que sufrió un accidente porque, no sé, se cayó de la bicicleta"). Ante el choque con la regla v3 de la base de delitos (los siniestros viales entran allí solo con fiscalía o denuncia), eligió "Capa aparte": conteo propio, que no se suma a los hechos delictivos.
+Pedido de Sebastián (15/12/2026): relevar los accidentes de tránsito publicados desde julio ("entre una moto y un auto, entre dos autos, camioneta, lo que sea. O incluso alguna persona que sufrió un accidente porque, no sé, se cayó de la bicicleta"). Ante el choque con la regla v3 de la base de delitos (los siniestros viales entran allí solo con fiscalía o denuncia), eligió "Capa aparte": conteo propio, que no se suma a los hechos delictivos. El 16/12/2026 pidió que tenga su propia página ("Cada botón tiene que llevar a una página aparte, independiente, porque si no se pierde la claridad"): pasó de una sección dentro de `seguridad.html` a `seguridad-vial.html`, a la que lleva el botón "Datos sobre seguridad vial" de la portada.
 
 | Campo | Detalle |
 |---|---|

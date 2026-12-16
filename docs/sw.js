@@ -6,13 +6,14 @@
  * ni se guardan: la política de uso de OpenStreetMap prohíbe el uso sin
  * conexión y la descarga anticipada.
  */
-const CACHE = "mapa-riesgos-v167";
+const CACHE = "mapa-riesgos-v168";
 const BASE = [
   "./",
   "index.html",
   "mapa.html",
   "playa.html",
   "seguridad.html",
+  "seguridad-vial.html",
   "css/seguridad.css",
   "js/seguridad.js",
   "js/siniestros.js",

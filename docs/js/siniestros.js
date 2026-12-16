@@ -1,7 +1,8 @@
-/* Capa "Siniestros viales" de la página de seguridad (pedido de Sebastián, 15/12/2026: "Capa aparte").
- * Lee datos/siniestros.json (scripts/armar_siniestros.py). Es independiente de seguridad.js: sus propios
- * filtros, gráficos y listado, y no suma a los totales de hechos delictivos. Usa atributos propios
- * (data-sf, data-sv-enlace) para no mezclarse con los botones de la base de delitos. */
+/* Página "Datos sobre seguridad vial" (seguridad-vial.html). Nació como capa aparte dentro de la página de
+ * seguridad (pedido de Sebastián, 15/12/2026: "Capa aparte") y desde el 16/12/2026 tiene página propia ("Cada
+ * botón tiene que llevar a una página aparte, independiente"). Lee datos/siniestros.json
+ * (scripts/armar_siniestros.py). No usa seguridad.js: sus propios filtros, gráficos, informe y listado, y no
+ * suma a los totales de hechos delictivos. */
 (() => {
   "use strict";
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -218,6 +219,7 @@
     informe();
     $("sv-a-confirmar").textContent = confirmar ? `${plural(confirmar, "siniestro ocurrió", "siniestros ocurrieron")} en rutas donde la nota no permite saber de qué lado del límite del partido fue: no se cuentan en los tres partidos y se ven con la opción "Partido a confirmar".` : "";
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
+    if (D.generado) $("sv-pie").textContent = `Datos: relevamiento de notas de prensa del 01-07-2026 al ${D.periodo.hasta || ""}; actualizados el ${D.generado}. Solo fuentes públicas. Sitio en construcción.`;
     $("sv-m-fuentes").textContent = `La capa usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
 
     $("sv-filtros").addEventListener("input", redibujar);
@@ -228,7 +230,7 @@
       redibujar();
     });
     $("sv-mas").addEventListener("click", () => { pagina++; dibujar(); });
-    $("siniestros").addEventListener("click", (ev) => {
+    $("vial").addEventListener("click", (ev) => {
       const n = ev.target.closest("button[data-sv-enlace]");
       if (n) { abrir(n.dataset.svEnlace); return; }
       const b = ev.target.closest("[data-sf]");
