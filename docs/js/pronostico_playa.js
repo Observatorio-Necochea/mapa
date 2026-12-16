@@ -36,6 +36,7 @@
         (deHoy ? "de hoy, " + fechaCorta(p.fecha) : adelanto ? "adelanto para el " + fechaCorta(p.fecha) : "del " + fechaCorta(p.fecha) + ": no es el de hoy") + "</span></p>" +
         '<div class="pp-cuerpo">' +
         '<p class="pp-texto">' + esc(p.texto) + "</p>" +
+        (p.actualizacion ? '<p class="pp-texto"><strong>Actualización ⚠:</strong> ' + esc(p.actualizacion) + "</p>" : "") +
         (marea ? '<p class="pp-sub">Tabla de marea</p><ul class="pp-marea">' + marea + "</ul>" : "") +
         (p.estado_playa ? '<p class="pp-estado">Estado de playa: <span>' + esc(p.estado_playa) + "</span></p>" : "") +
         '<p class="nota">Fuente: <a href="' + esc(p.fuente.url) + '" target="_blank" rel="noopener">' + esc(p.fuente.nombre) + "</a>. Datos extraídos a mano.</p>" +
