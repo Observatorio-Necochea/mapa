@@ -290,6 +290,7 @@ h1 span { display: block; color: var(--costa); }
 .entrar:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
 .entrar-playa { background: #7fd3e0; }
 .entrar-seguridad { background: #dff1f7; }
+.entrar-vial { background: #fbe3bd; }
 /* Enlace a Satellites on Fire (pedido de Sebastián, 04/12/2026): incendios en tiempo real en un sitio externo, con la
  * llama de Lucide (la misma del inventario para "Incendio") en el color de los focos de calor.
  * Es solo un enlace: sus términos no permiten distribuir sus datos (ver DATOS.md, amenaza "Incendios"). */
@@ -469,6 +470,12 @@ h1, .bajada, .herramienta { transition: opacity 0.9s ease, transform 0.9s ease; 
            la prensa y novedades de causas, sin nombres ni domicilios. DATOS.md, sección 38. -->
       <a class="entrar entrar-seguridad" href="seguridad.html">
         <span>Datos públicos sobre la seguridad<small>Hechos publicados y causas · Necochea, Lobería y San Cayetano</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- Cuarta herramienta (pedido de Sebastián, 16/12/2026): la capa aparte de siniestros viales, dentro de la página de
+           seguridad. DATOS.md, sección 39. -->
+      <a class="entrar entrar-vial" href="seguridad.html#siniestros">
+        <span>Datos sobre seguridad vial<small>Siniestros viales publicados por la prensa · desde julio de 2026</small></span>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="externo" href="https://app.satellitesonfire.com/" target="_blank" rel="noopener" data-aviso="aviso-sof"
