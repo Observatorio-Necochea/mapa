@@ -37,8 +37,11 @@
     <label for="f-mes">Mes
       <select id="f-mes"></select>
     </label>
+    <label for="f-grupo">Categoría de hecho
+      <select id="f-grupo"><option value="">Todas las categorías</option></select>
+    </label>
     <label for="f-categoria">Tipo de hecho
-      <select id="f-categoria"><option value="">Todas las categorías</option></select>
+      <select id="f-categoria" disabled><option value="">Elegí primero una categoría</option></select>
     </label>
     <label for="f-estado">Qué hechos
       <select id="f-estado"><option value="ver">Solo verificados</option><option value="">Todos (incluye los de una sola fuente)</option></select>
@@ -54,15 +57,16 @@
 <main>
   <section id="graficos" class="band">
     <h2>Cómo se reparten</h2>
-    <p class="nota">Tocá una barra para filtrar todo por ese mes, tipo o partido; tocala de nuevo para sacar el filtro.</p>
+    <p class="nota">Tocá una barra para filtrar todo por ese mes, categoría, tipo o partido; tocala de nuevo para sacar el filtro. Cada categoría de hecho tiene su color; el rosa queda solo para los hechos de mayor pena.</p>
     <div class="graficos">
       <div class="panel ancho">
         <h3>Por mes</h3>
         <div id="g-meses" class="columnas" role="group" aria-label="Hechos por mes"></div>
-        <p class="leyenda"><span><i></i>Hechos</span><span><i class="rosa"></i>De ellos, de mayor pena</span></p>
+        <p id="g-meses-leyenda" class="leyenda"></p>
       </div>
       <div class="panel">
-        <h3>Por tipo de hecho</h3>
+        <h3 id="g-categoria-titulo">Por categoría de hecho</h3>
+        <button type="button" id="g-categoria-volver" class="volver suave" hidden>Volver a todas las categorías</button>
         <div id="g-categoria" class="barras"></div>
         <button type="button" id="g-categoria-mas" class="mas suave" hidden>Ver todas las categorías</button>
       </div>

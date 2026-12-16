@@ -8,6 +8,16 @@
   const POR_PAGINA = 40;
   const CAUSAS_POR_PAGINA = 12;
   const CATEGORIAS_VISIBLES = 10;
+  // Un color fijo por categoría de hecho (bien jurídico, como en la IPP), siempre el mismo aunque cambien
+  // los filtros. Las categorías chicas comparten el gris. El rosa no está: queda para los de mayor pena.
+  const COLOR = {
+    "Delitos contra la propiedad": 1, "Delitos contra la Administración Pública": 2,
+    "Delitos contra la seguridad pública": 3, "Delitos contra la libertad": 4,
+    "Delitos contra la integridad sexual": 5, "Delitos contra las personas": 6,
+  };
+  const OTRAS = "Otras categorías";
+  const color = (bien) => `c${COLOR[bien] || 0}`;
+  const grupoColor = (bien) => (COLOR[bien] ? bien : OTRAS);
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const mesTexto = (m) => { const [mm, aa] = String(m).split("-"); return `${MESES[+mm - 1] || m} de ${aa}`; };
@@ -24,21 +34,33 @@
   let paginaHechos = 1;
   let paginaCausas = 1;
   let todasCategorias = false;
+  const TIPOS = new Map(); // categoría de hecho -> sus tipos presentes en los datos, en el orden del esquema
+
+  // El menú de tipos depende de la categoría: sin categoría queda bloqueado.
+  function armarTipos() {
+    const g = $("f-grupo").value, sel = $("f-categoria"), antes = sel.value;
+    const tipos = TIPOS.get(g) || [];
+    sel.disabled = !g;
+    sel.innerHTML = g ? '<option value="">Todos los tipos</option>' + tipos.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")
+      : '<option value="">Elegí primero una categoría</option>';
+    sel.value = tipos.includes(antes) ? antes : "";
+  }
 
   const estado = () => ({
     ver: $("f-estado").value === "ver", partido: $("f-partido").value, mes: $("f-mes").value,
-    categoria: $("f-categoria").value, grave: $("f-grave").checked, texto: norm($("f-texto").value.trim()),
+    grupo: $("f-grupo").value, categoria: $("f-categoria").value, grave: $("f-grave").checked, texto: norm($("f-texto").value.trim()),
   });
 
   // "sin" deja afuera un filtro: cada gráfico muestra el reparto de su propia dimensión.
   function coincide(h, e, sin = "") {
     return (!e.ver || h.verificado) && (sin === "partido" || !e.partido || h.partido === e.partido) &&
       (sin === "mes" || !e.mes || h.mes === e.mes) && (sin === "categoria" || !e.categoria || h.categoria === e.categoria) &&
+      (sin === "grupo" || !e.grupo || h.bien === e.grupo) &&
       (!e.grave || h.mayor_pena) &&
-      (!e.texto || [h.descripcion, h.categoria, h.modalidad, h.localidad, h.calificacion, h.secundarios, ...h.fuentes.flatMap((f) => [f.medio, f.titulo])].some((t) => norm(t).includes(e.texto)));
+      (!e.texto || [h.descripcion, h.bien, h.categoria, h.modalidad, h.localidad, h.calificacion, h.secundarios, ...h.fuentes.flatMap((f) => [f.medio, f.titulo])].some((t) => norm(t).includes(e.texto)));
   }
 
-  function barras(id, pares, filtro, graves) {
+  function barras(id, pares, filtro, graves, colorDe) {
     const max = Math.max(1, ...pares.map((p) => p[1]));
     const activo = filtro ? estado()[filtro] : "";
     $(id).innerHTML = pares.length ? pares.map(([k, n]) => {
@@ -47,7 +69,7 @@
       const rotulo = filtro
         ? `<button type="button" data-f="${filtro}" data-v="${esc(k)}" aria-pressed="${activo === k}" title="${esc(`${k}: ${plural(n, "hecho", "hechos")}${g ? `, ${g} de mayor pena` : ""}. Tocá para filtrar.`)}">${esc(k)}</button>`
         : `<span>${esc(k)}</span>`;
-      return `<div class="fila${activo === k ? " activa" : ""}">${rotulo}<div class="pista" aria-hidden="true">${g ? `<span class="rosa" style="width:${ancho(g)}%"></span>` : ""}<span style="width:${ancho(n - g)}%"></span></div><b>${n}</b></div>`;
+      return `<div class="fila${activo === k ? " activa" : ""}${colorDe ? ` ${colorDe(k)}` : ""}">${rotulo}<div class="pista" aria-hidden="true">${g ? `<span class="rosa" style="width:${ancho(g)}%"></span>` : ""}<span style="width:${ancho(n - g)}%"></span></div><b>${n}</b></div>`;
     }).join("") : '<p class="nota">Sin datos con estos filtros.</p>';
   }
 
@@ -77,13 +99,20 @@
     const meses = D.periodo.meses;
     const max = Math.max(1, ...meses.map((m) => hs.filter((h) => h.mes === m).length));
     $("g-meses").classList.toggle("con-filtro", Boolean(e.mes));
+    // Orden fijo de las capas: el de los colores, con las categorías chicas juntas arriba.
+    const capas = [...Object.keys(COLOR), OTRAS].filter((c) => hs.some((h) => grupoColor(h.bien) === c));
+    $("g-meses-leyenda").innerHTML = capas.map((c) => `<span><i class="${c === OTRAS ? "c0" : color(c)}"></i>${esc(c.replace(/^Delitos c/, "C"))}</span>`).join("") +
+      '<span><b class="marca-rosa" aria-hidden="true">●</b>Hechos de mayor pena</span>';
     $("g-meses").innerHTML = meses.map((m) => {
-      const n = hs.filter((h) => h.mes === m).length;
-      const g = hs.filter((h) => h.mes === m && h.mayor_pena).length;
+      const delMes = hs.filter((h) => h.mes === m);
+      const n = delMes.length;
+      const g = delMes.filter((h) => h.mayor_pena).length;
+      const pisos = capas.map((c) => [c, delMes.filter((h) => grupoColor(h.bien) === c).length]).filter(([, k]) => k)
+        .map(([c, k]) => `<i class="${c === OTRAS ? "c0" : color(c)}" style="height:${(k / n * 100).toFixed(1)}%"></i>`).join("");
       return `<button type="button" class="col${e.mes === m ? " activa" : ""}" data-f="mes" data-v="${esc(m)}" aria-pressed="${e.mes === m}"
         title="${esc(`${mesTexto(m)}: ${plural(n, "hecho", "hechos")}, ${g} de mayor pena. Tocá para filtrar.`)}"
         aria-label="${esc(`${mesTexto(m)}: ${plural(n, "hecho", "hechos")}, ${g} de mayor pena`)}">
-        <span class="n">${n}</span><span class="torre" style="height:${(n / max * 100).toFixed(1)}%"><i style="height:${n ? (g / n * 100).toFixed(1) : 0}%"></i></span><span class="rotulo">${esc(mesCorto(m))}</span></button>`;
+        <span class="n">${n}</span><span class="torre" style="height:${(n / max * 100).toFixed(1)}%">${pisos}</span><span class="rotulo">${esc(mesCorto(m))}</span>${g ? `<span class="graves" aria-hidden="true">● ${g}</span>` : '<span class="graves" aria-hidden="true"></span>'}</button>`;
     }).join("");
   }
 
@@ -124,6 +153,7 @@
     if (h.fuero && h.fuero !== "Penal provincial (mayores)") chips.push([h.fuero]);
     const lugar = [h.partido, h.localidad && h.localidad !== h.partido && h.localidad !== "Sin precisar" ? h.localidad : null].filter(Boolean).join(", ");
     return `<li class="hecho${h.mayor_pena ? " grave" : ""}" id="${esc(h.id)}"><div class="cuando">${fechaHecho(h)}</div><div>
+      <p class="familia ${color(h.bien)}"><i aria-hidden="true"></i>${esc(h.bien)}</p>
       <h3>${esc(h.categoria)}</h3>
       <div class="lugar">${esc(lugar)}${h.ufi ? ` · ${esc(h.ufi)}` : ""}</div>
       <p>${esc(h.descripcion)}</p>
@@ -178,6 +208,7 @@
         : `<p class="meta">El informe escrito de ${esc(mesTexto(m))} está en preparación. Mientras tanto, este resumen sale directamente de los datos verificados.</p>`}
       <p>En ${esc(mesTexto(m))} la base reúne <strong>${plural(hs.length, "hecho verificado", "hechos verificados")}</strong>${partidos.length ? ` (${esc(lista(partidos))})` : ""}${esc(dif)}.</p>
       <ul>
+        ${hs.length ? `<li>Por categoría: ${esc(lista(contar(hs, (h) => h.bien).map(([c, n]) => `${c.replace(/^Delitos c/, "c").replace(/^./, (x) => x.toLowerCase())} (${n})`)))}.</li>` : ""}
         ${tipos.length ? `<li>Los tipos más frecuentes: ${esc(lista(tipos))}.</li>` : ""}
         <li>De mayor pena en el Código Penal: ${graves.length}${tiposGraves.length ? ` (${esc(lista(tiposGraves))})` : ""}.</li>
         <li>Con al menos una persona aprehendida: ${hs.filter((h) => (h.aprehendidos || 0) > 0).length}. Con algún arma: ${hs.filter((h) => ARMAS.includes(h.arma)).length}. En contexto de violencia de género: ${hs.filter((h) => h.genero === "Sí").length}.</li>
@@ -190,20 +221,32 @@
     const e = estado();
     const hs = D.hechos.filter((h) => coincide(h, e)).sort((a, b) => ordenFecha(b.fecha).localeCompare(ordenFecha(a.fecha)) || b.id.localeCompare(a.id));
     $("total").textContent = hs.length;
-    $("total-texto").textContent = `${hs.length === 1 ? "hecho" : "hechos"} ${e.ver ? "verificados" : "publicados"} en ${e.partido || "los tres partidos"}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.categoria ? `, ${e.categoria}` : ""}${e.grave ? ", solo los de mayor pena" : ""}${e.texto ? `, con "${$("f-texto").value.trim()}"` : ""}`;
+    $("total-texto").textContent = `${hs.length === 1 ? "hecho" : "hechos"} ${e.ver ? "verificados" : "publicados"} en ${e.partido || "los tres partidos"}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.categoria ? `, ${e.categoria}` : e.grupo ? `, ${e.grupo.replace(/^D/, "d")}` : ""}${e.grave ? ", solo los de mayor pena" : ""}${e.texto ? `, con "${$("f-texto").value.trim()}"` : ""}`;
     const top = contar(hs, (h) => h.categoria)[0];
+    const topGrupo = contar(hs, (h) => h.bien)[0];
     const graves = hs.filter((h) => h.mayor_pena).length;
     $("resumen").textContent = hs.length
-      ? `El tipo más frecuente es ${top[0]} (${top[1]}). ${plural(graves, "hecho es", "hechos son")} de los de mayor pena en el Código Penal. Cada hecho cuenta en un solo mes.`
+      ? `${e.grupo ? "" : `La categoría con más hechos es ${topGrupo[0].replace(/^D/, "d")} (${topGrupo[1]}). `}El tipo más frecuente es ${top[0]} (${top[1]}). ${plural(graves, "hecho es", "hechos son")} de los de mayor pena en el Código Penal. Cada hecho cuenta en un solo mes.`
       : "No hay hechos con estos filtros.";
 
     graficoMeses(e);
-    const base = D.hechos.filter((h) => coincide(h, e, "categoria"));
-    const cats = contar(base, (h) => h.categoria);
     const gravesPor = (arr, fn) => new Map(contar(arr.filter((h) => h.mayor_pena), fn));
-    barras("g-categoria", todasCategorias ? cats : cats.slice(0, CATEGORIAS_VISIBLES), "categoria", gravesPor(base, (h) => h.categoria));
-    $("g-categoria-mas").hidden = cats.length <= CATEGORIAS_VISIBLES;
-    $("g-categoria-mas").textContent = todasCategorias ? "Ver solo las más frecuentes" : `Ver las ${cats.length} categorías`;
+    // Sin categoría elegida, el gráfico muestra las categorías; con una elegida, sus tipos de hecho.
+    if (!e.grupo) {
+      const base = D.hechos.filter((h) => coincide(h, e, "grupo"));
+      $("g-categoria-titulo").textContent = "Por categoría de hecho";
+      $("g-categoria-volver").hidden = true;
+      barras("g-categoria", contar(base, (h) => h.bien), "grupo", gravesPor(base, (h) => h.bien), color);
+      $("g-categoria-mas").hidden = true;
+    } else {
+      const base = D.hechos.filter((h) => coincide(h, e, "categoria"));
+      const cats = contar(base, (h) => h.categoria);
+      $("g-categoria-titulo").textContent = `Tipos de hecho: ${e.grupo.replace(/^Delitos c/, "c")}`;
+      $("g-categoria-volver").hidden = false;
+      barras("g-categoria", todasCategorias ? cats : cats.slice(0, CATEGORIAS_VISIBLES), "categoria", gravesPor(base, (h) => h.categoria), () => color(e.grupo));
+      $("g-categoria-mas").hidden = cats.length <= CATEGORIAS_VISIBLES;
+      $("g-categoria-mas").textContent = todasCategorias ? "Ver solo los más frecuentes" : `Ver los ${cats.length} tipos`;
+    }
     const porPartido = D.hechos.filter((h) => coincide(h, e, "partido"));
     torta("g-partido", contar(porPartido, (h) => h.partido), "partido");
     barras("g-modalidad", contar(hs, (h) => h.modalidad).filter(([k]) => k !== "Sin dato").slice(0, 8), null, gravesPor(hs, (h) => h.modalidad));
@@ -247,24 +290,25 @@
     $("i-mes").innerHTML = [...meses].reverse().map(opcion).join("");
     $("periodo").textContent = meses.length ? `${mesTexto(meses[0]).replace(/ de \d+$/, "")} a ${mesTexto(meses[meses.length - 1])}` : "";
     const presentes = new Map(contar(D.hechos, (h) => h.categoria));
-    const grupos = new Map();
-    for (const c of D.categorias) if (presentes.has(c.categoria)) { if (!grupos.has(c.bien)) grupos.set(c.bien, []); grupos.get(c.bien).push(c.categoria); }
-    $("f-categoria").innerHTML += [...grupos].map(([b, cs]) => `<optgroup label="${esc(b)}">${cs.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</optgroup>`).join("");
+    for (const c of D.categorias) if (presentes.has(c.categoria)) { if (!TIPOS.has(c.bien)) TIPOS.set(c.bien, []); TIPOS.get(c.bien).push(c.categoria); }
+    $("f-grupo").innerHTML += [...TIPOS.keys()].map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+    armarTipos();
 
     const medios = contar([...D.hechos.flatMap((h) => h.fuentes), ...D.novedades], (f) => f.medio);
     $("m-fuentes").textContent = `La base usa ${D.hechos.reduce((s, h) => s + h.fuentes.length, 0)} notas sobre hechos y ${D.novedades.length} sobre novedades de causas, de ${lista(medios.map(([m, n]) => `${m} (${n})`))}.`;
     $("pie").textContent = `Datos: relevamiento de prensa y novedades judiciales públicas, ${$("periodo").textContent}; actualizados el ${D.generado || ""}. Solo fuentes públicas. Sitio en construcción.`;
 
-    $("filtros").addEventListener("input", redibujar);
+    $("filtros").addEventListener("input", (ev) => { if (ev.target.id === "f-grupo") { todasCategorias = false; armarTipos(); } redibujar(); });
     $("filtros").addEventListener("submit", (ev) => ev.preventDefault());
     $("f-limpiar").addEventListener("click", () => {
-      $("f-estado").value = "ver"; $("f-partido").value = ""; $("f-categoria").value = ""; $("f-texto").value = ""; $("f-mes").value = ""; $("f-grave").checked = false;
+      $("f-estado").value = "ver"; $("f-partido").value = ""; $("f-grupo").value = ""; armarTipos(); $("f-texto").value = ""; $("f-mes").value = ""; $("f-grave").checked = false;
       redibujar();
     });
     $("i-mes").addEventListener("change", informe);
     $("lista-mas").addEventListener("click", () => { paginaHechos++; dibujar(); });
     $("causas-mas").addEventListener("click", () => { paginaCausas++; dibujar(); });
     $("g-categoria-mas").addEventListener("click", () => { todasCategorias = !todasCategorias; dibujar(); });
+    $("g-categoria-volver").addEventListener("click", () => { $("f-grupo").value = ""; todasCategorias = false; armarTipos(); redibujar(); });
     document.addEventListener("click", (ev) => {
       const e = ev.target.closest("button[data-enlace]");
       if (e) { abrir(e.dataset.enlace); return; }
@@ -272,6 +316,7 @@
       if (!b) return;
       const sel = $("f-" + b.dataset.f);
       sel.value = sel.value === b.dataset.v ? "" : b.dataset.v;
+      if (b.dataset.f === "grupo") { todasCategorias = false; armarTipos(); }
       redibujar();
     });
     dibujar();
