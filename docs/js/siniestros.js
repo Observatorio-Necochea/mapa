@@ -1,0 +1,199 @@
+/* Capa "Siniestros viales" de la página de seguridad (pedido de Sebastián, 15/12/2026: "Capa aparte").
+ * Lee datos/siniestros.json (scripts/armar_siniestros.py). Es independiente de seguridad.js: sus propios
+ * filtros, gráficos y listado, y no suma a los totales de hechos delictivos. Usa atributos propios
+ * (data-sf, data-sv-enlace) para no mezclarse con los botones de la base de delitos. */
+(() => {
+  "use strict";
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const POR_PAGINA = 30;
+  const A_CONFIRMAR = "A confirmar";
+  // Un color fijo por tipo de siniestro, con la misma paleta de la página. Los tipos chicos van en gris.
+  const COLOR = {
+    "Choque entre vehículos": 1, "Choque contra objeto fijo": 2, "Vuelco": 3,
+    "Despiste o salida de la vía": 4, "Atropello de peatón": 5, "Caída de moto": 6,
+  };
+  const OTROS = "Otros y sin dato";
+  const grupo = (t) => (COLOR[t] ? t : OTROS);
+  const color = (t) => `c${COLOR[t] || 0}`;
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const mesTexto = (m) => { const [mm, aa] = String(m).split("-"); return `${MESES[+mm - 1] || m} de ${aa}`; };
+  const mesCorto = (m) => MESES[+String(m).split("-")[0] - 1]?.slice(0, 3) || m;
+  const ordenFecha = (f) => { const [d, m, a] = String(f || "").split("-"); return (a || "0000") + (m || "00") + (d || "00"); };
+  const contar = (arr, fn) => { const c = new Map(); for (const x of arr) for (const k of [].concat(fn(x))) if (k) c.set(k, (c.get(k) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); };
+  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const suma = (arr, k) => arr.reduce((t, s) => t + (s[k] || 0), 0);
+
+  let D = { siniestros: [], periodo: { meses: [] } };
+  // El último mes queda incompleto si los datos llegan hasta un día que no es el último del mes.
+  const mesParcial = () => { const [d, m, a] = String(D.periodo.hasta || "").split("-").map(Number); return Boolean(d) && new Date(a, m, 0).getDate() !== d; };
+  let pagina = 1;
+
+  const estado = () => ({
+    partido: $("sf-partido").value, mes: $("sf-mes").value, tipo: $("sf-tipo").value,
+    vehiculo: $("sf-vehiculo").value, ver: $("sf-estado").value === "ver", texto: norm($("sf-texto").value.trim()),
+  });
+
+  // "sin" deja afuera un filtro: cada gráfico muestra el reparto de su propia dimensión.
+  function coincide(s, e, sin = "") {
+    const partido = sin === "partido" ? true : e.partido ? s.partido === e.partido : s.partido !== A_CONFIRMAR;
+    return partido && (!e.ver || s.verificado) && (sin === "mes" || !e.mes || s.mes === e.mes) &&
+      (sin === "tipo" || !e.tipo || grupo(s.tipo) === e.tipo || s.tipo === e.tipo) &&
+      (sin === "vehiculo" || !e.vehiculo || s.vehiculos.includes(e.vehiculo)) &&
+      (!e.texto || [s.descripcion, s.tipo, s.localidad, s.zona, ...s.vehiculos, ...s.notas.flatMap((n) => [n.medio, n.titulo])].some((t) => norm(t).includes(e.texto)));
+  }
+
+  function barras(id, pares, filtro, colorDe, total) {
+    const max = Math.max(1, ...pares.map((p) => p[1]));
+    const activo = estado()[filtro];
+    $(id).innerHTML = pares.length ? pares.map(([k, n]) => {
+      const nombre = filtro === "partido" && k === A_CONFIRMAR ? "Partido a confirmar" : k;
+      const t = `${nombre}: ${plural(n, "siniestro", "siniestros")}${total ? ` (${Math.round(n / total * 100)}%)` : ""}. Tocá para filtrar.`;
+      return `<div class="fila${activo === k ? " activa" : ""}${colorDe ? ` ${colorDe(k)}` : ""}"><button type="button" data-sf="${filtro}" data-sv="${esc(k)}" aria-pressed="${activo === k}" title="${esc(t)}">${esc(nombre)}</button><div class="pista" aria-hidden="true"><span style="width:${(n / max * 100).toFixed(1)}%"></span></div><b>${n}</b></div>`;
+    }).join("") : '<p class="nota">Sin datos con estos filtros.</p>';
+  }
+
+  function graficoMeses(e) {
+    const ss = D.siniestros.filter((s) => coincide(s, e, "mes"));
+    const meses = D.periodo.meses;
+    const max = Math.max(1, ...meses.map((m) => ss.filter((s) => s.mes === m).length));
+    const capas = [...Object.keys(COLOR), OTROS].filter((c) => ss.some((s) => grupo(s.tipo) === c));
+    $("sg-meses").classList.toggle("con-filtro", Boolean(e.mes));
+    $("sg-meses-leyenda").innerHTML = capas.map((c) => `<span><i class="${color(c)}"></i>${esc(c)}</span>`).join("");
+    const ultimo = meses[meses.length - 1];
+    $("sg-meses").innerHTML = meses.map((m) => {
+      const delMes = ss.filter((s) => s.mes === m);
+      const n = delMes.length;
+      const f = suma(delMes, "fallecidos");
+      const parcial = m === ultimo && mesParcial() ? ` (hasta el ${D.periodo.hasta})` : "";
+      const pisos = capas.map((c) => [c, delMes.filter((s) => grupo(s.tipo) === c).length]).filter(([, k]) => k)
+        .map(([c, k]) => `<i class="${color(c)}" style="height:${(k / n * 100).toFixed(1)}%"></i>`).join("");
+      const t = `${mesTexto(m)}${parcial}: ${plural(n, "siniestro", "siniestros")}${f ? `, ${plural(f, "persona fallecida", "personas fallecidas")}` : ""}. Tocá para filtrar.`;
+      return `<button type="button" class="col${e.mes === m ? " activa" : ""}" data-sf="mes" data-sv="${esc(m)}" aria-pressed="${e.mes === m}" title="${esc(t)}" aria-label="${esc(t)}">
+        <span class="n">${n}</span><span class="torre" style="height:${(n / max * 100).toFixed(1)}%">${pisos}</span><span class="rotulo">${esc(mesCorto(m))}${parcial ? "*" : ""}</span><span class="graves" aria-hidden="true"></span></button>`;
+    }).join("");
+    $("sg-parcial").hidden = !mesParcial();
+    $("sg-parcial").textContent = mesParcial() ? `* ${mesTexto(ultimo).replace(/^./, (x) => x.toUpperCase())}, hasta el ${D.periodo.hasta}: el mes no terminó.` : "";
+  }
+
+  function fechaHtml(s) {
+    if (s.exacta) return `<b>${esc(s.fecha)}</b>`;
+    const rango = s.desde && s.hasta && s.desde !== s.hasta ? `<small>entre ${esc(s.desde)} y ${esc(s.hasta)}</small>` : "";
+    return `<b>${esc(s.fecha)}</b><small>aprox.</small>${rango}`;
+  }
+
+  const nota = (enlace, texto, titulo) => enlace
+    ? `<button type="button" class="enlace" data-sv-enlace="${esc(enlace)}" title="${esc(titulo)}">${esc(texto)}</button>`
+    : esc(texto);
+
+  function abrir(enlace) {
+    let url = "";
+    try { url = new TextDecoder().decode(Uint8Array.from(atob(enlace), (c) => c.charCodeAt(0))); } catch { return; }
+    if (/^https?:\/\//.test(url)) window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function siniestroHtml(s) {
+    const chips = [];
+    if (s.fallecidos) chips.push([`${plural(s.fallecidos, "persona fallecida", "personas fallecidas")}`, "fatal"]);
+    if (s.heridos) chips.push([`${plural(s.heridos, "persona herida", "personas heridas")}${s.graves ? `, ${s.graves} de gravedad` : ""}`]);
+    else if (s.heridos === 0) chips.push(["Sin heridos informados"]);
+    if (!s.verificado) chips.push(["Una sola fuente", "borrador"]);
+    if (s.fuga) chips.push(["Un conductor se fue del lugar"]);
+    if (s.alcohol) chips.push(["Alcohol informado por la fuente"]);
+    if (s.intervencion && s.intervencion.startsWith("Sí")) chips.push(["Con fiscalía o causa penal informada"]);
+    if (s.delitos.length) chips.push([`También en la base de delitos (${s.delitos.join(", ")})`]);
+    const lugar = [s.partido === A_CONFIRMAR ? "Partido a confirmar" : s.partido,
+      s.localidad && s.localidad !== s.partido ? s.localidad : null, s.zona && s.zona !== "Planta urbana" && s.zona !== "Sin dato" ? s.zona : null].filter(Boolean).join(", ");
+    const vs = s.vehiculos.map((v, i) => (i ? v.toLowerCase() : v));
+    const vehiculos = vs.length ? (vs.length > 1 ? `${vs.slice(0, -1).join(", ")} y ${vs[vs.length - 1]}` : vs[0]) : "Vehículos sin dato";
+    return `<li class="hecho" id="${esc(s.id)}"><div class="cuando">${fechaHtml(s)}</div><div>
+      <p class="familia ${color(s.tipo)}"><i aria-hidden="true"></i>${esc(s.tipo === "Sin dato" ? "Tipo sin dato" : s.tipo)}</p>
+      <h3>${esc(vehiculos)}</h3>
+      <div class="lugar">${esc(lugar)}</div>
+      <p>${esc(s.descripcion)}</p>
+      ${chips.length ? `<ul class="chips">${chips.map(([t, c]) => `<li${c ? ` class="${c}"` : ""}>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <ul class="fuentes">${s.notas.map((n) => `<li>${nota(n.enlace, n.titulo || n.medio, `Abrir la nota en ${n.medio} (otra pestaña)`)} <span class="meta">${esc(n.medio)}, ${esc(n.fecha)}${n.seguimiento ? ", seguimiento" : ""}</span></li>`).join("")}</ul>
+    </div></li>`;
+  }
+
+  function dibujar() {
+    const e = estado();
+    const ss = D.siniestros.filter((s) => coincide(s, e)).sort((a, b) => ordenFecha(b.fecha).localeCompare(ordenFecha(a.fecha)) || b.id.localeCompare(a.id));
+    $("sv-total").textContent = ss.length;
+    const donde = e.partido === A_CONFIRMAR ? "en rutas con el partido a confirmar" : `en ${e.partido || "los tres partidos"}`;
+    $("sv-total-texto").textContent = `${ss.length === 1 ? "siniestro vial" : "siniestros viales"} ${e.ver ? "verificados" : "publicados"} ${donde}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.tipo ? `, ${e.tipo.toLowerCase()}` : ""}${e.vehiculo ? `, con ${e.vehiculo.toLowerCase()}` : ""}${e.texto ? `, con "${$("sf-texto").value.trim()}"` : ""}`;
+    const tipo = contar(ss, (s) => s.tipo).filter(([k]) => k !== "Sin dato")[0];
+    const veh = contar(ss, (s) => [...new Set(s.vehiculos)])[0];
+    $("sv-resumen").textContent = ss.length
+      ? `${tipo ? `El tipo más frecuente es ${tipo[0].toLowerCase()} (${tipo[1]}). ` : ""}${veh ? `El vehículo que más aparece es ${veh[0].toLowerCase()} (en ${veh[1]}). ` : ""}Cada siniestro cuenta en un solo mes, el de su publicación.`
+      : "No hay siniestros con estos filtros.";
+
+    graficoMeses(e);
+    const porTipo = D.siniestros.filter((s) => coincide(s, e, "tipo"));
+    const tipos = contar(porTipo, (s) => grupo(s.tipo));
+    barras("sg-tipo", tipos, "tipo", color, porTipo.length);
+    const porVeh = D.siniestros.filter((s) => coincide(s, e, "vehiculo"));
+    barras("sg-vehiculo", contar(porVeh, (s) => [...new Set(s.vehiculos)]), "vehiculo", null, porVeh.length);
+    const porPartido = D.siniestros.filter((s) => coincide(s, e, "partido"));
+    barras("sg-partido", contar(porPartido, (s) => s.partido), "partido", null, porPartido.length);
+
+    const ind = [
+      [suma(ss, "heridos"), "personas heridas informadas"],
+      [ss.filter((s) => s.heridos).length, "siniestros con al menos una persona herida"],
+      [suma(ss, "fallecidos"), "personas fallecidas", "fatal"],
+      [ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length, "con fiscalía o causa penal informada"],
+      [ss.filter((s) => s.delitos.length).length, "también en la base de hechos delictivos"],
+    ];
+    $("sv-indicadores").innerHTML = ind.map(([n, t, c]) => `<div class="ind${c ? ` ${c}` : ""}"><strong>${n}</strong><span>${esc(t)}</span></div>`).join("");
+
+    const visibles = ss.slice(0, pagina * POR_PAGINA);
+    $("sv-lista").innerHTML = visibles.map(siniestroHtml).join("");
+    $("sv-vacio").hidden = ss.length > 0;
+    $("sv-mas").hidden = ss.length <= visibles.length;
+    $("sv-mas").textContent = `Ver más siniestros (quedan ${ss.length - visibles.length})`;
+
+    const sel = D.siniestros.filter((s) => coincide(s, { ...e, ver: false }));
+    const crit = new Map(contar(ss, (s) => s.criterio));
+    $("sv-m-ver").textContent = `En la selección actual, ${sel.filter((s) => s.verificado).length} de ${sel.length} siniestros están verificados.`;
+    $("sv-m-fechas").textContent = `En la selección actual: ${crit.get("Coincidencia de 2 o más medios independientes") || 0} fechas por coincidencia de medios, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${ss.length - (crit.get("Coincidencia de 2 o más medios independientes") || 0) - (crit.get("Día explícito en una sola fuente") || 0)} aproximadas.`;
+  }
+
+  function redibujar() { pagina = 1; dibujar(); }
+
+  function iniciar() {
+    const meses = D.periodo.meses;
+    $("sf-mes").innerHTML = '<option value="">Todos los meses</option>' + meses.map((m) => `<option value="${esc(m)}">${esc(mesTexto(m))}</option>`).join("");
+    $("sf-tipo").innerHTML = '<option value="">Todos los tipos</option>' + contar(D.siniestros, (s) => grupo(s.tipo)).map(([t]) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    $("sf-vehiculo").innerHTML = '<option value="">Todos los vehículos</option>' + contar(D.siniestros, (s) => [...new Set(s.vehiculos)]).map(([v]) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    const confirmar = D.siniestros.filter((s) => s.partido === A_CONFIRMAR).length;
+    if (confirmar) $("sf-partido").insertAdjacentHTML("beforeend", `<option value="${A_CONFIRMAR}">Partido a confirmar (${confirmar})</option>`);
+    $("sv-hasta").textContent = D.periodo.hasta || "";
+    $("sv-a-confirmar").textContent = confirmar ? `${plural(confirmar, "siniestro ocurrió", "siniestros ocurrieron")} en rutas donde la nota no permite saber de qué lado del límite del partido fue: no se cuentan en los tres partidos y se ven con la opción "Partido a confirmar".` : "";
+    const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
+    $("sv-m-fuentes").textContent = `La capa usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
+
+    $("sv-filtros").addEventListener("input", redibujar);
+    $("sv-filtros").addEventListener("submit", (ev) => ev.preventDefault());
+    $("sf-limpiar").addEventListener("click", () => {
+      for (const id of ["sf-partido", "sf-mes", "sf-tipo", "sf-vehiculo", "sf-texto"]) $(id).value = "";
+      $("sf-estado").value = "";
+      redibujar();
+    });
+    $("sv-mas").addEventListener("click", () => { pagina++; dibujar(); });
+    $("siniestros").addEventListener("click", (ev) => {
+      const n = ev.target.closest("button[data-sv-enlace]");
+      if (n) { abrir(n.dataset.svEnlace); return; }
+      const b = ev.target.closest("[data-sf]");
+      if (!b) return;
+      const sel = $("sf-" + b.dataset.sf);
+      sel.value = sel.value === b.dataset.sv ? "" : b.dataset.sv;
+      redibujar();
+    });
+    dibujar();
+  }
+
+  fetch("datos/siniestros.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((datos) => { D = datos; iniciar(); })
+    .catch(() => { $("sv-resumen").textContent = "No se pudieron cargar los siniestros viales. Probá de nuevo con conexión."; });
+})();
