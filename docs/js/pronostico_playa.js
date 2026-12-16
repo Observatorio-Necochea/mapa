@@ -25,14 +25,15 @@
     .then(function (p) {
       if (!p.fecha || !p.texto) { el.hidden = true; return; }
       const deHoy = p.fecha === hoy();
+      const adelanto = p.fecha > hoy(); // el guardavidas a veces lo manda la noche anterior
       const marea = (p.marea || []).map(function (m) {
         return "<li>" + (m.tipo === "pleamar" ? "🔺🌊 " : "🔻🌊 ") + esc(m.texto) + "</li>";
       }).join("");
-      el.classList.toggle("viejo", !deHoy);
+      el.classList.toggle("viejo", !deHoy && !adelanto);
       el.innerHTML =
         '<button class="plegar" type="button" aria-expanded="true" aria-label="Achicar el pronóstico">−</button>' +
         '<p class="pp-titulo"><strong>Pronóstico de playa</strong> <span class="pp-fecha">' +
-        (deHoy ? "de hoy, " + fechaCorta(p.fecha) : "del " + fechaCorta(p.fecha) + ": no es el de hoy") + "</span></p>" +
+        (deHoy ? "de hoy, " + fechaCorta(p.fecha) : adelanto ? "adelanto para el " + fechaCorta(p.fecha) : "del " + fechaCorta(p.fecha) + ": no es el de hoy") + "</span></p>" +
         '<div class="pp-cuerpo">' +
         '<p class="pp-texto">' + esc(p.texto) + "</p>" +
         (marea ? '<p class="pp-sub">Tabla de marea</p><ul class="pp-marea">' + marea + "</ul>" : "") +
