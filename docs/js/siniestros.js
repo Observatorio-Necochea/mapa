@@ -8,6 +8,12 @@
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const POR_PAGINA = 30;
   const A_CONFIRMAR = "A confirmar";
+  // Alcance (Sebastián, 16/12/2026): el partido de Necochea, más los de fuera con traslado o recursos de Necochea.
+  const donde = (s) => (s.fuera ? "fuera" : "partido");
+  // Figura penal por el resultado informado (arts. 84 bis y 94 bis del Código Penal, Ley 27.347).
+  const SIN_PENAL = "Sin heridos ni fallecidos informados";
+  const penal = (s) => s.penal || "sin";
+  const penalNombre = (k) => (k === "sin" ? SIN_PENAL : k);
   // Un color fijo por tipo de siniestro, con la misma paleta de la página. Los tipos chicos van en gris.
   const COLOR = {
     "Choque entre vehículos": 1, "Choque contra objeto fijo": 2, "Vuelco": 3,
@@ -32,14 +38,13 @@
   let pagina = 1;
 
   const estado = () => ({
-    partido: $("sf-partido").value, mes: $("sf-mes").value, tipo: $("sf-tipo").value,
+    donde: $("sf-donde").value, penal: $("sf-penal").value, mes: $("sf-mes").value, tipo: $("sf-tipo").value,
     vehiculo: $("sf-vehiculo").value, ver: $("sf-estado").value === "ver", texto: norm($("sf-texto").value.trim()),
   });
 
   // "sin" deja afuera un filtro: cada gráfico muestra el reparto de su propia dimensión.
   function coincide(s, e, sin = "") {
-    const partido = sin === "partido" ? true : e.partido ? s.partido === e.partido : s.partido !== A_CONFIRMAR;
-    return partido && (!e.ver || s.verificado) && (sin === "mes" || !e.mes || s.mes === e.mes) &&
+    return (!e.donde || donde(s) === e.donde) && (sin === "penal" || !e.penal || penal(s) === e.penal) && (!e.ver || s.verificado) && (sin === "mes" || !e.mes || s.mes === e.mes) &&
       (sin === "tipo" || !e.tipo || grupo(s.tipo) === e.tipo || s.tipo === e.tipo) &&
       (sin === "vehiculo" || !e.vehiculo || s.vehiculos.includes(e.vehiculo)) &&
       (!e.texto || [s.descripcion, s.tipo, s.localidad, s.zona, ...s.vehiculos, ...s.notas.flatMap((n) => [n.medio, n.titulo])].some((t) => norm(t).includes(e.texto)));
@@ -49,7 +54,7 @@
     const max = Math.max(1, ...pares.map((p) => p[1]));
     const activo = estado()[filtro];
     $(id).innerHTML = pares.length ? pares.map(([k, n]) => {
-      const nombre = filtro === "partido" && k === A_CONFIRMAR ? "Partido a confirmar" : k;
+      const nombre = filtro === "penal" ? penalNombre(k) : k;
       const t = `${nombre}: ${plural(n, "siniestro", "siniestros")}${total ? ` (${Math.round(n / total * 100)}%)` : ""}. Tocá para filtrar.`;
       return `<div class="fila${activo === k ? " activa" : ""}${colorDe ? ` ${colorDe(k)}` : ""}"><button type="button" data-sf="${filtro}" data-sv="${esc(k)}" aria-pressed="${activo === k}" title="${esc(t)}">${esc(nombre)}</button><div class="pista" aria-hidden="true"><span style="width:${(n / max * 100).toFixed(1)}%"></span></div><b>${n}</b></div>`;
     }).join("") : '<p class="nota">Sin datos con estos filtros.</p>';
@@ -102,6 +107,7 @@
     if (!s.verificado) chips.push(["Una sola fuente", "borrador"]);
     if (s.fuga) chips.push(["Un conductor se fue del lugar"]);
     if (s.alcohol) chips.push(["Alcohol informado por la fuente"]);
+    if (s.penal) chips.push([`${s.penal} (art. ${s.penal === "Homicidio culposo" ? "84" : "94"} bis del Código Penal)${s.penal_a_confirmar ? ", a confirmar" : ""}`, s.penal === "Homicidio culposo" ? "fatal" : ""]);
     if (s.intervencion && s.intervencion.startsWith("Sí")) chips.push(["Con fiscalía o causa penal informada"]);
     if (s.delitos.length) chips.push([`También en la base de delitos (${s.delitos.join(", ")})`]);
     const lugar = [s.partido === A_CONFIRMAR ? "Partido a confirmar" : s.partido,
@@ -112,6 +118,7 @@
       <p class="familia ${color(s.tipo)}"><i aria-hidden="true"></i>${esc(s.tipo === "Sin dato" ? "Tipo sin dato" : s.tipo)}</p>
       <h3>${esc(vehiculos)}</h3>
       <div class="lugar">${esc(lugar)}</div>
+      ${s.fuera ? `<p class="meta">Fuera del partido de Necochea. Entra porque: ${esc(s.fuera.charAt(0).toLowerCase() + s.fuera.slice(1))}.</p>` : ""}
       <p>${esc(s.descripcion)}</p>
       ${chips.length ? `<ul class="chips">${chips.map(([t, c]) => `<li${c ? ` class="${c}"` : ""}>${esc(t)}</li>`).join("")}</ul>` : ""}
       <ul class="fuentes">${s.notas.map((n) => `<li>${nota(n.enlace, n.titulo || n.medio, `Abrir la nota en ${n.medio} (otra pestaña)`)} <span class="meta">${esc(n.medio)}, ${esc(n.fecha)}${n.seguimiento ? ", seguimiento" : ""}</span></li>`).join("")}</ul>
@@ -122,8 +129,9 @@
     const e = estado();
     const ss = D.siniestros.filter((s) => coincide(s, e)).sort((a, b) => ordenFecha(b.fecha).localeCompare(ordenFecha(a.fecha)) || b.id.localeCompare(a.id));
     $("sv-total").textContent = ss.length;
-    const donde = e.partido === A_CONFIRMAR ? "en rutas con el partido a confirmar" : `en ${e.partido || "los tres partidos"}`;
-    $("sv-total-texto").textContent = `${ss.length === 1 ? "siniestro vial" : "siniestros viales"} ${e.ver ? "verificados" : "publicados"} ${donde}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.tipo ? `, ${e.tipo.toLowerCase()}` : ""}${e.vehiculo ? `, con ${e.vehiculo.toLowerCase()}` : ""}${e.texto ? `, con "${$("sf-texto").value.trim()}"` : ""}`;
+    const dondeTxt = e.donde === "fuera" ? "fuera del partido, con traslado o recursos de Necochea" : e.donde === "partido" ? "en el partido de Necochea" : "vinculados al partido de Necochea";
+    const penalTxt = e.penal === "sin" ? ", sin heridos ni fallecidos informados" : e.penal ? `, con ${e.penal.toLowerCase()} por el resultado` : "";
+    $("sv-total-texto").textContent = `${ss.length === 1 ? "siniestro vial" : "siniestros viales"} ${e.ver ? (ss.length === 1 ? "verificado" : "verificados") : (ss.length === 1 ? "publicado" : "publicados")} ${dondeTxt}${penalTxt}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.tipo ? `, ${e.tipo.toLowerCase()}` : ""}${e.vehiculo ? `, con ${e.vehiculo.toLowerCase()}` : ""}${e.texto ? `, con "${$("sf-texto").value.trim()}"` : ""}`;
     const tipo = contar(ss, (s) => s.tipo).filter(([k]) => k !== "Sin dato")[0];
     const veh = contar(ss, (s) => [...new Set(s.vehiculos)])[0];
     $("sv-resumen").textContent = ss.length
@@ -136,15 +144,17 @@
     barras("sg-tipo", tipos, "tipo", color, porTipo.length);
     const porVeh = D.siniestros.filter((s) => coincide(s, e, "vehiculo"));
     barras("sg-vehiculo", contar(porVeh, (s) => [...new Set(s.vehiculos)]), "vehiculo", null, porVeh.length);
-    const porPartido = D.siniestros.filter((s) => coincide(s, e, "partido"));
-    barras("sg-partido", contar(porPartido, (s) => s.partido), "partido", null, porPartido.length);
+    const porPenal = D.siniestros.filter((s) => coincide(s, e, "penal"));
+    const ordenPenal = ["Homicidio culposo", "Lesiones culposas", "sin"];
+    barras("sg-penal", contar(porPenal, penal).sort((a, b) => ordenPenal.indexOf(a[0]) - ordenPenal.indexOf(b[0])), "penal", null, porPenal.length);
 
     // Con 1, los rótulos van en singular ("persona fallecida", "siniestro con...").
     const uno = (t) => t.replace(/^personas (\w+)as/, "persona $1a").replace(/ informadas$/, " informada").replace(/^siniestros /, "siniestro ");
     const ind = [
       [suma(ss, "heridos"), "personas heridas informadas"],
-      [ss.filter((s) => s.heridos).length, "siniestros con al menos una persona herida"],
       [suma(ss, "fallecidos"), "personas fallecidas", "fatal"],
+      [ss.filter((s) => s.penal === "Homicidio culposo").length, "siniestros con homicidio culposo por el resultado", "fatal"],
+      [ss.filter((s) => s.penal === "Lesiones culposas").length, "siniestros con lesiones culposas por el resultado"],
       [ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length, "con fiscalía o causa penal informada"],
       [ss.filter((s) => s.delitos.length).length, "también en la base de hechos delictivos"],
     ];
@@ -163,7 +173,8 @@
   }
 
   // Informe mensual propio de seguridad vial (pedido de Sebastián, 16/12/2026): sale solo de estos datos, para
-  // seguir mes a mes los siniestros publicados. Cuenta los tres partidos (sin los de partido a confirmar).
+  // seguir mes a mes los siniestros publicados. Cuenta el partido de Necochea y los de fuera con traslado o
+  // recursos de Necochea, que se nombran aparte.
   function informe() {
     const meses = D.periodo.meses;
     const m = $("sv-i-mes").value;
@@ -171,7 +182,7 @@
     const ultimo = meses[meses.length - 1];
     const parcial = m === ultimo && mesParcial();
     const previo = i > 0 ? meses[i - 1] : null;
-    const delMes = (mm) => D.siniestros.filter((s) => s.mes === mm && s.partido !== A_CONFIRMAR);
+    const delMes = (mm) => D.siniestros.filter((s) => s.mes === mm);
     const ss = delMes(m);
     const ant = previo ? delMes(previo) : null;
     const comparar = (n, a) => (a === null || parcial ? "" : n === a ? `, igual que en ${mesTexto(previo)}`
@@ -181,7 +192,10 @@
     const promedio = completos.length ? totalCompletos / completos.length : 0;
     const prom = promedio.toLocaleString("es-AR", { maximumFractionDigits: 1 });
     const enLista = (pares) => pares.map(([k, n]) => `${k.toLowerCase()} (${n})`).join(", ");
-    const partidos = contar(ss, (s) => s.partido).map(([k, n]) => `${k} ${n}`).join(", ");
+    const fuera = ss.filter((s) => s.fuera).length;
+    const homicidio = ss.filter((s) => s.penal === "Homicidio culposo").length;
+    const lesiones = ss.filter((s) => s.penal === "Lesiones culposas").length;
+    const aConfirmar = ss.filter((s) => s.penal && s.penal_a_confirmar).length;
     const veh = contar(ss, (s) => [...new Set(s.vehiculos)]).slice(0, 4);
     const her = suma(ss, "heridos");
     const fall = suma(ss, "fallecidos");
@@ -190,12 +204,13 @@
     const fiscalia = ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length;
     const ver = ss.filter((s) => s.verificado).length;
     $("sv-informe-cuerpo").innerHTML = ss.length ? `
-      <p>En ${esc(mesTexto(m))}${parcial ? ` (hasta el ${esc(D.periodo.hasta)}, el mes no terminó)` : ""} la prensa publicó <strong>${plural(ss.length, "siniestro vial", "siniestros viales")}</strong> en los tres partidos${partidos ? ` (${esc(partidos)})` : ""}${esc(comparar(ss.length, ant && ant.length))}. ${plural(ver, "está verificado", "están verificados")} por dos medios o más.</p>
+      <p>En ${esc(mesTexto(m))}${parcial ? ` (hasta el ${esc(D.periodo.hasta)}, el mes no terminó)` : ""} la prensa publicó <strong>${plural(ss.length, "siniestro vial", "siniestros viales")}</strong> en el partido de Necochea${fuera ? ` o fuera de él con traslado o recursos de Necochea (${fuera} de ese tipo)` : ""}${esc(comparar(ss.length, ant && ant.length))}. ${plural(ver, "está verificado", "están verificados")} por dos medios o más.</p>
       <ul>
         <li>Por tipo: ${esc(enLista(contar(ss, (s) => s.tipo)))}.</li>
         ${veh.length ? `<li>Vehículos que más aparecen: ${esc(enLista(veh))}. Un siniestro con varios vehículos cuenta en cada uno.</li>` : ""}
         <li>Personas heridas informadas: ${her}, en ${plural(ss.filter((s) => s.heridos).length, "siniestro", "siniestros")}${graves ? `; de ellas, ${graves} de gravedad` : ""}.</li>
         <li>Personas fallecidas: ${fall}${esc(comparar(fall, fallAnt))}.</li>
+        <li>Por el resultado, ${plural(homicidio, "siniestro corresponde", "siniestros corresponden")} a homicidio culposo y ${lesiones} a lesiones culposas${aConfirmar ? `; en ${aConfirmar}, con un solo vehículo, queda a confirmar si hubo delito` : ""}.</li>
         <li>Con fiscalía o causa penal informada: ${fiscalia}. Con fuga del conductor: ${ss.filter((s) => s.fuga).length}. Con alcohol informado: ${ss.filter((s) => s.alcohol).length}.</li>
         <li>${parcial ? `Como referencia, el promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes.` : `El promedio de los meses completos desde julio es de ${prom} siniestros publicados por mes; este mes quedó ${ss.length > promedio ? "por encima" : ss.length < promedio ? "por debajo" : "en el promedio"}.`}</li>
       </ul>
@@ -210,8 +225,6 @@
     $("sf-mes").innerHTML = '<option value="">Todos los meses</option>' + meses.map((m) => `<option value="${esc(m)}">${esc(mesTexto(m))}</option>`).join("");
     $("sf-tipo").innerHTML = '<option value="">Todos los tipos</option>' + contar(D.siniestros, (s) => grupo(s.tipo)).map(([t]) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
     $("sf-vehiculo").innerHTML = '<option value="">Todos los vehículos</option>' + contar(D.siniestros, (s) => [...new Set(s.vehiculos)]).map(([v]) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
-    const confirmar = D.siniestros.filter((s) => s.partido === A_CONFIRMAR).length;
-    if (confirmar) $("sf-partido").insertAdjacentHTML("beforeend", `<option value="${A_CONFIRMAR}">Partido a confirmar (${confirmar})</option>`);
     $("sv-hasta").textContent = D.periodo.hasta || "";
     // El informe abre en el último mes completo; el mes en curso aparece marcado como parcial.
     const ultimo = meses[meses.length - 1];
@@ -219,7 +232,10 @@
     if (mesParcial() && meses.length > 1) $("sv-i-mes").value = meses[meses.length - 2];
     $("sv-i-mes").addEventListener("change", informe);
     informe();
-    $("sv-a-confirmar").textContent = confirmar ? `${plural(confirmar, "siniestro ocurrió", "siniestros ocurrieron")} en rutas donde la nota no permite saber de qué lado del límite del partido fue: no se cuentan en los tres partidos y se ven con la opción "Partido a confirmar".` : "";
+    const fuera = D.siniestros.filter((s) => s.fuera).length;
+    $("sv-fuera").textContent = fuera ? `Hoy son ${plural(fuera, "siniestro", "siniestros")} de ese tipo; cada uno dice en el listado por qué entra.` : "";
+    const conPenal = D.siniestros.filter((s) => s.penal);
+    $("sv-m-penal").textContent = `En toda la base: ${conPenal.filter((s) => s.penal === "Homicidio culposo").length} con homicidio culposo y ${conPenal.filter((s) => s.penal === "Lesiones culposas").length} con lesiones culposas por el resultado; ${conPenal.filter((s) => s.penal_a_confirmar).length} de ellos quedan a confirmar.`;
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
     if (D.generado) $("sv-pie").textContent = `Datos: relevamiento de notas de prensa del 01-07-2026 al ${D.periodo.hasta || ""}; actualizados el ${D.generado}. Solo fuentes públicas. Sitio en construcción.`;
     $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
@@ -227,7 +243,7 @@
     $("sv-filtros").addEventListener("input", redibujar);
     $("sv-filtros").addEventListener("submit", (ev) => ev.preventDefault());
     $("sf-limpiar").addEventListener("click", () => {
-      for (const id of ["sf-partido", "sf-mes", "sf-tipo", "sf-vehiculo", "sf-texto"]) $(id).value = "";
+      for (const id of ["sf-donde", "sf-penal", "sf-mes", "sf-tipo", "sf-vehiculo", "sf-texto"]) $(id).value = "";
       $("sf-estado").value = "";
       redibujar();
     });

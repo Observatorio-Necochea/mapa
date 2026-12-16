@@ -4,8 +4,14 @@
 Uso:  python3 scripts/armar_siniestros.py RUTA_DE_LA_PLANILLA.xlsx
 
 La planilla es siniestros_viales_jul_dic_2026.xlsx (hojas Siniestros y Notas), del relevamiento de
-prensa del departamento judicial Necochea (partidos de Necochea, Lobería y San Cayetano). No va al
-repositorio: tiene la esquina o el kilómetro de cada siniestro, que el sitio no publica.
+prensa de Necochea, Lobería y San Cayetano. No va al repositorio: tiene la esquina o el kilómetro de
+cada siniestro, que el sitio no publica.
+
+Alcance de la página (Sebastián, 16/12/2026): solo lo que pasó en el partido de Necochea, o fuera de él
+si hubo traslado de heridos a hospitales del partido o intervinieron recursos provinciales o municipales
+con base en el partido. Los demás siguen en la planilla y no se publican (ver FUERA_CON_NECOCHEA).
+Marca penal por el resultado informado: con fallecidos, homicidio culposo (art. 84 bis del Código Penal);
+con heridos, lesiones culposas (art. 94 bis); ambos incorporados por la Ley 27.347.
 
 Es una capa aparte de la base de delitos: no se suma a sus totales. Allí los siniestros viales entran
 solo si hubo fiscalía o denuncia (regla v3, 12/12/2026); acá entran todos los publicados. Cuando un
@@ -91,6 +97,28 @@ def tabla(hojas, nombre):
     return [dict(zip(cab, f + [None] * (len(cab) - len(f)))) for f in filas[1:] if f and f[0]]
 
 
+# Siniestros fuera del partido de Necochea que sí entran, con el motivo leído en sus notas (16/12/2026).
+FUERA_CON_NECOCHEA = {
+    "SV-2026-0008": "Intervinieron la Policía Científica y la fiscalía de Necochea, y la autopsia se hizo en la morgue del hospital de Necochea",
+    "SV-2026-0099": "El conductor herido fue trasladado a Necochea para su atención",
+    "SV-2026-0101": "La persona herida fue trasladada al hospital de Lobería y luego a Necochea",
+}
+
+
+def penal(x, n_vehiculos):
+    """Figura penal que corresponde al resultado informado, o None si no hubo heridos ni fallecidos."""
+    if numero(x["fallecidos"]):
+        figura = "Homicidio culposo"
+    elif numero(x["heridos"]):
+        figura = "Lesiones culposas"
+    else:
+        return None, False
+    # Un solo vehículo y sin peatón: si la única persona herida o fallecida es quien manejaba, no hay delito,
+    # y la nota no siempre lo aclara. Se muestra como "a confirmar".
+    a_confirmar = x["tipo_siniestro"] != "Atropello de peatón" and n_vehiculos <= 1
+    return figura, a_confirmar
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -107,9 +135,12 @@ def main():
             "seguimiento": x["tipo_nota"] != "nota",
         })
 
-    siniestros, meses = [], set()
+    siniestros, meses, afuera = [], set(), []
     for x in tabla(hojas, "Siniestros"):
         c = x["codigo"]
+        if x["partido"] != "Necochea" and c not in FUERA_CON_NECOCHEA:
+            afuera.append(c)
+            continue
         mes = x["mes_computo"]
         meses.add(mes)
         hecho, desde, hasta = fecha(x["fecha_hecho"]), fecha(x["fecha_desde"]), fecha(x["fecha_hasta"])
@@ -118,13 +149,17 @@ def main():
         ns = sorted(notas.get(c, []), key=lambda n: (n["seguimiento"], (n["fecha"] or "")[6:] + (n["fecha"] or "")[3:5] + (n["fecha"] or "")[:2]))
         if not ns:
             sys.exit(f"{c} no tiene notas en la hoja Notas")
+        vehiculos = [v.strip() for v in str(x["vehiculos"] or "").split(",") if v.strip() and v.strip() != "Sin dato"]
+        figura, a_confirmar = penal(x, len(vehiculos))
         siniestros.append({
             "id": c, "verificado": x["verificado"] == "Sí",
             "fecha": hecho or hasta, "exacta": bool(hecho), "desde": desde, "hasta": hasta,
             "criterio": x["fecha_criterio"], "conocimiento": fecha(x["fecha_conocimiento"]), "mes": mes,
             "partido": x["partido"], "localidad": None if loc in (None, "Sin dato") else loc,
             "zona": x["zona_general"], "tipo": x["tipo_siniestro"],
-            "vehiculos": [v.strip() for v in str(x["vehiculos"] or "").split(",") if v.strip() and v.strip() != "Sin dato"],
+            "vehiculos": vehiculos,
+            "fuera": FUERA_CON_NECOCHEA.get(c),
+            "penal": figura, "penal_a_confirmar": a_confirmar,
             "heridos": numero(x["heridos"]), "graves": numero(x["heridos_graves"]), "fallecidos": numero(x["fallecidos"]),
             "fuga": x["fuga"] == "Sí", "alcohol": x["alcohol_informado"] == "Sí",
             "intervencion": x["intervencion_judicial"], "delitos": delitos,
@@ -152,6 +187,10 @@ def main():
     }
     escribir_json(SITIO_DATOS / "siniestros.json", datos, compacto=True)
     v = sum(s["verificado"] for s in siniestros)
+    faltan = set(FUERA_CON_NECOCHEA) - {s["id"] for s in siniestros}
+    if faltan:
+        sys.exit(f"No están en la planilla: {sorted(faltan)}")
+    aviso(f"Fuera de alcance, no se publican ({len(afuera)}): {', '.join(afuera)}")
     aviso(f"{len(siniestros)} siniestros ({v} verificados) y {sum(len(s['notas']) for s in siniestros)} notas -> docs/datos/siniestros.json")
     for q, a, b in cambios:
         print("---", q, "\n  antes:", a, "\n  ahora:", b)
