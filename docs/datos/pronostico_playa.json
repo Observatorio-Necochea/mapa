@@ -5,18 +5,7 @@
     "url": "https://whatsapp.com/channel/0029VaFebnbHltYFwqmEfy1g",
     "descripcion": "Canal de un guardavidas que trabaja todos los días en la playa de Necochea."
   },
-  "fecha": "2026-12-16",
-  "texto": "Buen día, soleado ☀ con viento NOR-NOROESTE leve durante la mayor parte del día. Cerca del mediodía aparecerán algunas nubes ☁. El ☀ está fuerte y es importante la protección solar y la sombrilla ⛱",
-  "marea": [
-    {
-      "tipo": "pleamar",
-      "texto": "Pleamar hasta 11:07"
-    },
-    {
-      "tipo": "bajamar",
-      "texto": "Bajamar hasta 18:13"
-    }
-  ],
-  "estado_playa": "Regular-bueno",
-  "actualizacion": "El viento sopla un poco más fuerte y tiende más al sector ESTE. Al reparo sigue lindo. En la orilla o sin reparo, regular-bueno."
+  "fecha": "2026-12-17",
+  "texto": "Adelanto del jueves 17 de diciembre\nPor la mañana: soleado ☀, viento NOROESTE de velocidad media.\nA las 11: rota al OESTE.\nA las 13: rota al SUROESTE.\nPor la tarde: alta probabilidad de lluvias 🌧\nMáxima: alrededor de 29 °C 🏝",
+  "marea": []
 }
