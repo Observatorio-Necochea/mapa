@@ -6,6 +6,16 @@
     "descripcion": "Canal de un guardavidas que trabaja todos los días en la playa de Necochea."
   },
   "fecha": "2026-12-17",
-  "texto": "Adelanto del jueves 17 de diciembre\nPor la mañana: soleado ☀, viento NOROESTE de velocidad media.\nA las 11: rota al OESTE.\nA las 13: rota al SUROESTE.\nPor la tarde: alta probabilidad de lluvias 🌧\nMáxima: alrededor de 29 °C 🏝",
-  "marea": []
+  "texto": "Buen día ☀\nViento NOROESTE de velocidad media, con algunas ráfagas.\nCerca del mediodía: rota al OESTE y luego al SUDOESTE.\nHacia la tarde-tardecita: persiste la probabilidad de lluvia 🌧\nEs una mañana aprovechable.",
+  "marea": [
+    {
+      "tipo": "pleamar",
+      "texto": "Pleamar hasta 11:51"
+    },
+    {
+      "tipo": "bajamar",
+      "texto": "Bajamar hasta 18:57"
+    }
+  ],
+  "estado_playa": "👍"
 }
