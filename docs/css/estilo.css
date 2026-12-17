@@ -562,7 +562,7 @@ a { color: var(--acento); }
 .pronostico-playa .pp-fecha { color: var(--texto-suave); font-size: 13px; }
 .pronostico-playa.viejo { border-left-color: #b7791f; }
 .pronostico-playa.viejo .pp-fecha { color: var(--aviso); font-weight: 600; }
-.pronostico-playa .pp-texto { margin: 0 0 6px; }
+.pronostico-playa .pp-texto { margin: 0 0 6px; white-space: pre-line; }
 .pronostico-playa .pp-sub { margin: 0; font-weight: 600; font-size: 13px; }
 .pronostico-playa .pp-marea { margin: 2px 0 6px; padding: 0; list-style: none; }
 .pronostico-playa .pp-estado { margin: 0 0 4px; font-weight: 600; }
