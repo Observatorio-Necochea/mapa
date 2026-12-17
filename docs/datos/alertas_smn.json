@@ -7245,8 +7245,7 @@
     "urn:oid:2.49.0.1.32.0.2026.12.17.09.30.11.43",
     "urn:oid:2.49.0.1.32.0.2026.12.17.09.30.11.44",
     "urn:oid:2.49.0.1.32.0.2026.12.17.09.30.11.45",
-    "urn:oid:2.49.0.1.32.0.2026.12.17.09.30.11.48",
-    "urn:oid:2.49.0.1.32.0.2026.12.17.16.53.00"
+    "urn:oid:2.49.0.1.32.0.2026.12.17.09.30.11.48"
   ],
   "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado.",
   "sin_alertas_manual": {
