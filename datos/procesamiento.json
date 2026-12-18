@@ -946,5 +946,24 @@
       "Subida": 1
     },
     "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026."
+  },
+  "snic_necochea": {
+    "procesado": "2026-12-18T17:41:39+00:00",
+    "archivo_crudo": "snic/snic-departamentos-anual.csv",
+    "sha256_crudo": "efa426a8a466803b44ee7dd755cd11c8ba728806a8feb159e36bbd1d14f3ca4c",
+    "filas_partido": 1062,
+    "anios": 26,
+    "desde": "2000",
+    "hasta": "2025"
+  },
+  "sat_muertes_viales": {
+    "procesado": "2026-12-18T17:41:39+00:00",
+    "archivo_crudo": "snic/SAT-MV-BU.csv",
+    "sha256_crudo": "331c5666e0cb7bbe4cee4b6470d36509fd9135b5091d859f7ea8fd155884ff6c",
+    "hechos_unicos": 61,
+    "con_coordenadas": 41,
+    "sin_coordenadas": 20,
+    "desde": 2017,
+    "hasta": 2025
   }
 }
