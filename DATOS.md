@@ -1129,3 +1129,30 @@ Pedido de Sebastián (15/12/2026): relevar los accidentes de tránsito publicado
 | Lo que no se publica | Esquinas, calles y kilómetros (el script los borra de títulos y textos y deja la ruta, la zona o la localidad), nombres de personas (los títulos ya vienen con "[nombre omitido]") y la dirección de cada nota en texto (va codificada en "enlace", como en la sección 38). El script frena si queda una dirección en texto plano o un nombre de la lista de la sección 38. |
 | Huecos conocidos | Ahora!: noviembre completo y parte de diciembre sin revisar. Ecos Diarios: del 01-11 al 19-11 solo la sección de policiales. TSN: la búsqueda de diciembre devolvió resultados incompletos. Diario Necochea: el listado del 16-12 no abrió. NDEN y Necochea Digital: sin listado para recorrer. 7 notas de Lobería y San Cayetano no se pudieron abrir. Lo que no llegó a la prensa no está. |
 | Informe del mes | Resumen automático propio (16-12-2026, pedido de Sebastián), separado del informe de delitos de la sección 38: cantidad de siniestros publicados en el partido de Necochea (y cuántos de fuera entran por el alcance), verificados, reparto por tipo y vehículo, personas heridas y fallecidas, homicidio culposo y lesiones culposas por el resultado, fiscalía, fuga y alcohol informados, comparación con el mes anterior y con el promedio de los meses completos. Abre en el último mes completo; el mes en curso se marca como parcial y no se compara. |
+
+
+## 40. Serie histórica oficial de seguridad y muertes viales (SNIC y SAT-MV) · **Verificada (sin licencia confirmada)** · rama `validacion/datos-gob-ar-snic`, 18/12/2026
+
+Relevamiento y cruce contra `datos.gob.ar` (18/12/2026) para contrastar las páginas `seguridad.html` (sección 38) y `seguridad-vial.html` (sección 39) con la serie oficial del Ministerio de Seguridad de la Nación para el partido de Necochea (código INDEC `06581`).
+
+| Campo | SNIC Departamental (anual) | SAT Muertes viales (Buenos Aires) |
+|---|---|---|
+| Organismo | Ministerio de Seguridad de la Nación (SNIC) | Ministerio de Seguridad de la Nación (Sistema de Alerta Temprana) |
+| URL del conjunto | https://datos.gob.ar/dataset/snic-departamental-estadisticas-criminales-en-la-republica-argentina-por-departamentos | https://datos.gob.ar/dataset/muertes-viales-sistema-de-alerta-temprana-estadisticas-criminales-en-la-republica-argentina |
+| URL de los datos | https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-departamentos-anual.csv | https://cloud-snic.minseg.gob.ar/Bases/SAT/MV/SAT-MV-BU.csv |
+| Fecha de los datos | Años 2000 a 2025 (recurso actualizado el 01/06/2026 según `datos.gob.ar`) | Años 2017 a 2025 (recurso actualizado el 02/12/2025 según `datos.gob.ar`) |
+| Licencia | Pendiente de verificar en la ficha (la consulta `package_show` devolvió 404 el 18/12/2026) | Pendiente de verificar en la ficha (la consulta `package_show` devolvió 404 el 18/12/2026) |
+| Formato | CSV (70,5 MB); filtrado por `scripts/descargar_snic.py` a `docs/datos/snic_necochea.json` | CSV en `latin-1` separado por `;` (27,7 MB); filtrado a `docs/datos/sat_muertes_viales.geojson` |
+| Cobertura | Partido de Necochea (`06581`): 1.062 filas, 2000-2025 (en 2025: 3.588 hechos, unos 299 por mes) | Partido de Necochea (`06581`): 61 hechos fatales únicos (2017-2025); 41 traen coordenadas (2017-2024, redondeadas a 5 decimales) y 20 no (incluidos los 7 de 2025) |
+| Datos personales | Ninguno (totales anuales y tasas por tipo delictivo) | Ninguno (atributos anonimizados: año, mes, localidad, tipo de lugar, modo, clima, semáforo y rol/vehículo de la víctima) |
+| Limitaciones | Agrega por año y refleja hechos registrados por fuerzas de seguridad/justicia, no prensa. En comparación con `seguridad.json` (444 hechos en julio-noviembre de 2026, unos 89 por mes), la prensa cubre alrededor del 30 % del volumen mensual oficial de 2025 | 20 de los 61 hechos fatales no tienen coordenadas en la base oficial. No incluye siniestros con heridos sin fallecidos. El orden de magnitud reciente (promedio 2022-2025: 9 hechos fatales por año) coincide con `siniestros.json` (6 fallecidos en 6 hechos en julio-diciembre de 2026) |
+
+### Descargas manuales pendientes de `datos.energia.gob.ar` (18/12/2026)
+
+El entorno no pudo descargar actualizaciones desde `datos.energia.gob.ar` (HTTPS hizo timeout, HTTP cortó la conexión con `WinError 10054` y las pruebas `HEAD` dieron timeout). URLs para descargar a mano y cruzar contra `gasoductos.geojson`, `media_tension.geojson` y `energia.geojson`:
+
+- Gasoductos de distribución (ENARGAS): `http://datos.energia.gob.ar/dataset/8758101a-1e0d-413f-8cc5-83e21ece6391/resource/3f7f87ab-bdcf-4a21-b361-f59732754330/download/gasoductos-de-distribucin.csv` (revisar también en el mismo conjunto **Plantas Compresoras** y **Ductos Proyectados**, actualizados el 18-19/11/2026).
+- Media y alta tensión, Buenos Aires (CFEE): `http://datos.energia.gob.ar/dataset/ff99e7be-7bab-4617-9588-9a74ae046a40/resource/be371445-5d0a-4ad7-8346-f1cdfb89c66f/download/-buenos-aires-alta-tensin-media-tensin-lneas.zip`
+- Conjunto de redes de distribución eléctrica (incluye **EDEA - Líneas Media y Alta Tensión**, 18-20/11/2026): https://datos.gob.ar/dataset/redes-de-distribucion-electrica-del-consejo-federal
+- Conjunto de transporte eléctrico en alta tensión (18/11/2026): https://datos.gob.ar/dataset/transporte-electrico-at-lineas
+
