@@ -1169,3 +1169,81 @@ El entorno no pudo descargar actualizaciones desde `datos.energia.gob.ar` (HTTPS
 **Pronóstico de playa.** Retirado del mapa por ahora (pedido de Sebastián, 19/12/2026). `docs/js/pronostico_playa.js` y `docs/datos/pronostico_playa.json` siguen en el repositorio para cuando vuelva.
 
 **Nota sobre nombres (19/12/2026).** La lista de nombres a omitir de `scripts/armar_seguridad.py` salió del repositorio, que es público: se lee de un archivo local `nombres_omitidos.json` junto a la planilla (o de la variable `NOMBRES_OMITIDOS`), y el script frena si falta. Además se quitó de `seguridad.json` un título que traía el apodo y el apellido de una persona acusada. El historial de git conserva las versiones anteriores; borrarlas exige reescribir la historia de `main`, y eso lo decide Sebastián.
+
+## 42. Robos de vehículos: denuncias registradas en el Registro de la Propiedad del Automotor · **Verificada** · página `robos-vehiculos.html`, en revisión desde el 19/12/2026
+
+Pedido de Sebastián (19/12/2026): una página, dentro de la sección de seguridad vial, con las denuncias de robo o hurto de vehículos registradas en el Registro de la Propiedad del Automotor, por año, mes, tipo de vehículo, marca y modelo, con botones y sin menús desplegables. Las motos quedan como hueco explícito. Sobre el alcance dijo: "El alcance es lo que tenemos, si hay desde 2018 no hay problema, es lo que hay." No se publican patentes ni datos personales.
+
+| Campo | Detalle |
+|---|---|
+| Organismo | Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios (DNRPA), que figura como autora en los nombres de los recursos. En datos.gob.ar, la organización del conjunto es el Ministerio de Justicia (consulta del 19/12/2026) |
+| Conjunto | "Robos y recuperos de autos". Ficha: https://datos.gob.ar/dataset/justicia-robos-recuperos-autos ; metadatos (API CKAN): https://datos.gob.ar/api/3/action/package_show?id=justicia-robos-recuperos-autos . Creado el 04/12/2019 y modificado el 27/07/2026 |
+| Licencia | Creative Commons Atribución 4.0 (CC BY 4.0), `license_id` CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/ . Se cita a la DNRPA como autora |
+| Fecha de los datos | Trámites del 02/01/2018 al 30/11/2026, por fecha del trámite (`tramite_fecha`) |
+| Formato | CSV dentro de ZIP, UTF-8 con BOM, separador coma, cabecera entre comillas y 25 columnas. Se usan `tramite_tipo`, `tramite_fecha`, `registro_seccional_descripcion`, `automotor_tipo_descripcion`, `automotor_marca_descripcion` y `automotor_modelo_descripcion`. No se leen las columnas de titular ni el año de modelo, y el archivo no trae patente |
+| Descarga | `scripts/descargar_robos.py`, el 19/12/2026, a `datos/crudos/dnrpa/` (fuera del repositorio). Valida que cada ZIP tenga sus CSV y las columnas usadas. Fecha, tamaño y sha256 en `datos/registro_descargas.json`; total descargado: 12.969.723 bytes |
+| Cobertura | Todo el país: 320.721 denuncias de robo o hurto, con el quiebre de nombre que se describe más abajo. Necochea: 318 |
+
+### Archivos
+
+| Recurso | Identificador | URL de descarga | Última modificación (CKAN) |
+|---|---|---|---|
+| 2018 (ZIP) | e6898e12-3236-4c11-be63-17bbfc3e594d | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/e6898e12-3236-4c11-be63-17bbfc3e594d/download/dnrpa-robos-recuperos-autos-2018.zip | 04/06/2019 |
+| 2019 (ZIP) | 1ea38e25-d111-4829-8ba0-b82f5fde138c | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1ea38e25-d111-4829-8ba0-b82f5fde138c/download/dnrpa-robos-recuperos-autos-2019.zip | 11/02/2020 |
+| 2020 (ZIP) | 1adf676e-d6cc-4787-a700-4289b7c07ef0 | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1adf676e-d6cc-4787-a700-4289b7c07ef0/download/dnrpa-robos-recuperos-autos-2020.zip | 18/02/2021 |
+| 2021 (ZIP) | 707d3749-fbdc-4b7c-a015-60e7c2912ecc | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/707d3749-fbdc-4b7c-a015-60e7c2912ecc/download/dnrpa-robos-recuperos-autos-2021.zip | 19/08/2022 |
+| 2022 (ZIP) | b406069b-baa7-4718-8301-8a9b360a2fb6 | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/b406069b-baa7-4718-8301-8a9b360a2fb6/download/dnrpa-robos-recuperos-autos-2022.zip | 09/02/2023 |
+| 2023 (ZIP) | c05092d8-8915-4e2a-8392-1c7b78f1ceeb | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c05092d8-8915-4e2a-8392-1c7b78f1ceeb/download/dnrpa-robos-recuperos-autos-2023.zip | 15/02/2024 |
+| 2024 (ZIP) | 21eca588-a453-4481-8438-f95b8e4b94cb | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/21eca588-a453-4481-8438-f95b8e4b94cb/download/dnrpa-robos-recuperos-autos-2024.zip | 20/03/2025 |
+| 2025 (ZIP) | c5eb0b07-c6e6-49f1-8ea0-165c957f5f94 | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c5eb0b07-c6e6-49f1-8ea0-165c957f5f94/download/dnrpa-robos-recuperos-autos-2025.zip | 21/07/2026 |
+| 2026 (ZIP, con los CSV de enero a noviembre) | ef496f48-2bd7-4635-959d-73038de03329 | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/ef496f48-2bd7-4635-959d-73038de03329/download/dnrpa-robos-recuperos-autos-2026.zip | 21/07/2026 |
+| 202606 (CSV suelto, no usado) | c46fe6e0-6d29-4427-907e-d37c0d7c32c4 | https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c46fe6e0-6d29-4427-907e-d37c0d7c32c4/download/dnrpa-robos-recuperos-autos-202606.csv | 21/07/2026 |
+
+El CSV de junio de 2026 no se usa porque ese mes ya está en el ZIP de 2026 (comprobado el 19/12/2026: el ZIP trae los CSV de enero a noviembre).
+
+### Conteos y quiebre del nombre del trámite
+
+El archivo tiene 333.236 filas y solo tres tipos de trámite: "DENUNCIA DE ROBO O HURTO / RETENCION INDEBIDA" (259.053 filas), "DENUNCIA DE ROBO O HURTO" (61.668) y "COMUNICACIÓN DE RECUPERO" (12.515, no se cuentan). Las denuncias suman 320.721 (comprobado).
+
+| Año | Denuncias | Con el nombre "robo o hurto / retención indebida" | Con el nombre "robo o hurto" |
+|---|---|---|---|
+| 2018 | 35.040 | 0 | 35.040 |
+| 2019 | 35.159 | 8.531 | 26.628 |
+| 2020 | 23.749 | 23.749 | 0 |
+| 2021 | 31.749 | 31.749 | 0 |
+| 2022 | 36.590 | 36.590 | 0 |
+| 2023 | 44.611 | 44.611 | 0 |
+| 2024 | 47.775 | 47.775 | 0 |
+| 2025 | 38.485 | 38.485 | 0 |
+| 2026 (hasta noviembre) | 27.563 | 27.563 | 0 |
+| Total | 320.721 | 259.053 | 61.668 |
+
+En 2018 todas las denuncias dicen "DENUNCIA DE ROBO O HURTO"; en 2019 hay de los dos nombres; desde 2020 todas dicen "DENUNCIA DE ROBO O HURTO / RETENCION INDEBIDA" (comprobado). Según el nombre, desde 2020 el trámite incluiría también la retención indebida, que no es robo ni hurto (inferido del nombre). Con este archivo no se puede separar. Por eso la comparación de 2018 con los años siguientes no es directa, y tampoco la de 2019 con 2020. La baja de 2020 coincide con el aislamiento por la pandemia, otra causa posible (inferido, no medido).
+
+### Procesamiento
+
+Tipo, marca y modelo son texto libre. Jev (TypeSafe, modelo `jev-latest`, pregunta de tipo Choice) clasificó 1.637 descripciones de tipo en siete grupos y 5.493 pares marca y modelo con al menos cinco denuncias. El grupo es el de mayor probabilidad que da Jev, sin umbral. Un nombre de familia se acepta con confianza de 0,6 o más; si no, la denuncia va a "Otros modelos". Los nombres visibles, las uniones de variantes y las marcas normalizadas están en `scripts/datos_robos/nombres.json`, revisados a mano. "VOLSKWAGEN" y "MERCEDES-BENZ" se unifican con "VOLKSWAGEN" y "MERCEDES BENZ".
+
+Reglas de publicación: las marcas con menos de 1.000 denuncias en todo el período van a "Otras marcas" (9.121 denuncias, sin desglose); los modelos con menos de 50 denuncias en todo el período, y las celdas de mes, grupo, marca y modelo con menos de 5, van a "Otros modelos" de su marca. La suma de las filas publicadas es igual al total (320.721).
+
+Necochea: totales anuales de los tres registros seccionales de la ciudad, "NECOCHEA Nº 1" (código 1066), "NECOCHEA Nº 2" (1170) y "NECOCHEA Nº 3" (1302). Las variantes "N°" y los códigos con cero delante se suman a su registro. Total 318: Nº 1, 108; Nº 2, 106; Nº 3, 104. Por año: 2018, 41; 2019, 43; 2020, 28; 2021, 42; 2022, 31; 2023, 39; 2024, 38; 2025, 32; 2026 hasta noviembre, 24 (comprobado).
+
+Estabilidad de la clasificación, medida en dos corridas con los mismos prompts. Cambiaron de grupo unas 11 denuncias entre corridas. Por eso no se usa umbral en el grupo: con un umbral de 0,6, un tipo "RURAL 5 PTAS" bajó de 0,70 a 0,57 de confianza en la segunda corrida y unas 9.000 denuncias pasaron de rural y todoterreno a "otros". En los nombres de familia, 25 pares (610 denuncias) cambiaron de nombre entre corridas, y con el umbral de 0,6, 16 pares (300 denuncias) aceptados en una corrida no lo fueron en la otra (por ejemplo, HILUX SW4, que puede leerse como Hilux o como SW4).
+
+### Motos
+
+Ningún valor de `automotor_tipo_descripcion` en los nueve archivos nombra una moto, motocicleta, ciclomotor, scooter o cuatriciclo (comprobado el 19/12/2026). Los tipos que contienen "MOT" son AUTOMOTOR, MOTORHOME, casa rodante con motor, chasis con motor y transporte de automotores. Entre las marcas hay dos que también hacen o venden motos en el país: Zanella (2 denuncias, pick-up) y Lifan (102: pick-up, rurales, furgones y un chasis con cabina y furgón térmico). Quedan 938 denuncias con tipo "SIN ESPECIFICACION", de las cuales 152 no tienen marca, modelo ni tipo; en ellas no se puede descartar una moto (comprobado el conteo, no la clasificación).
+
+Que el conjunto no traiga motos es inferido del título "Robos y recuperos de autos"; el archivo no dice si las motos se denuncian en otra base. Sobre las marcas, la búsqueda web del 19/12/2026 dio titulares y extractos, no las notas completas: iProfesional, "Zanella nuevamente protagonista en el mercado nacional de motos" (23/07/2026, https://www.iprofesional.com/motos/412216-zanella-nuevamente-protagonista-en-el-mercado-nacional-de-motos); iProfesional, "Lifan empieza a vender motos: son 9 modelos armados en Argentina" (25/06/2026, https://www.iprofesional.com/autos/364060-lifan-empieza-a-vender-motos-son-9-modelos-armados-en-argentina); e Infonegocios, "Zanella: reconocida como Marca País (más de 2,2 M de motos fabricadas)" (https://infonegocios.info/y-ademas/zanella-reconocida-como-marca-pais-mas-de-2-2-m-de-motos-fabricadas).
+
+Prensa (sección 38): 45 hechos con la modalidad "Robo o hurto de moto o auto" entre julio y noviembre de 2026, con 15, 7, 10, 5 y 8 por mes; 30 de ellos mencionan moto, motocicleta, ciclomotor, scooter o motochorro en la descripción o la categoría (comprobado el 19/12/2026). Es una muestra de prensa, no un conteo oficial.
+
+### Limitaciones
+
+| Campo | Detalle |
+|---|---|
+| Limitaciones | Son denuncias registradas en un registro administrativo, no robos. La cifra negra (los robos que nunca se denuncian) no se mide con este archivo, y para estimarla hacen falta encuestas de victimización u otras fuentes (criterio general, sin cita todavía). No hay tasas: el archivo no trae el parque automotor por zona. Cada fila es un trámite, no un vehículo, y sin patentes no se sabe si un vehículo aparece dos veces. La fecha es la del trámite, que puede ser posterior al robo. Los recuperos no se cuentan. El quiebre del nombre del trámite y la inestabilidad de Jev están descritos arriba. El recurso de 2026 figura modificado el 21/07/2026, pero contiene trámites hasta el 30/11/2026: no se sabe cuál de los dos datos está mal, y se usa el contenido |
+
+### Pendiente
+
+(1) Fotos de vehículos de uso libre con crédito: no empezadas; cada imagen necesita fuente, autor y licencia verificados antes de entrar. (2) Confirmar con la DNRPA si el conjunto excluye los motovehículos y desde cuándo el trámite incluye la retención indebida. (3) Cita APA: se usa "(2026)" porque el conjunto tiene fecha de modificación del 27/07/2026; si Sebastián prefiere "(s. f.)", se cambia. (4) `scripts/requirements.txt` suma `typesafe-sdk==0.7.6`, que necesita `scripts/clasificar_robos.py`; `scripts/armar_robos.py` no lo usa.

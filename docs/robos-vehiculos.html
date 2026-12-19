@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robos de vehículos · Observatorio Necochea</title>
+  <meta name="description" content="Denuncias de robo o hurto de vehículos registradas en el Registro de la Propiedad del Automotor, por año, mes, tipo, marca y modelo. Datos abiertos (CC BY 4.0), de enero de 2018 a noviembre de 2026. Ningún tipo de vehículo del archivo es moto.">
+  <meta name="theme-color" content="#06222e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="css/seguridad.css">
+  <link rel="stylesheet" href="css/robos.css">
+</head>
+<body>
+<nav class="band barra" aria-label="Secciones">
+  <a class="marca" href="./" title="Volver a la portada">Observatorio <span>Necochea</span></a>
+  <div class="secciones">
+    <a href="#motos">Motos</a><a href="#paso-anio">Por año</a><a href="#paso-tipo">Tipo y marca</a><a href="#fuente">Fuente</a><a href="#limites">Qué no mide</a>
+  </div>
+</nav>
+
+<header class="band claro tapa">
+  <div>
+    <p class="volanta">Todo el país · Registro de la Propiedad del Automotor · enero de 2018 a noviembre de 2026</p>
+    <h1>Robos de vehículos</h1>
+    <p class="bajada">Denuncias de robo o hurto registradas por año, mes, tipo de vehículo, marca y modelo. Cada botón muestra cuántas denuncias hay con los filtros que ya elegiste; para volver atrás, tocá el filtro activo o "Quitar todos los filtros".</p>
+    <p class="cifra"><span id="rv-total">0</span><span id="rv-total-texto">denuncias registradas</span></p>
+    <p id="rv-filtros" class="rv-filtros" aria-live="polite"></p>
+    <p id="rv-error" class="rv-error" role="alert" hidden>No se pudieron leer los datos. Recargá la página; si sigue igual, el archivo no está publicado todavía.</p>
+  </div>
+</header>
+
+<main id="robos">
+  <section id="motos" class="band">
+    <div class="rv-aviso" role="note">
+      <h2>Ningún tipo de vehículo de este archivo es moto</h2>
+      <p>Revisamos los nueve archivos: ninguna de las 320.721 denuncias figura como moto, scooter o ciclomotor. Hay dos marcas que también hacen o venden motos en el país, Zanella y Lifan, con 104 denuncias entre las dos, y ninguna de esas figura como moto: son pick-up, rurales, furgones o un chasis con cabina y furgón térmico. Quedan 938 denuncias con el tipo sin especificar, y en ellas no se puede descartar una moto. Que no aparezcan no quiere decir que no se roben. El conjunto se llama "Robos y recuperos de autos", lo que hace pensar que no se armó para motovehículos (inferido del título; habría que confirmarlo con la DNRPA). Dejamos el hueco a la vista y no lo rellenamos con estimaciones.</p>
+      <p>En el relevamiento de prensa del mapa hay 45 hechos clasificados como "robo o hurto de moto o auto" entre julio y noviembre de 2026, y en 30 la nota menciona una moto. Es una muestra de prensa, no un conteo oficial, y no alcanza para decir cuál es el vehículo más robado.</p>
+    </div>
+  </section>
+
+  <section id="paso-anio" class="band">
+    <h2>1. Año</h2>
+    <p class="nota">Tocá un año para ver sus meses. Cada número respeta los demás filtros que elijas. El año 2017 no está en el archivo, y 2026 llega hasta noviembre. Desde 2020 el nombre del trámite también menciona la "retención indebida" (ver "Qué mide y qué no").</p>
+    <div id="b-anio" class="rv-chips"></div>
+  </section>
+
+  <section id="paso-mes" class="band" hidden>
+    <h2>2. Mes</h2>
+    <p class="nota">Los meses se cuentan por la fecha del trámite de denuncia, que puede ser posterior al robo. Los meses en gris no tienen datos.</p>
+    <div id="b-mes" class="rv-chips"></div>
+  </section>
+
+  <section id="paso-tipo" class="band claro">
+    <h2>3. Tipo de vehículo</h2>
+    <p class="nota">Según el tipo que cargó el registro. "Otros y sin especificar" reúne ómnibus, ambulancias, maquinaria y los casos sin tipo claro.</p>
+    <ol id="b-tipo" class="barras"></ol>
+  </section>
+
+  <section id="paso-marca" class="band">
+    <h2>4. Marca</h2>
+    <p class="nota">Las marcas con menos de 1.000 denuncias en todo el período están en "Otras marcas", sin desglose de modelo.</p>
+    <ol id="b-marca" class="barras"></ol>
+  </section>
+
+  <section id="paso-modelo" class="band claro" hidden>
+    <h2>5. Modelo</h2>
+    <p class="nota" id="modelo-nota">Familias de modelo (Gol, Hilux, S-10 y otros). "Otros modelos" reúne los que tienen menos de 50 denuncias en todo el período o cuyo nombre no quedó claro. El año de fabricación no se usa para agrupar, y la patente no está en el archivo.</p>
+    <ol id="b-modelo" class="barras"></ol>
+  </section>
+
+  <section id="necochea" class="band">
+    <h2>Necochea</h2>
+    <p class="nota">Denuncias de robo o hurto registradas en los tres registros seccionales de la ciudad (Nº 1, 2 y 3), por año. Solo se publican totales anuales. El conjunto dice que los trámites están "inscriptos en los Registros Seccionales"; no dice que el robo haya ocurrido en la ciudad.</p>
+    <ul id="rv-necochea" class="rv-anual"></ul>
+  </section>
+
+  <section id="fuente" class="band claro">
+    <h2>Fuente</h2>
+    <div class="metodo">
+      <p>Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios. (2026). <em>Robos y recuperos de autos</em> [Conjunto de datos]. datos.gob.ar. https://datos.gob.ar/dataset/justicia-robos-recuperos-autos</p>
+      <p>Licencia Creative Commons Atribución 4.0 (CC BY 4.0). Archivos anuales descargados el 19 de diciembre de 2026, con trámites de enero de 2018 a noviembre de 2026. Los metadatos del recurso de 2026 dicen que se modificó el 21 de julio de 2026, pero el contenido llega a noviembre; se dejó anotado en DATOS.md, sección 42.</p>
+      <p>El proyecto agregó las denuncias por mes, tipo, marca y modelo. No publica datos de titulares ni patentes, y no hay ninguna cifra individual de un vehículo. El procedimiento está en scripts/armar_robos.py del repositorio.</p>
+    </div>
+  </section>
+
+  <section id="limites" class="band">
+    <h2>Qué mide y qué no</h2>
+    <div class="metodo">
+      <p>Mide trámites de denuncia de robo o hurto inscriptos en los registros seccionales de todo el país. Cada fila es un trámite, no un vehículo distinto: el archivo no trae patentes, así que no se puede saber si un mismo auto figura dos veces. La fecha es la del trámite, que puede ser posterior al robo.</p>
+      <p>No mide la cifra negra, es decir, los robos que nunca se denuncian. Esa diferencia solo se estima con encuestas de victimización o cruzando otras fuentes, y este archivo no alcanza para hacerlo. Por eso el número es de denuncias registradas y no de robos.</p>
+      <p>No mide tasas. El archivo no trae cuántos autos circulan en cada zona. Si las denuncias suben, puede ser por más robos, por más autos o por más costumbre de denunciar (inferido).</p>
+      <p>El tipo, la marca y el modelo son texto libre, con abreviaturas y errores. Jev (TypeSafe), un sistema de clasificación, asignó el grupo de cada tipo y el nombre de cada familia, y el proyecto revisó los resultados más frecuentes y los de baja confianza. En los pares con dos nombres, por ejemplo HILUX SW4, la respuesta puede cambiar de una corrida a otra; si la confianza es menor a 0,6, el caso va a "Otros modelos".</p>
+      <p>El nombre del trámite cambió con los años. En 2018 todas las denuncias dicen "Denuncia de robo o hurto"; en 2019 aparecen los dos nombres, y desde 2020 todas dicen "Denuncia de robo o hurto / Retención indebida". Eso sugiere (inferido del nombre) que desde 2020 el trámite también incluye la retención indebida, que es otra figura y no es robo ni hurto. El archivo no permite separarlas, así que la comparación de 2018 con los años siguientes, y la de 2019 con 2020, hay que leerla con cautela.</p>
+      <p>Los recuperos (cuando un vehículo denunciado aparece) no se cuentan. Tampoco hay datos de 2017 en este archivo, y 2027 todavía no existe. Las motos no aparecen como tipo de vehículo en el archivo (ver arriba), así que no tienen cifra propia en esta página.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band pie">
+  <p>Denuncias registradas, no robos confirmados. Sitio en construcción.</p>
+  <p><a href="seguridad-vial.html">Volver a Datos sobre seguridad vial</a> · <a href="./">Volver a la portada del Observatorio Necochea</a></p>
+</footer>
+
+<script src="js/robos_vehiculos.js"></script>
+<script>
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>

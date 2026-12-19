@@ -1,5 +1,8 @@
 # Los scripts usan solo la biblioteca estándar de Python (3.9 o posterior).
-# Casi no hace falta instalar nada; ver la excepción de abajo.
-# Única excepción: scripts/armar_anegamiento.py lee GeoTIFF comprimidos con ZSTD y necesita
+# Casi no hace falta instalar nada; ver las excepciones de abajo.
+# Excepción 1: scripts/armar_anegamiento.py lee GeoTIFF comprimidos con ZSTD y necesita
 # zstandard (pip install zstandard). Sin ella, ese script avisa y no toca la capa publicada.
+# Excepción 2: scripts/clasificar_robos.py clasifica con Jev (TypeSafe) y necesita typesafe-sdk.
+# scripts/armar_robos.py no lo necesita: lee los mapeos ya clasificados.
 zstandard
+typesafe-sdk==0.7.6
