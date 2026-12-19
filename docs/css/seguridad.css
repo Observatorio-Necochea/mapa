@@ -212,3 +212,8 @@ button.suave { background: transparent; color: var(--ink); }
 .sat-popup dt { font-weight: 600; color: #4a5a64; }
 .sat-popup dd { margin: 0; }
 .sat-popup-fuente { margin: 0; font-size: 11px; color: #5c6b73; }
+
+/* Botón que lleva a una página aparte (pedido de Sebastián, 16/12/2026: cada botón, una página). */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
+.boton:hover { text-decoration: underline; }
+.boton:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }

@@ -850,5 +850,68 @@
     "last_modified": null,
     "bytes": 2099,
     "sha256": "7c7759fa83ce7984781d680a67d021f270a7c468d0d3ca8b0ccdd416668bda86"
+  },
+  "datos/crudos/dnrpa/robos-2018.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/e6898e12-3236-4c11-be63-17bbfc3e594d/download/dnrpa-robos-recuperos-autos-2018.zip",
+    "descargado": "2026-12-19T11:52:57+00:00",
+    "last_modified": "Tue, 04 Jun 2019 18:02:32 GMT",
+    "bytes": 1408467,
+    "sha256": "c9fd863cba9c6bef4c118eb43d91e13dfc57af4ea54dc510c02aa2719310b573"
+  },
+  "datos/crudos/dnrpa/robos-2019.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1ea38e25-d111-4829-8ba0-b82f5fde138c/download/dnrpa-robos-recuperos-autos-2019.zip",
+    "descargado": "2026-12-19T11:53:03+00:00",
+    "last_modified": "Tue, 11 Feb 2020 17:18:30 GMT",
+    "bytes": 1418265,
+    "sha256": "427036915f01dfb3b860f41dcaab077e7be2ac2fdb78123d68c433360544a8b7"
+  },
+  "datos/crudos/dnrpa/robos-2020.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1adf676e-d6cc-4787-a700-4289b7c07ef0/download/dnrpa-robos-recuperos-autos-2020.zip",
+    "descargado": "2026-12-19T11:53:06+00:00",
+    "last_modified": "Thu, 18 Feb 2021 17:11:56 GMT",
+    "bytes": 968562,
+    "sha256": "a84f101a37d645be3b03613034583080e750e4eb557fda36489ffcf574f429ba"
+  },
+  "datos/crudos/dnrpa/robos-2021.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/707d3749-fbdc-4b7c-a015-60e7c2912ecc/download/dnrpa-robos-recuperos-autos-2021.zip",
+    "descargado": "2026-12-19T11:53:08+00:00",
+    "last_modified": "Fri, 19 Aug 2022 14:56:23 GMT",
+    "bytes": 1223128,
+    "sha256": "b018f1cbd287059e9413bf5f077d823846767cccb36d7c3bc17e7cf764121997"
+  },
+  "datos/crudos/dnrpa/robos-2022.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/b406069b-baa7-4718-8301-8a9b360a2fb6/download/dnrpa-robos-recuperos-autos-2022.zip",
+    "descargado": "2026-12-19T11:53:12+00:00",
+    "last_modified": "Thu, 09 Feb 2023 12:23:31 GMT",
+    "bytes": 1491919,
+    "sha256": "3fbbf4803fab771766c0265efc687ab383cb1e9894f416a9762c15f8ef7cc8fd"
+  },
+  "datos/crudos/dnrpa/robos-2023.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c05092d8-8915-4e2a-8392-1c7b78f1ceeb/download/dnrpa-robos-recuperos-autos-2023.zip",
+    "descargado": "2026-12-19T11:53:18+00:00",
+    "last_modified": "Thu, 15 Feb 2024 14:25:15 GMT",
+    "bytes": 1772846,
+    "sha256": "583bbaa10861aa6a80b4a8578658a5e60cdc8705aefa741115d81b1bf4b8a5e3"
+  },
+  "datos/crudos/dnrpa/robos-2024.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/21eca588-a453-4481-8438-f95b8e4b94cb/download/dnrpa-robos-recuperos-autos-2024.zip",
+    "descargado": "2026-12-19T11:53:20+00:00",
+    "last_modified": "Thu, 20 Mar 2025 17:44:49 GMT",
+    "bytes": 1946169,
+    "sha256": "5b2ba87613b82597a522be22a2849e6e237929f86224a3eeab842bfddcb26f78"
+  },
+  "datos/crudos/dnrpa/robos-2025.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c5eb0b07-c6e6-49f1-8ea0-165c957f5f94/download/dnrpa-robos-recuperos-autos-2025.zip",
+    "descargado": "2026-12-19T11:53:23+00:00",
+    "last_modified": "Wed, 07 Oct 2026 14:17:27 GMT",
+    "bytes": 1602170,
+    "sha256": "acbeabfb8d7cb6748130a8417b22206a872e769b7e6e909c9ea3911ce1d91ccd"
+  },
+  "datos/crudos/dnrpa/robos-2026.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/ef496f48-2bd7-4635-959d-73038de03329/download/dnrpa-robos-recuperos-autos-2026.zip",
+    "descargado": "2026-12-19T11:53:26+00:00",
+    "last_modified": "Fri, 11 Dec 2026 17:23:53 GMT",
+    "bytes": 1138197,
+    "sha256": "ff6a572b7a143611dbed7d230a70496b631a79c7a87be56456604533d12fdbc4"
   }
 }
