@@ -199,3 +199,16 @@ button.suave { background: transparent; color: var(--ink); }
 #sv-total-texto { font-size: clamp(18px, 2.2vw, 24px); }
 .chips li.fatal { border-color: var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; }
 .ind.fatal { border-color: var(--soft); }
+
+/* Mapa oficial SAT-MV (2017-2025) en seguridad-vial.html */
+.sat-controles { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; margin: 14px 0 12px; }
+.sat-controles label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.sat-controles select { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.sat-resumen { margin: 0; font-size: 14px; color: var(--soft); font-weight: 600; padding-bottom: 8px; }
+.sat-mapa { width: 100%; height: clamp(360px, 58vh, 560px); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); z-index: 1; }
+.sat-popup { font-size: 13px; line-height: 1.4; min-width: 190px; }
+.sat-popup strong { display: block; margin-bottom: 6px; color: #06222e; }
+.sat-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; }
+.sat-popup dt { font-weight: 600; color: #4a5a64; }
+.sat-popup dd { margin: 0; }
+.sat-popup-fuente { margin: 0; font-size: 11px; color: #5c6b73; }
