@@ -22,6 +22,7 @@ import collections
 import datetime
 import json
 import re
+import os
 import sys
 
 from comun import SITIO_DATOS, aviso, escribir_json
@@ -31,13 +32,20 @@ from leer_xlsx import fecha_excel, leer_xlsx
 MESES = ["07-2026", "08-2026", "09-2026", "10-2026", "11-2026"]
 DESDE, HASTA = datetime.date(2026, 7, 1), datetime.date(2026, 11, 30)
 
-# Nombres de personas que aparecen en títulos o textos copiados de los medios.
-NOMBRES = [
-    (r"\bfamilia Appella\b", "familia de la víctima"),
-    (r"\bCaso Fontela\b", "Caso [nombre omitido]"),
-    (r"\b(?:Marcos Aprea|Germán Appella|Antonella Álvarez|Jorge Dufau)\b", "[nombre omitido]"),
-    (r"\b(?:Aprea|Appella|Dufau|Fontela|Magalí)\b", "[nombre omitido]"),
-]
+# Nombres de personas que aparecen en títulos o textos copiados de los medios (decisión de Sebastián,
+# 19/12/2026: la lista NO va al repositorio, que es público; los patrones llevan nombres reales).
+# Se lee de un archivo local, nombres_omitidos.json, junto a la planilla (o la ruta de la variable de
+# entorno NOMBRES_OMITIDOS): una lista de pares [patrón, reemplazo], por ejemplo
+#   [["\\bCaso Perez\\b", "Caso [nombre omitido]"], ["\\b(?:Perez|Gomez)\\b", "[nombre omitido]"]]
+NOMBRES = []
+
+
+def cargar_nombres(planilla):
+    ruta = os.environ.get("NOMBRES_OMITIDOS") or os.path.join(os.path.dirname(os.path.abspath(planilla)), "nombres_omitidos.json")
+    if not os.path.exists(ruta):
+        sys.exit(f"Falta la lista de nombres a omitir: {ruta}. No va al repositorio; ver el comentario de NOMBRES.")
+    with open(ruta, encoding="utf-8") as f:
+        NOMBRES[:] = [(p, r) for p, r in json.load(f)]
 
 # Links a las notas (decisión de Sebastián, 15/12/2026: "Vos enlazá el link directamente a cada medio,
 # pero sin publicar el link entero visible"). Muchas direcciones llevan el nombre de una persona o un
@@ -137,6 +145,7 @@ def tabla(hojas, nombre):
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
+    cargar_nombres(sys.argv[1])
     hojas = leer_xlsx(sys.argv[1])
     cambios = []
 
