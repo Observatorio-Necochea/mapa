@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa de servicios de playa · Necochea</title>
-  <meta name="description" content="Mapa de servicios de playa de Necochea y Quequén, temporada 2026-2027: puestos de guardavidas, salud, organismos de respuesta y forestaciones, con el pronóstico de playa del día.">
+  <meta name="description" content="Mapa de servicios de playa de Necochea y Quequén, temporada 2026-2027: puestos de guardavidas, salud, organismos de respuesta y forestaciones, con el viento medido en el Puerto Quequén.">
   <meta name="theme-color" content="#1f4e79">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
@@ -61,6 +61,8 @@
     </aside>
     <main id="mapa" aria-label="Mapa"></main>
         <div class="aviso-flotante">
+      <!-- Viento del anemómetro del Puerto Quequén (pedido de Sebastián, 19/12/2026). Reemplaza por ahora al cartel "Pronóstico de playa" (js/pronostico_playa.js y datos/pronostico_playa.json siguen en el repositorio). -->
+      <section id="viento-playa" class="aviso viento-playa" aria-label="Viento en la playa" aria-live="polite" hidden></section>
       <!-- Aviso con fecha de vencimiento (pedido de Sebastián, 15/12/2026): se muestra solo entre data-desde y
            data-hasta, en fecha de Necochea (js/aviso_temporal.js). Fuente en DATOS.md. Ícono "sun" de Lucide (ISC). -->
       <div id="aviso-operativo-sol" class="aviso aviso-temporal" data-desde="2026-12-15" data-hasta="2026-12-22" hidden>
@@ -68,7 +70,6 @@
         <svg class="at-icono" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         <p><strong>Operativo Sol a Sol 2026-2027.</strong> Se lanza en Necochea el viernes 18 de diciembre, si el clima lo permite. <a href="https://elecos.com.ar/el-operativo-sol-se-lanzaria-el-18-en-necochea" target="_blank" rel="noopener">Ver la nota</a></p>
       </div>
-      <section id="pronostico-playa" class="aviso pronostico-playa" aria-label="Pronóstico de playa" hidden></section>
       <p id="aviso-sin-conexion" class="aviso" role="status" hidden>Sin conexión: las capas guardadas siguen disponibles, pero el mapa de fondo necesita conexión para verse.</p>
     </div>
   </div>
@@ -76,7 +77,7 @@
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/lucide/iconos.js"></script>
   <script src="js/mapa.js"></script>
-  <script src="js/pronostico_playa.js"></script>
+  <script src="js/viento_playa.js"></script>
   <script src="js/aviso_temporal.js"></script>
 </body>
 </html>

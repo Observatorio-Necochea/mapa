@@ -557,6 +557,13 @@ a { color: var(--acento); }
 .aviso-playa .ap-numeros span { font-size: 13px; line-height: 1.3; }
 .aviso-playa .ap-otros { font-size: 13px; }
 .aviso-playa .ap-otros a { color: #7f1d1d; }
+.viento-playa { background: var(--superficie); color: var(--texto); border-left: 4px solid #0e7490; font-size: 14px; }
+.viento-playa .vp-titulo { margin: 0 0 2px; font-size: 18px; }
+.viento-playa .vp-sin { color: var(--aviso); font-weight: 600; font-size: 14px; }
+.viento-playa .vp-detalle { margin: 0 0 4px; color: var(--texto-suave); font-size: 13px; }
+.viento-playa .nota { margin: 0; color: var(--texto-suave); font-size: 12px; }
+.viento-playa.viejo { border-left-color: #b7791f; }
+.viento-playa[hidden] { display: none; }
 .pronostico-playa { background: var(--superficie); color: var(--texto); border-left: 4px solid #0e7490; font-size: 14px; }
 .pronostico-playa .pp-titulo { margin: 0 28px 4px 0; }
 .pronostico-playa .pp-fecha { color: var(--texto-suave); font-size: 13px; }
