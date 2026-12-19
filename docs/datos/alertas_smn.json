@@ -7961,10 +7961,7 @@
       "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261219085946_Tormenta_Llanura_alertas_alertas_26.xml"
     }
   ],
-  "en_canal": [
-    "urn:oid:2.49.0.1.32.0.2026.12.19.08.51.37.23",
-    "urn:oid:2.49.0.1.32.0.2026.12.19.08.51.37.26"
-  ],
+  "en_canal": [],
   "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado.",
   "sin_alertas_manual": {
     "emision": "2026-12-15T06:09:00-03:00",
