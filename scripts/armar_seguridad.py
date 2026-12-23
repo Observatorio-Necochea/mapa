@@ -156,7 +156,7 @@ def mayor_pena(*textos):
 
 
 def pena_hecho(categoria, calificacion):
-    """Marca de un hecho: por la categoría del Ministerio Público o, en los delitos sexuales,
+    """Marca de un hecho: por la categoría del Ministerio Público Fiscal de la provincia (MPBA) o, en los delitos sexuales,
     por la calificación informada."""
     if categoria == "Homicidio":
         return MAYOR_PENA[0][0]
