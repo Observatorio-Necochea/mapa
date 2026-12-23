@@ -100,6 +100,8 @@ Overpass a veces corta la conexión cuando recibe muchos pedidos seguidos; el sc
 
 `scripts/archivar_alertas_smn.py` guarda en `docs/datos/alertas_smn.json` las alertas y avisos del Servicio Meteorológico Nacional que alcanzan al partido. No forma parte de `actualizar.py`: lo corre cada hora la tarea de GitHub Actions `.github/workflows/alertas-smn.yml`, que hace un commit en `main` solo cuando entra una alerta nueva. Las tareas programadas de GitHub corren solo en la rama principal, así que se activa después de mergear. Se puede correr a mano desde la pestaña Actions ("Run workflow") o con `python3 scripts/archivar_alertas_smn.py`. Si un repositorio público pasa 60 días sin actividad, GitHub pausa las tareas programadas: se reactivan desde la misma pestaña.
 
+Además de la corrida de cada hora de GitHub, que suele demorarse, un servicio externo (cron-job.org, tarea "Alertas SMN Necochea") pide la corrida cada diez minutos. Usa una clave de acceso de GitHub limitada a este repositorio, con permiso de lectura y escritura en "Actions", que vence el 08/12/2027. La clave está atada al repositorio y no a su nombre: si el repositorio se reemplaza por otro, hay que darle acceso al nuevo o cron-job.org recibe un error 403 (pasó el 23/12/2026).
+
 ## Inventario local (KoboToolbox)
 
 Los registros de eventos y vulnerabilidades se cargan con un formulario de KoboToolbox y se publican solo después de revisarlos.
