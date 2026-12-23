@@ -189,7 +189,6 @@ button.suave { background: transparent; color: var(--ink); }
   .tapa, .graficos, .informe { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .barra .marca span { display: none; }
   .hecho { grid-template-columns: minmax(0, 1fr); }
   .fila { grid-template-columns: minmax(0, 1fr) 2.6em; }
   .fila .pista { grid-column: 1 / -1; grid-row: 2; }

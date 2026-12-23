@@ -160,6 +160,8 @@ a { color: var(--acento); }
   padding: 12px 16px 24px;
 }
 
+.titulo-panel { margin: 2px 0 12px; font: 600 22px/1.15 "Josefin Sans", system-ui, sans-serif; color: var(--acento); text-wrap: balance; }
+
 #mapa { flex: 1; background: #e8e6e1; }
 
 .aviso {
@@ -451,7 +453,6 @@ a { color: var(--acento); }
 .estado.pendiente, .estado.sin_fuente { background: #eceae6; color: #555; }
 
 @media (max-width: 760px) {
-  :root { --cabecera: 48px; }
   .cabecera { padding: 0 8px 0 12px; gap: 4px; }
   .cabecera h1 { font-size: 16px; }
   .obra-cabecera { padding: 3px 4px; }
@@ -580,7 +581,7 @@ a { color: var(--acento); }
 .aviso-temporal .at-icono { flex: none; color: #d97706; }
 .aviso-temporal .cerrar { position: absolute; top: 2px; right: 2px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: #6b5a2a; padding: 4px 8px; }
 @media (max-width: 760px) {
-  .modo-playa .aviso-flotante { right: 12px; top: 10px; }
+  .modo-playa .aviso-flotante { right: 12px; top: 10px; bottom: auto; }   /* sin "bottom: auto" los avisos se estiraban y tapaban el mapa */
   .aviso-temporal { font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
   .aviso-temporal .at-icono { width: 22px; height: 22px; }
   .pronostico-playa { font-size: 13px; max-height: 45vh; overflow-y: auto; }

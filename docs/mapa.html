@@ -11,27 +11,35 @@
   <link rel="apple-touch-icon" href="iconos/icono-180.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-  <header class="cabecera">
-    <h1><a href="./" title="Ir al inicio: Observatorio Necochea"><span class="titulo-largo">Mapa para la gestión del riesgo del partido de Necochea</span><span class="titulo-medio">Gestión del riesgo · Necochea</span><span class="titulo-corto">Riesgos Necochea</span></a></h1>
-    <a class="obra-cabecera" href="metodologia.html#colectivo" title="Sitio en construcción: es un proyecto colectivo y abierto">
-      <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><defs><pattern id="rayas-mini" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#2b2b2b"/><rect x="2" width="2" height="4" fill="#f2b705"/></pattern></defs><rect x="3" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="13" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="1" y="5" width="16" height="4.5" rx="0.8" fill="url(#rayas-mini)" stroke="#2b2b2b" stroke-width="0.6"/><path d="M20 6 L23.5 19 H16.5 Z" fill="#e8590c"/><path d="M19 10.5 H21 L21.7 13.2 H18.3 Z" fill="#fff"/></svg>
-      <span class="obra-texto">En construcción</span>
-    </a>
-    <button id="boton-capas" type="button" aria-controls="panel" aria-expanded="false">Capas</button>
-    <nav>
-      <a class="ir-inicio" href="./">Inicio</a>
-      <a href="mapa.html" aria-current="page">Mapa</a>
-      <a href="metodologia.html">Metodología</a>
-    </nav>
-    <!-- Formulario del inventario local (KoboToolbox); el mismo enlace está en datos/fuentes.json (url_formulario). -->
-    <a class="boton-colaborar" href="https://ee.kobotoolbox.org/x/JsHKYrg5" target="_blank" rel="noopener"
-       title="Formulario para sumar un evento adverso o una vulnerabilidad que ya publicó un medio, un organismo oficial o un fallo judicial. No es un canal de denuncias ni de reclamos. Se publica después de revisarlo."><span class="largo">Sumar una noticia</span><span class="corto">Sumar</span></a>
-  </header>
+<!-- menu:inicio (lo escribe scripts/armar_menu.py) -->
+<nav class="sitio con-botones" aria-label="Secciones del sitio">
+  <a class="sitio-marca" href="./">Observatorio <span>Necochea</span></a>
+  <div class="sitio-lista"><a href="mapa.html" aria-current="page">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html">Seguridad</a><a href="seguridad-vial.html">Vial</a><a href="robos-vehiculos.html">Robos de vehículos</a><a href="metodologia.html">Metodología</a></div>
+  <button id="boton-capas" type="button" aria-controls="panel" aria-expanded="false">Capas</button>
+  <a class="boton-colaborar" href="https://ee.kobotoolbox.org/x/JsHKYrg5" target="_blank" rel="noopener" title="Formulario para sumar un evento adverso o una vulnerabilidad que ya publicó un medio, un organismo oficial o un fallo judicial. No es un canal de denuncias ni de reclamos. Se publica después de revisarlo."><span class="largo">Sumar una noticia</span><span class="corto">Sumar</span></a>
+  <details class="sitio-menu"><summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
+    <div class="sitio-hoja">
+      <p>Mapas</p>
+      <a href="mapa.html" aria-current="page">Gestión del riesgo<small>Inundaciones, incendios, puerto e industria</small></a>
+      <a href="playa.html">Servicios de playa<small>Guardavidas, salud y viento</small></a>
+      <p>Datos</p>
+      <a href="seguridad.html">Seguridad<small>Hechos publicados y causas</small></a>
+      <a href="seguridad-vial.html">Seguridad vial<small>Siniestros en el partido</small></a>
+      <a href="robos-vehiculos.html">Robos de vehículos<small>Denuncias en todo el país</small></a>
+      <p>El Observatorio</p>
+      <a href="metodologia.html">Metodología y fuentes<small>Cómo se arma y de dónde sale cada dato</small></a>
+      <a href="metodologia.html#contacto">Contacto y correcciones</a>
+    </div>
+  </details>
+</nav>
+<!-- menu:fin -->
 
   <div class="app">
     <aside id="panel" class="panel" aria-label="Capas del mapa">
+      <h1 class="titulo-panel">Mapa para la gestión del riesgo del partido de Necochea</h1>
       <div class="en-construccion" role="note">
         <svg class="dibujo-obra" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
           <defs><pattern id="rayas-obra" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#2b2b2b"/><rect x="4" width="4" height="8" fill="#f2b705"/></pattern></defs>
@@ -63,5 +71,6 @@
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/lucide/iconos.js"></script>
   <script src="js/mapa.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>
