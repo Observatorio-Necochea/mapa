@@ -1,0 +1,1278 @@
+{
+  "_nota": "Datos fijos de cada capa. Lo que surge de descargar y procesar (fecha, cantidad, huella) lo agrega scripts/verificar.py al generar docs/datos/capas.json. No inventar valores acá: si algo no se sabe, va como null.",
+  "grupos": [
+    {
+      "id": "referencia",
+      "nombre": "Referencia"
+    },
+    {
+      "id": "inventario",
+      "nombre": "Inventario local (colaborativo)"
+    },
+    {
+      "id": "inundaciones",
+      "nombre": "Inundaciones y anegamientos"
+    },
+    {
+      "id": "incendios",
+      "nombre": "Incendios de pastizal y rurales"
+    },
+    {
+      "id": "portuaria",
+      "nombre": "Actividad portuaria e industrial"
+    },
+    {
+      "id": "expuestos",
+      "nombre": "Elementos expuestos"
+    },
+    {
+      "id": "vulnerabilidad",
+      "nombre": "Condiciones de vulnerabilidad"
+    },
+    {
+      "id": "respuesta",
+      "nombre": "Capacidad de respuesta"
+    }
+  ],
+  "capas": [
+    {
+      "id": "limite",
+      "grupo": "referencia",
+      "nombre": "Límite del partido",
+      "archivo": "limite.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#3a3a3a",
+        "relleno": false,
+        "trazo": "6 4"
+      },
+      "activa_al_inicio": true,
+      "organismo": "Instituto Geográfico Nacional (IGN), capa \"Departamento\" de su servicio WFS; geometría de ARBA (Gerencia de Servicios Catastrales), según su fuente de captura",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (capa ign:departamento, filtrada por el código 06581)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: departamento, Partido de Necochea (código 06581); fuente de captura: ARBA, Gerencia de Servicios Catastrales.",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "que_representa": "El límite administrativo del partido de Necochea (código 06581) según el IGN, con geometría de origen catastral (ARBA).",
+      "que_no_representa": "No reemplaza a una mensura: sirve para ubicarse y para recortar las demás capas.",
+      "limitaciones": "Geometría detallada (32.136 vértices). Reemplazó el 26/09/2026 a la versión generalizada de Georef (57 vértices); el cambio movió la asignación al partido de algunos elementos cercanos al borde (por ejemplo, 4 focos MODIS menos y 1 VIIRS más). El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "referencia",
+        "activa_al_inicio": true
+      }
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "localidades",
+      "grupo": "referencia",
+      "nombre": "Localidades (IGN)",
+      "archivo": "localidades.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#1a1a1a",
+        "radio": 5
+      },
+      "activa_al_inicio": true,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: localidades (BAHRA).",
+      "que_representa": "Las localidades del partido (Necochea-Quequén, Claraz, Energía, Juan N. Fernández, Nicanor Olivera y Ramón Santamarina) según la capa de localidades BAHRA del IGN.",
+      "que_no_representa": "No indica cantidad de población.",
+      "limitaciones": "Cada localidad es un punto; su extensión está en la capa de planta urbana. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Joint Research Centre de la Comisión Europea (Global Surface Water 1.5); método del Ministerio de Desarrollo Agrario de la provincia de Buenos Aires",
+      "url_fuente": "https://global-surface-water.appspot.com/download",
+      "url_datos": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/ (hojas occurrence y recurrence 60W_30S)",
+      "licencia": "Programa Copernicus: libre de cargo y sin restricción de uso, con cita obligatoria (Pekel et al., 2016)",
+      "url_licencia": "https://global-surface-water.appspot.com/download",
+      "frase_licencia": "provided free of charge, without restriction of use",
+      "cita": "Pekel, J.-F., Cottam, A., Gorelick, N. y Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. Nature, 540, 418-422. Fuente: EC JRC/Google, Global Surface Water 1.5 (1984 a 2024). Clasificación según la matriz del Ministerio de Desarrollo Agrario de la provincia de Buenos Aires, \"Mapa de riesgo hídrico. Información complementaria\" (2020).",
+      "formato": "Imagen PNG armada por scripts/armar_anegamiento.py: las capas de ocurrencia y recurrencia del JRC, recortadas al partido, clasificadas con la matriz del Ministerio y reproyectadas a la proyección del mapa (píxel de 30 m)",
+      "id": "inundaciones_peligrosidad",
+      "grupo": "inundaciones",
+      "nombre": "Frecuencia de anegamiento observada (1984 a 2024)",
+      "archivo": "anegamiento.json",
+      "geometria": "imagen",
+      "estilo": {
+        "color": "#1f6fc5",
+        "relleno": "#91cf60",
+        "opacidad": 0.85,
+        "colores": {
+          "Mínima": "#91cf60",
+          "Media": "#ffe033",
+          "Alta": "#e31a1c",
+          "Agua permanente": "#1f6fc5"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Con qué frecuencia hubo agua en superficie en cada lugar del partido entre 1984 y 2024, según imágenes satelitales Landsat (píxeles de 30 m). Combina cuántos meses del año hubo agua (ocurrencia) y cuántos años volvió (recurrencia), y los agrupa en frecuencia mínima, media, alta y agua permanente con la matriz que usa el Ministerio de Desarrollo Agrario de la provincia en su Mapa de Riesgo Hídrico. Es la amenaza de anegamiento observada, no el riesgo.",
+      "que_no_representa": "No es un pronóstico ni dice qué zonas se van a inundar: muestra dónde se vio agua en el pasado. No incluye anegamientos breves que los satélites no captaron (cada imagen se toma cada 16 días y las nubes la tapan), ni el agua bajo la vegetación o en calles de la ciudad. No es el mapa del Ministerio: es su método aplicado por el proyecto al dato de 1984 a 2024; el Ministerio usó el de 1984 a 2018 y advierte que su mapa es preliminar y debe validarse.",
+      "limitaciones": "Resolución de 30 m: lagunas, bañados y el cauce del Quequén Grande se ven bien; las calles anegadas de una ciudad, no. La clase \"excepcional\" que muestra el visor de la Autoridad del Agua no figura en el documento del Ministerio y no se usa. La superficie de cada clase se calcula con el tamaño del píxel en la latitud media del partido."
+    },
+    {
+      "organismo": "Secretaría de Energía de la Nación, con información compilada por el Consejo Hídrico Federal (COHIFE)",
+      "url_fuente": "https://datos.gob.ar/dataset/cuencas-hidricas-cohife",
+      "url_datos": "http://datos.energia.gob.ar/dataset/2c8b870a-7d6b-4ad0-ace0-86c4a9c9e3c0/resource/ace98ef1-e7a8-4d5d-8f44-2e85a2d824a4/download/cuencas-hdricas-cohife.zip",
+      "licencia": "CC BY 4.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "https://datos.gob.ar/api/3/action/package_show?id=cuencas-hidricas-cohife",
+      "frase_licencia": "\"license_id\": \"CC-BY-4.0\"",
+      "cita": "Secretaría de Energía de la Nación, Consejo Hídrico Federal (COHIFE). Cuencas Hídricas - COHIFE. Datos Argentina, CC BY 4.0.",
+      "formato": "Shapefile nacional de cuencas (WGS 84); se toma el registro \"Río Quequén Grande\" con scripts/descargar_cuenca.py",
+      "id": "cuenca_quequen",
+      "grupo": "inundaciones",
+      "nombre": "Cuenca del río Quequén Grande, completa (COHIFE)",
+      "archivo": "cuenca_quequen.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#08519c",
+        "relleno": false,
+        "grosor": 2.5,
+        "trazo": "8 5",
+        "encuadrar": true
+      },
+      "activa_al_inicio": false,
+      "fecha_datos_fija": "Recurso publicado el 13/07/2023 según datos.gob.ar; la fuente no informa la fecha de la delimitación.",
+      "que_representa": "El límite de toda la cuenca del río Quequén Grande, que desemboca entre Necochea y Quequén: unos 9.800 km², de los que solo cerca de un cuarto está dentro del partido. El resto se reparte, aproximadamente, entre Benito Juárez (40 %), Lobería (22 %), Adolfo Gonzales Chaves (6 %), Tandil (5 %), San Cayetano (3 %) y Azul (1 %). Al activarla, el mapa se aleja para mostrarla entera. El agua que cae o se drena en cualquier punto de la cuenca termina pasando por la desembocadura, donde se concentra la población.",
+      "que_no_representa": "No indica zonas inundables ni cuánta agua llega. Tampoco muestra las obras de drenaje o canalización hechas en la cuenca: ninguna fuente abierta revisada las registra (ver la capa de red hídrica).",
+      "limitaciones": "Delimitación de escala nacional, con un trazado simplificado (555 vértices): sirve para ver el conjunto, no para decidir si un campo o una calle está adentro o afuera. El área y el reparto entre partidos son aproximados: se calcularon sobre este mismo polígono, con una grilla de 0,02 grados y los límites de Georef."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja de la cuenca, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: corrientes de agua perennes e intermitentes, acequias y zanjas.",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado a la cuenca del Quequén Grande por scripts/descargar_cuenca.py; coordenadas redondeadas a 5 decimales",
+      "id": "red_hidrica_cuenca",
+      "grupo": "inundaciones",
+      "nombre": "Red hídrica de toda la cuenca (IGN)",
+      "archivo": "red_hidrica_cuenca.geojson",
+      "geometria": "linea",
+      "estilo": {
+        "color": "#2c7fb8",
+        "grosor": 1.4,
+        "encuadrar": true,
+        "lineas": {
+          "Corriente de agua perenne": "",
+          "Corriente de agua intermitente": "5 4",
+          "Acequia, zanja o zanjón": "1 3"
+        }
+      },
+      "activa_al_inicio": false,
+      "fecha_datos_fija": "El IGN no informa la fecha de estas capas: su enlace de metadatos está desactivado en la página de Capas SIG y el archivo devuelve 404 (26/09/2026).",
+      "que_representa": "Los ríos y arroyos de toda la cuenca del Quequén Grande, aguas arriba del partido incluidas (Quequén Chico, Chapaleofú, Pescado Castigado, de los Huesos y otros), y las acequias, zanjas o zanjones que registra el IGN. Línea llena: curso permanente; rayada: intermitente; punteada: acequia, zanja o zanjón.",
+      "que_no_representa": "No incluye canales: el IGN no registra ninguno en la cuenca (su capa de canales devuelve cero elementos en toda la caja de la cuenca, consulta del 27/09/2026). Que no figuren no quiere decir que no existan: las obras de drenaje rural, autorizadas o no, no están en esta fuente. No indica caudales ni crecidas.",
+      "limitaciones": "Cartografía de escala regional, sin fecha informada. Las zanjas aparecen sin nombre ni función. Un tramo que cruza el límite de la cuenca se ve completo."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "hidrografia_ign",
+      "grupo": "inundaciones",
+      "nombre": "Hidrografía oficial (IGN)",
+      "archivo": "hidrografia_ign.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#1f6fb2",
+        "relleno": "#9cc7ea"
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: corrientes de agua perennes e intermitentes, acequias y zanjas, canales, espejos de agua y embalses.",
+      "fecha_datos_fija": "El IGN no informa la fecha de estas capas: su enlace de metadatos está desactivado en la página de Capas SIG y el archivo devuelve 404 (26/09/2026).",
+      "que_representa": "Corrientes de agua perennes e intermitentes, acequias y zanjas, canales, espejos de agua (lagunas) y embalses, según la cartografía oficial del IGN.",
+      "que_no_representa": "No indica zonas inundables ni niveles de peligrosidad. Es una capa de referencia para leer la amenaza, no la amenaza.",
+      "limitaciones": "Mucho menos detallada que la de OpenStreetMap: no incluye la mayoría de los cuerpos de agua chicos ni la línea de costa. El IGN no informa la escala ni la fecha de la capa. Un curso que cruza el límite se ve completo."
+    },
+    {
+      "id": "hidrografia",
+      "grupo": "inundaciones",
+      "nombre": "Hidrografía detallada (OpenStreetMap)",
+      "archivo": "hidrografia.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#4a90c2",
+        "relleno": "#c3dcef"
+      },
+      "activa_al_inicio": false,
+      "organismo": "OpenStreetMap (colaboradores), vía la API Overpass",
+      "url_fuente": "https://www.openstreetmap.org/",
+      "url_datos": "https://overpass-api.de/api/interpreter",
+      "licencia": "ODbL 1.0",
+      "url_licencia": "https://www.openstreetmap.org/copyright",
+      "frase_licencia": "Open Data Commons Open Database License",
+      "cita": "© colaboradores de OpenStreetMap. Datos disponibles bajo la Open Database License (ODbL).",
+      "formato": "GeoJSON derivado de la respuesta JSON de Overpass",
+      "que_representa": "Ríos, arroyos, canales, zanjas y cuerpos de agua cargados en OpenStreetMap (waterway, natural=water) y la línea de costa (natural=coastline).",
+      "que_no_representa": "No indica zonas inundables ni niveles de peligrosidad. Es una capa de referencia para leer la amenaza, no la amenaza.",
+      "limitaciones": "Carga voluntaria sin control oficial: la completitud en zona rural es desigual. Un curso ausente en el mapa puede existir en el terreno."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "curvas_nivel",
+      "grupo": "inundaciones",
+      "nombre": "Curvas de nivel (IGN)",
+      "archivo": "curvas_nivel.geojson",
+      "geometria": "linea",
+      "estilo": {
+        "color": "#c9b48f",
+        "grosor": 1
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: curvas de nivel (fuentes de captura: Atlas 1:500.000, 1.ª edición, y SIG 1:250.000).",
+      "fecha_datos_fija": "El servicio del IGN no informa la fecha de esta capa; la documentación que republica la provincia es del 24/10/2021.",
+      "que_representa": "Líneas que unen puntos de igual altura sobre el nivel del mar (en la zona, cotas de 10 a 300 m). Ayudan a leer la forma del relieve: por dónde escurre el agua y dónde puede acumularse.",
+      "que_no_representa": "No es un mapa de zonas inundables: el relieve no dice cuánta agua llega ni con qué frecuencia.",
+      "limitaciones": "Según su campo de fuente de captura, provienen de cartografía a escala 1:500.000 y 1:250.000: sirven para ver el relieve general, no para decidir si una calle o un lote se inunda. Los intervalos entre curvas no son regulares. Una curva que cruza el límite se ve completa. En 93 curvas el código de método de obtención es 6, que no figura en la documentación de la capa."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "vegetacion_hidrofila",
+      "grupo": "inundaciones",
+      "nombre": "Pajonales, juncales y totorales (IGN)",
+      "archivo": "vegetacion_hidrofila.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#2f7f6f",
+        "relleno": "#9fd3c3"
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: vegetación hidrófila (pajonal, juncal, totoral).",
+      "que_representa": "Áreas cubiertas por vegetación de suelos húmedos o anegados (pajonales, juncales y totorales). Es un indicio de terrenos bajos que retienen agua.",
+      "que_no_representa": "No es un mapa de zonas inundables ni dice cada cuánto se anegan.",
+      "limitaciones": "Cartografía de escala regional. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "puentes_vados",
+      "grupo": "inundaciones",
+      "nombre": "Puentes y vados (IGN)",
+      "archivo": "puentes_vados.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#1f4e79",
+        "radio": 4
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: puentes y vados.",
+      "que_representa": "Puentes (14) y vados (2): puntos donde caminos y vías cruzan cursos de agua.",
+      "que_no_representa": "No indica su estado ni si se cortan con las crecidas.",
+      "limitaciones": "Registro posiblemente incompleto (inferido: son pocos frente a los cruces entre caminos y cursos de agua del partido). El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "id": "incendios_modis",
+      "grupo": "incendios",
+      "nombre": "Focos de calor MODIS (2000 a 2024)",
+      "archivo": "incendios_modis.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#b35806",
+        "radio": 5
+      },
+      "activa_al_inicio": false,
+      "organismo": "NASA, LANCE / FIRMS (Fire Information for Resource Management System)",
+      "url_fuente": "https://firms.modaps.eosdis.nasa.gov/country/",
+      "url_datos": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/{año}/modis_{año}_Argentina.csv",
+      "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
+      "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
+      "frase_licencia": "data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)",
+      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "cita": "NASA FIRMS. MODIS Active Fire / Thermal Anomalies, datos de calidad estándar (MCD14ML) procesados por el equipo MODIS Fire de la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
+      "formato": "CSV (resumen anual por país) convertido a GeoJSON",
+      "que_representa": "Píxeles de unos 1 km en los que los satélites Terra y Aqua detectaron una anomalía térmica. Cada punto es el centro del píxel.",
+      "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. Incluye quemas agrícolas, fuentes industriales y falsos positivos.",
+      "limitaciones": "Resolución de 1 km y dos pasadas diarias por satélite: se pierden fuegos chicos, breves o tapados por nubes. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS avisa que faltan datos MODIS en partes de 2001, 2002, 2007 y 2009. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024. La serie mezcla colecciones según el año, tal como la publica FIRMS: el campo version vale 6.2 (2000 a 2017), 6.03 (2018 a 2022) y 61.03 (2023 y 2024). Según la FAQ de FIRMS, la Colección 6.1 no cambió el algoritmo de detección, solo la calibración."
+    },
+    {
+      "id": "incendios_viirs",
+      "grupo": "incendios",
+      "nombre": "Focos de calor VIIRS S-NPP (2012 a 2024)",
+      "archivo": "incendios_viirs.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#c0182a",
+        "radio": 4
+      },
+      "activa_al_inicio": false,
+      "organismo": "NASA, LANCE / FIRMS (Fire Information for Resource Management System)",
+      "url_fuente": "https://firms.modaps.eosdis.nasa.gov/country/",
+      "url_datos": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/{año}/viirs-snpp_{año}_Argentina.csv",
+      "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
+      "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
+      "frase_licencia": "data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)",
+      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "cita": "NASA FIRMS. VIIRS 375 m Active Fire / Thermal Anomalies de Suomi NPP, datos de calidad estándar (VNP14IMGTML) procesados por la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
+      "formato": "CSV (resumen anual por país) convertido a GeoJSON",
+      "que_representa": "Píxeles de unos 375 m en los que el satélite Suomi NPP detectó una anomalía térmica. Cada punto es el centro del píxel.",
+      "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. MODIS y VIIRS pueden detectar el mismo fuego: no hay que sumar las dos capas.",
+      "limitaciones": "Detecta fuegos más chicos que MODIS, pero sigue dependiendo de la hora de paso y de la nubosidad. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "forestaciones",
+      "grupo": "incendios",
+      "nombre": "Forestaciones y bosques (IGN)",
+      "archivo": "forestaciones.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#2f6b2f",
+        "relleno": "#8fbf7f"
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: bosque artificial, bosque y plantación permanente.",
+      "que_representa": "Forestaciones (36), bosques (7) y plantaciones permanentes (4). Sirven para leer la amenaza de incendio junto con los focos de calor: son vegetación leñosa, un combustible distinto del pastizal.",
+      "que_no_representa": "No indica especie, estado ni carga de combustible.",
+      "limitaciones": "Escala regional: las forestaciones chicas pueden faltar. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "verde",
+        "activa_al_inicio": false
+      }
+    },
+    {
+      "id": "incendios_superficie",
+      "grupo": "incendios",
+      "nombre": "Superficie quemada",
+      "archivo": null,
+      "motivo_pendiente": "No se encontró un producto abierto de superficie quemada para el sudeste bonaerense (INTA, SNMF). Las estadísticas del Servicio Nacional de Manejo del Fuego se agregan por provincia, sin geometría.",
+      "que_representa": "Sería el área efectivamente afectada por el fuego.",
+      "que_no_representa": "Los focos de calor no la reemplazan."
+    },
+    {
+      "id": "portuaria_instalaciones",
+      "grupo": "portuaria",
+      "nombre": "Puerto, industria y almacenamiento",
+      "archivo": "portuaria_instalaciones.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#5b3a8c",
+        "relleno": "#b9a3d8",
+        "radio": 5
+      },
+      "activa_al_inicio": false,
+      "organismo": "OpenStreetMap (colaboradores), vía la API Overpass",
+      "url_fuente": "https://www.openstreetmap.org/",
+      "url_datos": "https://overpass-api.de/api/interpreter",
+      "licencia": "ODbL 1.0",
+      "url_licencia": "https://www.openstreetmap.org/copyright",
+      "frase_licencia": "Open Data Commons Open Database License",
+      "cita": "© colaboradores de OpenStreetMap. Datos disponibles bajo la Open Database License (ODbL).",
+      "formato": "GeoJSON derivado de la respuesta JSON de Overpass",
+      "que_representa": "Zonas industriales y portuarias (landuse=industrial, landuse=port, industrial=port, harbour), silos, tanques de almacenamiento, muelles y escolleras cargados en OpenStreetMap.",
+      "que_no_representa": "Muestra dónde están las instalaciones, no cuánto riesgo generan: no hay datos abiertos de sustancias, volúmenes ni planes de contingencia.",
+      "limitaciones": "Carga voluntaria sin control oficial. Excluye de forma explícita cámaras de vigilancia e infraestructura de seguridad."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "puerto_navegacion",
+      "grupo": "portuaria",
+      "nombre": "Puerto y navegación (IGN)",
+      "archivo": "puerto_navegacion.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#0b4f6c",
+        "radio": 5,
+        "grosor": 3
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: puerto, rompeolas, faro, balizas y mareógrafo (fuente de captura: IGN, Servicio de Hidrografía Naval y Ministerio de Transporte).",
+      "que_representa": "Puerto Quequén, sus rompeolas, el faro Quequén, las balizas de las escolleras norte y sur, y el mareógrafo de la estación Quequén.",
+      "que_no_representa": "No incluye cartografía náutica ni mediciones de marea.",
+      "limitaciones": "El IGN no informa la fecha. Las posiciones del mareógrafo de Quequén, el faro y la baliza Escollera Norte coinciden con las que publica el Servicio de Hidrografía Naval (comparación del 27/09/2026); los datos del SHN no se usan porque no tienen licencia de reutilización. El mareógrafo figura en el IGN, pero según el Servicio de Hidrografía Naval (respuesta por correo del 28/09/2026) la estación \"Quequén\" está desinstalada, a la espera de un equipo nuevo.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "energia",
+      "grupo": "portuaria",
+      "nombre": "Energía (IGN)",
+      "archivo": "energia.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#c79a00",
+        "radio": 6,
+        "grosor": 2
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: líneas de transmisión eléctrica, centrales eléctricas y plantas transformadoras (fuente de captura: IGN y Secretaría de Energía).",
+      "que_representa": "Líneas de transmisión eléctrica (7, todas de alta tensión, de más de 66 kV y hasta 220 kV, y activas según el IGN), la Central Térmica Necochea y el Parque Eólico Necochea, y las estaciones transformadoras Necochea y Quequén.",
+      "que_no_representa": "No indica la tensión exacta de cada línea (solo la clase), ni la potencia de las centrales. No incluye la media tensión, que está en su propia capa (Secretaría de Energía).",
+      "limitaciones": "Una línea que cruza el límite se ve completa. El IGN tiene además un ducto en la zona (General San Martín), pero cae fuera del partido. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Ente Nacional Regulador del Gas (ENARGAS), publicado por la Secretaría de Energía de la Nación",
+      "url_fuente": "http://datos.energia.gob.ar/dataset/transporte-hidrocarburos-ductos-troncales-gasoductos",
+      "url_datos": "http://datos.energia.gob.ar/dataset/8758101a-1e0d-413f-8cc5-83e21ece6391/resource/3f7f87ab-bdcf-4a21-b361-f59732754330/download/gasoductos-de-distribucin.csv",
+      "licencia": "CC BY 4.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "http://datos.energia.gob.ar/api/3/action/package_show?id=transporte-hidrocarburos-ductos-troncales-gasoductos",
+      "frase_licencia": "\"license_id\": \"CC-BY-4.0\"",
+      "cita": "ENARGAS. Gasoductos de Distribución. Secretaría de Energía de la Nación, datos.energia.gob.ar, CC BY 4.0.",
+      "formato": "CSV con geometría GeoJSON, recortado al partido por scripts/descargar_gasoductos.py",
+      "id": "gasoductos",
+      "grupo": "portuaria",
+      "nombre": "Gasoductos (ENARGAS)",
+      "archivo": "gasoductos.geojson",
+      "geometria": "linea",
+      "estilo": {
+        "color": "#e6550d",
+        "grosor": 2.5
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Los gasoductos de distribución que entran al partido: el Barker-Necochea, de Camuzzi Gas Pampeana, y sus ramales de alimentación a San Cayetano, Nicanor Olivera, Lobería y Eseba. Son una línea vital (Lavell, 2007, p. 34): si se cortan, la ciudad se queda sin gas; y son una amenaza tecnológica, por fuga o explosión.",
+      "que_no_representa": "No incluye la red domiciliaria de cada localidad ni los gasoductos de transporte (troncales), que no pasan por el partido. No indica diámetro, presión, profundidad ni estado de los caños.",
+      "limitaciones": "La traza es la que declara ENARGAS: no sirve para ubicar el caño en el terreno ni para excavar (para eso está el aviso a la distribuidora). Cada gasoducto se dibuja entero, también fuera del partido. La fuente no informa la fecha del relevamiento; el conjunto se actualizó el 10/09/2026. El nombre \"Nelsón Olivera\" es como figura en la fuente (corresponde a Nicanor Olivera)."
+    },
+    {
+      "organismo": "Secretaría de Energía de la Nación, con datos del Consejo Federal de la Energía Eléctrica (CFEE)",
+      "url_fuente": "https://datos.gob.ar/dataset/redes-de-distribucion-electrica-del-consejo-federal",
+      "url_datos": "http://datos.energia.gob.ar/dataset/ff99e7be-7bab-4617-9588-9a74ae046a40/resource/be371445-5d0a-4ad7-8346-f1cdfb89c66f/download/-buenos-aires-alta-tensin-media-tensin-lneas.zip",
+      "licencia": "CC BY 4.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "https://datos.gob.ar/api/3/action/package_show?id=redes-de-distribucion-electrica-del-consejo-federal",
+      "frase_licencia": "\"license_id\": \"CC-BY-4.0\"",
+      "cita": "Secretaría de Energía de la Nación. Redes de distribución eléctrica de Buenos Aires (solo cooperativas), CFEE. Datos Argentina, CC BY 4.0.",
+      "formato": "Shapefile de líneas (WGS 84), recortado a GeoJSON por scripts/descargar_energia.py",
+      "id": "media_tension",
+      "grupo": "portuaria",
+      "nombre": "Líneas de media tensión (Secretaría de Energía)",
+      "archivo": "media_tension.geojson",
+      "geometria": "linea",
+      "estilo": {
+        "color": "#d9822b",
+        "grosor": 1.2,
+        "lineas": {
+          "Aérea": "",
+          "Subterránea": "3 4"
+        }
+      },
+      "activa_al_inicio": false,
+      "fecha_datos_fija": "Recurso actualizado el 30/05/2022 según datos.gob.ar; la fuente no informa la fecha del relevamiento.",
+      "que_representa": "La red de distribución eléctrica de media tensión de las cooperativas bonaerenses dentro del partido: 5.500 tramos de 13,2 kV y 2 de 33 kV, en las seis localidades y en la zona rural. Línea llena: tendido aéreo, sobre postes; punteada: subterráneo.",
+      "que_no_representa": "No incluye la alta tensión (132 y 500 kV), que está en la capa de energía del IGN, ni la baja tensión domiciliaria. No indica el estado de las líneas ni su carga, ni la ubicación de cada poste.",
+      "limitaciones": "Es una foto de 2022: tramos nuevos o retirados después no aparecen. El campo de cooperativa está vacío en casi todos los tramos del partido, así que el mapa no atribuye el operador. En la capa del IGN no hay líneas de media tensión, y en OpenStreetMap solo figuran algunas de 33 kV. El tendido aéreo es el expuesto a caídas de postes y cables en temporales (las notas del municipio sobre temporales las registran con frecuencia); la fuente no ubica los postes uno por uno."
+    },
+    {
+      "organismo": "OpenStreetMap (colaboradores), vía la API Overpass",
+      "url_fuente": "https://www.openstreetmap.org/",
+      "url_datos": "https://overpass-api.de/api/interpreter",
+      "licencia": "ODbL 1.0",
+      "url_licencia": "https://www.openstreetmap.org/copyright",
+      "frase_licencia": "Open Data Commons Open Database License",
+      "cita": "© colaboradores de OpenStreetMap. Datos disponibles bajo la Open Database License (ODbL).",
+      "formato": "GeoJSON derivado de la respuesta JSON de Overpass (consulta \"torres\" de scripts/descargar_osm.py)",
+      "id": "torres_postes",
+      "grupo": "portuaria",
+      "nombre": "Torres y postes de líneas de transporte (OpenStreetMap)",
+      "archivo": "torres_postes.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#5a5a5a",
+        "radio": 2.5
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Las torres y los postes cargados en OpenStreetMap: torres de las líneas de 132 y 500 kV y postes de la línea de 33 kV, con la tensión de la línea a la que pertenecen.",
+      "que_no_representa": "No incluye los postes de baja tensión, de telecomunicaciones ni las columnas de alumbrado: esos se relevan aparte y por ahora no están en el mapa. Tampoco los postes de la red de 13,2 kV, que no están cargados en OpenStreetMap. Que una zona no tenga postes en esta capa no quiere decir que no los haya. Para ver dónde el tendido de media tensión es aéreo, está la capa de media tensión.",
+      "limitaciones": "Depende de lo cargado por voluntarios en OpenStreetMap. Descarga propia del 27/09/2026 (base de OSM de las 22:23 UTC): 771 torres (707 de 132 kV y 64 de 500 kV) y 703 postes de la línea de 33 kV, 276 de ellos en la zona urbana de Necochea y Quequén."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "industria_residuos",
+      "grupo": "portuaria",
+      "nombre": "Industria, combustibles y residuos (IGN)",
+      "archivo": "industria_residuos.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#8c2d04",
+        "relleno": "#e6a98f",
+        "radio": 4
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: fábricas y áreas de fabricación, estaciones de servicio, vertederos y plantas de tratamiento de efluentes cloacales.",
+      "que_representa": "Fábricas y el Sector Industrial Planificado, estaciones de servicio (22), el basural municipal y las plantas depuradoras de líquidos cloacales de Necochea y Quequén.",
+      "que_no_representa": "No informa sustancias, volúmenes ni planes de contingencia.",
+      "limitaciones": "En las estaciones de servicio se descartan los nombres, porque identifican al titular (regla de datos personales). El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Secretaría de Agricultura, Ganadería y Pesca (Producciones Sostenibles), en Datos Argentina",
+      "url_fuente": "https://datos.gob.ar/dataset/centros-de-almacenamiento-transitorio-de-envases-de-productos-fitosanitarios",
+      "url_datos": "https://datos.magyp.gob.ar/dataset/8d83f150-d079-4cfb-bb3e-d4200bf2b011/resource/d4a9cf05-3520-4f98-a4b8-32653ebbeaa6/download/centros-almacenamiento-transitorio-envases-fitosanitarios.csv",
+      "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "https://datos.gob.ar/api/3/action/package_show?id=centros-de-almacenamiento-transitorio-de-envases-de-productos-fitosanitarios",
+      "frase_licencia": "\"license_id\": \"CC-BY-4.0\"",
+      "formato": "CSV nacional con latitud y longitud, filtrado al partido por scripts/descargar_envases.py; se publican solo ubicación, dirección y capacidad",
+      "id": "envases_fitosanitarios",
+      "grupo": "portuaria",
+      "nombre": "Envases vacíos de agroquímicos (centros de acopio transitorio)",
+      "archivo": "envases_fitosanitarios.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#b2182b",
+        "radio": 6
+      },
+      "activa_al_inicio": false,
+      "cita": "Secretaría de Agricultura, Ganadería y Pesca. Centros de almacenamiento transitorio de envases de productos fitosanitarios (Ley 27.279). Datos Argentina, CC BY 4.0.",
+      "fecha_datos_fija": "Recurso actualizado por última vez el 11/09/2019, según datos.gob.ar.",
+      "que_representa": "Los centros de almacenamiento transitorio (CAT) de envases vacíos de agroquímicos que el registro nacional ubica en el partido: dos, en el Parque Industrial de Necochea, con capacidad para 12.000 y 5.000 envases. La Ley 27.279 obliga a devolver los envases lavados a estos centros, que los guardan hasta su reciclado o disposición final.",
+      "que_no_representa": "No son depósitos ni comercios de agroquímicos, ni plantas de acopio de granos donde se fumiga con fosfina: esos lugares no tienen fuente abierta con ubicación. No informa qué cantidad de envases hay en cada momento.",
+      "limitaciones": "El recurso no se actualiza desde el 11/09/2019: algún centro puede haber cerrado o cambiado. La fuente también publica un correo y un teléfono de contacto, que el mapa no muestra. El registro provincial de centros (Datos Abiertos PBA, actualizado en 2026) no trae coordenadas ni ninguno en el partido."
+    },
+    {
+      "organismo": "Secretaría de Energía de la Nación, en Datos Argentina; parte de los puntos, de OpenStreetMap (colaboradores); la terminal de fertilizantes Pier Doce, de su presentación ante la ANMaC y de la prensa",
+      "url_fuente": "https://datos.gob.ar/dataset/registro-de-operadores-autorizados-para-la-venta-de-combustibles-liquidos",
+      "url_datos": "http://sgda.energia.gob.ar/sgdaint/publico/res1102-padronoperadores-publico.xls.zip ; http://datos.energia.gob.ar/dataset/075c393d-5ad1-4cb0-a653-e953c313796d/resource/7f0464ef-9067-4f00-91b3-00b46fde1c39/download/distribuidoras-de-glp.csv ; http://datos.energia.gob.ar/dataset/a9115f5b-084c-4169-92a5-ea85f4a166eb/resource/3f177450-8d92-48e9-a846-91537db5322e/download/plantas-productoras-y-refinadoras-de-aceite-vegetal.csv",
+      "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0); ODbL 1.0 para los puntos tomados de OpenStreetMap",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "https://datos.gob.ar/api/3/action/package_show?id=registro-de-operadores-autorizados-para-la-venta-de-combustibles-liquidos",
+      "frase_licencia": "\"license_id\": \"CC-BY-4.0\"",
+      "licencias_extra": [
+        {
+          "url_licencia": "https://datos.gob.ar/api/3/action/package_show?id=operadores_glp",
+          "frase_licencia": "\"license_id\": \"CC-BY-4.0\""
+        },
+        {
+          "url_licencia": "https://datos.gob.ar/api/3/action/package_show?id=plantas-productoras-y-refinadoras-de-aceite-vegetal",
+          "frase_licencia": "\"license_id\": \"CC-BY-4.0\""
+        },
+        {
+          "url_licencia": "https://www.openstreetmap.org/copyright",
+          "frase_licencia": "Open Data Commons Open Database License"
+        }
+      ],
+      "formato": "GeoJSON armado por scripts/descargar_sustancias.py: los tres listados se filtran al partido y cada establecimiento toma el punto que le asigna datos/sustancias/ubicaciones.json; el padrón es un Excel 97 que se lee con scripts/leer_xls.py. Se publican solo el tipo, la dirección que da la fuente y el origen del punto",
+      "id": "sustancias_peligrosas",
+      "grupo": "portuaria",
+      "nombre": "Sustancias peligrosas: combustibles, gas envasado, aceiteras y fertilizantes",
+      "archivo": "sustancias_peligrosas.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#7f0000",
+        "radio": 5,
+        "campo_color": "categoria",
+        "colores": {
+          "Depósitos de combustible": "#7f0000",
+          "Estaciones de servicio": "#f16913",
+          "Gas envasado (GLP)": "#6a3d9a",
+          "Plantas aceiteras": "#8c510a",
+          "Terminales de fertilizantes": "#1b7837"
+        }
+      },
+      "activa_al_inicio": false,
+      "cita": "Secretaría de Energía: Padrón de operadores autorizados para la venta de combustibles líquidos (Res. SE 1102/2004), Operadores de GLP (distribuidoras) y Plantas productoras y refinadoras de aceite vegetal. Datos Argentina, CC BY 4.0. Parte de los puntos: © colaboradores de OpenStreetMap, ODbL. Terminal de fertilizantes Pier Doce: presentación de Pier Doce S.A. ante la ANMaC (05/03/2018, publicada por el Consorcio de Gestión del Puerto Quequén) y Ecos Diarios (02/12/2020).",
+      "que_representa": "Los establecimientos del partido que los listados oficiales de la Secretaría de Energía registran y que guardan o despachan sustancias inflamables: estaciones de servicio (combustibles líquidos y GNC), depósitos de combustible (revendedores a granel, distribuidores con camiones y tanques de empresas para consumo propio, entre ellos el de la central termoeléctrica), distribuidoras de gas envasado y plantas aceiteras. El proyecto ubicó cada establecimiento uno por uno y la ventana de cada punto dice de dónde sale. Además, la terminal de fertilizantes Pier Doce, con tanques de urea nitrato de amonio y de tiosulfato de amonio según su presentación ante la Agencia Nacional de Materiales Controlados (ANMaC), que no figura en ningún listado abierto con ubicación.",
+      "que_no_representa": "No informa cantidades almacenadas, tipo de tanque ni medidas de seguridad. Salvo la terminal Pier Doce, documentada por su propia presentación ante la ANMaC, no incluye depósitos de agroquímicos o fertilizantes, plantas de acopio de granos (donde se fumiga con fosfina), terminales portuarias ni generadores de residuos especiales: ninguno tiene un listado abierto con ubicación. El registro municipal de actividades riesgosas de la Ordenanza 6248/08 existe, pero no está publicado. No muestra titulares, CUIT ni datos de contacto, aunque las fuentes los traigan.",
+      "limitaciones": "El padrón de combustibles es un registro de inscripciones: puede incluir operadores que ya no están en actividad. Trae dirección y no coordenadas. De sus 50 inscripciones en el partido se descartan 4 fleteros, que no almacenan, y se ubicaron 40. De ellas, 32 salen de fuentes abiertas: la estación de servicio de OpenStreetMap que corresponde a la dirección (en la mayoría, con el mismo operador), las coordenadas que declara el propio padrón o la esquina, el cruce o el tramo de calle que declara, tomado de OpenStreetMap. Las otras 8 las ubicó un colaborador que conoce los lugares, porque Quequén, La Dulce y parte de Necochea no tienen direcciones cargadas en OpenStreetMap; la ventana de cada punto lo dice. Cuatro inscripciones no corresponden al partido o tienen una dirección inexistente, y 2 siguen sin ubicar (DATOS.md, sección 17). Una esquina o un cruce tiene una precisión de decenas de metros. La Secretaría de Energía no dice cómo tomó las coordenadas de las distribuidoras de GLP; las de las aceiteras las georreferenció con datos de la Cámara de la Industria Aceitera. Muchas estaciones también figuran en la capa de industria del IGN."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "ferrocarril",
+      "grupo": "portuaria",
+      "nombre": "Ferrocarril (IGN)",
+      "archivo": "ferrocarril.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#222222",
+        "bicolor": true
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: ferrocarril (fuente de captura: IGN, Ministerio de Transporte de la Nación y Ferrosur).",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa: su enlace de metadatos está desactivado en la página de Capas SIG y el archivo devuelve 404 (26/09/2026).",
+      "que_representa": "Los ramales del Ferrocarril General Roca que atraviesan el partido (R18, R21, R23, R25 y R27) y sus estaciones, según la cartografía oficial del IGN, con el estado que el IGN asigna a cada tramo: activa, abandonada o desmantelada. Las vías abandonadas o desmanteladas van en gris punteado porque su traza (terraplenes, alcantarillas, restos de puentes) sigue en el terreno y puede interferir con el escurrimiento.",
+      "que_no_representa": "No indica si circulan trenes. En el catálogo del IGN, \"Activo\" significa \"La instalación es capaz de funcionar completamente\", no que haya servicio: el ramal R18 entre Quequén y Lobería y el R21 al puerto figuran activos, pero el tren de cargas a Quequén no opera desde 1998 (Fernández, 2026). El tramo del R18 que cruzaba el río hacia la estación Necochea figura desmantelado: el último tren partió de esa estación el 15/12/1968 y el viejo puente ferroviario se derrumbó en la inundación de abril de 1980 (Ecos Diarios, 14/12/2025).",
+      "limitaciones": "Un ramal que cruza el límite se ve completo, también fuera del partido. El IGN no informa la escala ni la fecha de la capa, así que el estado de cada tramo puede estar desactualizado. Todas las estaciones del partido figuran abandonadas. La fuente de captura dice \"Ferrosur\" en los tramos que eran de esa concesión; no se verificó quién los tiene hoy."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "red_vial",
+      "grupo": "portuaria",
+      "nombre": "Rutas nacionales y provinciales (IGN)",
+      "archivo": "red_vial.geojson",
+      "geometria": "linea",
+      "estilo": {
+        "color": "#a0522d",
+        "grosor": 2.5
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: red vial nacional y provincial (fuente de captura: Dirección Nacional de Vialidad y Dirección de Vialidad de la Provincia de Buenos Aires).",
+      "fecha_datos_fija": "Metadato del IGN creado el 24/10/2021, con actualización mensual declarada (https://www.ign.gob.ar/capas-sig/metadata/red_vial_provincial.pdf); el servicio no informa la fecha de la versión consultada.",
+      "que_representa": "Las rutas nacionales y provinciales del partido, con su número, jurisdicción y tipo de superficie, según la cartografía oficial del IGN.",
+      "que_no_representa": "No es un mapa de rutas de camiones ni de transporte de cargas peligrosas. Los caminos rurales (red terciaria) no se incluyen.",
+      "limitaciones": "Un tramo que cruza el límite se ve completo. La red terciaria del IGN (797 tramos en la caja envolvente del partido) queda afuera para que el mapa se pueda leer."
+    },
+    {
+      "organismo": "Municipalidad de Necochea, Secretaría de Planeamiento, Obras y Servicios Públicos",
+      "url_fuente": "https://necochea.gov.ar/descargas/planeamiento/qgis/index.html",
+      "url_datos": "https://necochea.gov.ar/descargas/planeamiento/qgis/data/ZONIFICACIONWEB_2.js",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "frase_licencia": "facilitar su circulación y redistribución",
+      "cita": "Municipalidad de Necochea, Secretaría de Planeamiento, Obras y Servicios Públicos, Visor de Información Territorial y Urbanística (capa de zonificación), consultado en octubre de 2026.",
+      "formato": "GeoJSON armado por scripts/descargar_municipio.py a partir de la capa del visor (qgis2web), sin redibujar",
+      "fecha_datos_fija": "Archivo de la capa publicado el 04/08/2026, según el servidor municipal (Last-Modified); el visor no informa otra fecha y la capa cita ordenanzas de 2024.",
+      "id": "portuaria_zonificacion",
+      "grupo": "portuaria",
+      "nombre": "Zonificación (ordenamiento territorial)",
+      "archivo": "zonificacion.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#525252",
+        "grosor": 0.6,
+        "campo_color": "categoria",
+        "colores": {
+          "Industrial y portuaria": "#7f2704",
+          "Residencial": "#fdd49e",
+          "Comercial y administrativa": "#fc8d59",
+          "Equipamiento y usos específicos": "#9ecae1",
+          "Complementaria, semiurbanizada y de reserva": "#d9d9d9",
+          "Rural": "#f7fcb9",
+          "Verde, playa y frente marítimo": "#a1d99b",
+          "Sujeta a estudio": "#bcbddc",
+          "Sin categoría": "#ffffff"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Las zonas del ordenamiento territorial del partido, con el nombre y la sigla que les da el municipio, y un color por tipo de uso. Sirve para ver dónde el código admite industria y actividad portuaria junto a zonas residenciales.",
+      "que_no_representa": "No dice qué hay construido ni qué actividad funciona hoy en cada lugar: dice qué uso admite la norma. No es un mapa de riesgo. Los indicadores urbanísticos (alturas, factores de ocupación) no se publican: para eso está el visor municipal.",
+      "limitaciones": "Según el propio visor, la información es orientativa; para un trámite vale la consulta a las áreas técnicas. La categoría de uso, solo para el color, es una agrupación del proyecto (datos/zonificacion_categorias.json), no del municipio. Hay dos inconsistencias en la fuente que se publican como vienen: una \"Zona Residencial 7 Especial\" con la sigla C3 y una \"Zona Comercial 3\" sin sigla."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "planta_urbana",
+      "grupo": "expuestos",
+      "nombre": "Planta urbana (IGN)",
+      "archivo": "planta_urbana.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#6e6e6e",
+        "relleno": "#bdbdbd"
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: planta urbana (fuente de captura: IGN e INDEC).",
+      "que_representa": "El área urbanizada de cada localidad del partido.",
+      "que_no_representa": "No distingue densidad, tipo de construcción ni población.",
+      "limitaciones": "Delimitación de escala regional: puede no reflejar el crecimiento urbano reciente. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Boccolini, S. M. (2026), CONICET Digital, con la cartografía de radios y la población del Censo 2022 del INDEC (base Redatam)",
+      "url_fuente": "http://hdl.handle.net/11336/284095",
+      "url_datos": "https://ri.conicet.gov.ar/bitstream/handle/11336/284095/radios_2022_conDatos_1habHa.gpkg?sequence=2&isAllowed=y",
+      "licencia": "CC BY 2.5 (la página del repositorio dice \"Unported\" y enlaza la versión Argentina)",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "url_declaracion_licencia": "https://ri.conicet.gov.ar/handle/11336/284095",
+      "frase_licencia": "Creative Commons Attribution 2.5",
+      "cita": "Boccolini, S. M. (2026). Argentina (2022) radios censales con datos de cantidad de población y densidad de población [Conjunto de datos]. CONICET Digital. http://hdl.handle.net/11336/284095. Datos de población: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022.",
+      "formato": "GeoPackage nacional, recortado al partido por scripts/armar_poblacion.py",
+      "id": "poblacion_radios",
+      "grupo": "expuestos",
+      "nombre": "Población por radio censal (Censo 2022)",
+      "archivo": "poblacion_radios.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#7f2704",
+        "grosor": 0.6,
+        "campo_color": "densidad",
+        "colores": {
+          "1 a 20 hab/ha": "#f7c2a1",
+          "20 a 40 hab/ha": "#f5946b",
+          "40 a 80 hab/ha": "#f16144",
+          "80 a 150 hab/ha": "#dd2c45",
+          "150 a 300 hab/ha": "#b51657"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Dónde vive la gente: los radios censales del Censo 2022 coloreados por densidad de población (habitantes por hectárea), con la población de cada radio en la ventana. Es la población expuesta: cruzada con las capas de amenazas, muestra cuánta gente hay en cada lugar.",
+      "que_no_representa": "No mide la vulnerabilidad: un radio denso no es por eso más vulnerable. No muestra dónde está la gente de día (trabajo, escuela, turismo de verano), solo dónde reside.",
+      "limitaciones": "Solo incluye los radios con más de 1 habitante por hectárea: de los 229 radios del partido entran 162, con 98.127 habitantes; la mayor parte de la zona rural queda afuera. La población es la del día del censo (18/05/2022), sin la población turística de temporada. Los colores siguen las categorías de densidad del propio conjunto.",
+      "fecha_datos_fija": "Censo 2022 (18/05/2022); conjunto publicado el 07/04/2026."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "educacion",
+      "grupo": "expuestos",
+      "nombre": "Establecimientos educativos (IGN)",
+      "archivo": "educacion.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#1b7837",
+        "radio": 4
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: establecimientos educativos y universidades (fuente de captura: Mapa Educativo Nacional, entre otras).",
+      "que_representa": "Escuelas e institutos (137) y sedes universitarias (3): lugares donde se concentra población que en una emergencia requiere atención.",
+      "que_no_representa": "No informa matrícula ni horarios.",
+      "limitaciones": "Puede haber establecimientos cerrados o nuevos que no figuren. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa."
+    },
+    {
+      "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://wms.ign.gob.ar/geoserver/wfs (GetFeature en la caja del partido, GeoJSON)",
+      "licencia": "Términos y Condiciones del IGN: uso libre y gratuito citando la fuente y la fecha de los datos",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "formato": "GeoJSON del servicio WFS del IGN, recortado al partido; coordenadas redondeadas a 5 decimales",
+      "id": "salud",
+      "grupo": "expuestos",
+      "nombre": "Establecimientos de salud (IGN)",
+      "archivo": "salud.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#c51b7d",
+        "radio": 5
+      },
+      "activa_al_inicio": false,
+      "cita": "FUENTE: Instituto Geográfico Nacional de la República Argentina. Capas SIG: edificios de salud (fuente de captura: IGN y SISA).",
+      "que_representa": "Hospitales, salas y centros de salud (22): infraestructura que en una emergencia tiene que seguir funcionando.",
+      "que_no_representa": "No informa camas, servicios ni capacidad.",
+      "limitaciones": "Puede haber establecimientos cerrados o nuevos que no figuren. El IGN no informa la fecha.",
+      "fecha_datos_fija": "El IGN no informa la fecha de esta capa.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": true
+      }
+    },
+    {
+      "id": "postas_sanitarias_verano",
+      "grupo": "expuestos",
+      "nombre": "Postas sanitarias de verano 2026-2027",
+      "archivo": null,
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "salud",
+        "activa_al_inicio": false
+      },
+      "motivo_pendiente": "La Municipalidad de Necochea todavía no informó las postas sanitarias de la temporada 2026-2027 (búsqueda del 15/12/2026 en necochea.gov.ar y medios locales). Las del verano pasado (avenida 2 y 87, playa de Quequén en la escollera y Villa Zabala; notas del 14/01/2026 y del 12/02/2026) no se muestran como si fueran de esta temporada. El año pasado se anunciaron a mediados de enero.",
+      "que_representa": "Las postas de salud que la Municipalidad abre en la costa durante el verano (enfermería y ambulancia).",
+      "que_no_representa": "No reemplaza a la guardia de un hospital. Ante una emergencia, 107.",
+      "url_fuente": "https://necochea.gov.ar/postas-sanitarias-de-verano-la-municipalidad-refuerza-la-atencion-con-cobertura-de-8-a-20/"
+    },
+    {
+      "organismo": "Municipalidad de Necochea, Obras Sanitarias",
+      "url_fuente": "https://necochea.gov.ar/obras-sanitarias/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=1MgtytVAe0iBcq8nbGEWAVSQfK1k-laSO (exportación KML)",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "frase_licencia": "facilitar su circulación y redistribución",
+      "cita": "Municipalidad de Necochea, Obras Sanitarias, \"Pozos OS Necochea\" (mapa de la página de Obras Sanitarias).",
+      "formato": "GeoJSON armado por scripts/descargar_municipio.py a partir de la exportación KML del mapa municipal",
+      "id": "agua_pozos_bombeo",
+      "grupo": "expuestos",
+      "nombre": "Pozos de agua y cámaras de bombeo",
+      "archivo": "agua_pozos_bombeo.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#2171b5",
+        "radio": 5,
+        "campo_color": "tipo",
+        "colores": {
+          "Pozos de explotación de agua": "#2171b5",
+          "Cámaras de bombeo": "#6a51a3"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Los pozos de explotación de agua y las cámaras de bombeo de Obras Sanitarias en Necochea y Quequén. Son una línea vital: funcionan con energía eléctrica y un corte de luz los detiene.",
+      "que_no_representa": "No indica si cada pozo o cámara está funcionando. La página municipal tiene una tabla de estado, pero sus fechas de actualización son de 2021 y 2022: por eso el estado no se publica. Tampoco indica si tienen grupo electrógeno.",
+      "limitaciones": "Ubicación y dirección tal como las carga el municipio. El mapa no aclara si las cámaras de bombeo son de agua o de cloacas (una está en la planta cloacal)."
+    },
+    {
+      "organismo": "Colaboradores de OpenStreetMap (consulta Overpass); se revisó también el IGN",
+      "url_fuente": "https://www.openstreetmap.org/copyright",
+      "url_datos": "https://overpass-api.de/api/interpreter (consulta en datos/crudos/osm/antenas.overpassql)",
+      "licencia": "ODbL 1.0",
+      "url_licencia": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "frase_licencia": "Open Data Commons Open Database License",
+      "cita": "© colaboradores de OpenStreetMap. Datos disponibles bajo la Open Database License (ODbL).",
+      "formato": "Puntos armados por scripts/descargar_osm.py (consulta \"antenas\"): man_made = mast, tower, antenna o communications_tower; las torres que no son de comunicaciones se descartan",
+      "id": "antenas",
+      "grupo": "expuestos",
+      "nombre": "Antenas y torres de comunicaciones",
+      "archivo": "antenas.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#6a51a3",
+        "radio": 5,
+        "campo_color": "tipo",
+        "colores": {
+          "Usos múltiples": "#b2182b",
+          "Telefonía móvil": "#2166ac",
+          "Radio y televisión": "#1b7837",
+          "Sin clasificar": "#878787"
+        }
+      },
+      "activa_al_inicio": false,
+      "mensaje_sin_archivo": "Pendiente de fuente: el IGN no registra antenas ni torres de telecomunicaciones en el partido y OpenStreetMap (Overpass) no respondió al consultarlo (27/09/2026). Se completa sola cuando Overpass responda.",
+      "que_representa": "Toda antena, mástil o torre de comunicaciones cargada en OpenStreetMap dentro del partido, con un color según su servicio: telefonía móvil, radio y televisión (incluye las radios de Policía, Prefectura, bomberos y hospital) o usos múltiples (telefonía y radio en la misma torre, como la de Telefónica en calle 61, la de uso más intensivo de la ciudad). Son infraestructura crítica: de ellas dependen las comunicaciones durante un siniestro. La Ordenanza 9010/2016 regula estas instalaciones y pide conocer su \"situación en el territorio (mapa de riesgo)\".",
+      "que_no_representa": "No indica potencia, cobertura ni si la antena tiene energía de respaldo. No incluye cámaras de videovigilancia. La clasificación sale de las etiquetas de OSM: una antena sin etiqueta de servicio queda \"sin clasificar\".",
+      "limitaciones": "Depende de lo cargado en OpenStreetMap. Un colaborador relevó y cargó las antenas de Necochea y Quequén el 30/09 y el 01/10/2026: la descarga del 01/10/2026 (base de OSM de las 12:49 UTC) trae 22, todas clasificadas por servicio (antes había 12, casi todas rurales y sin clasificar). El municipio lleva un Registro Municipal de Prestadores de Servicios de Telefonía Celular y Telecomunicaciones (Ordenanza 9010/2016, artículo 9) que no es público. La planilla de repetidoras de radioaficionados de ENACOM no trae coordenadas (DATOS.md, sección 15)."
+    },
+    {
+      "organismo": "Ente Nacional de Comunicaciones (ENACOM), Datos Abiertos, conjunto \"Internet Fija\"",
+      "url_fuente": "https://indicadores.enacom.gob.ar/DatosAbiertos/Internet/default",
+      "url_datos": "https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_accesos_tecnologias_localidades.csv",
+      "licencia": "Términos de uso de ENACOM: prohíben el uso con fines comerciales y/o privados sin autorización y obligan a citar la fuente; uso público y sin fines de lucro, con cita",
+      "url_licencia": "https://www.enacom.gob.ar/terminos-de-uso_p1004",
+      "cita": "Ente Nacional de Comunicaciones (ENACOM). Accesos a Internet fijo por tecnología y localidad. Datos Abiertos, https://indicadores.enacom.gob.ar/DatosAbiertos/Internet/default (período no informado; descargado el 01/10/2026).",
+      "formato": "CSV descargado a mano por un colaborador; GeoJSON armado por scripts/armar_conectividad.py",
+      "id": "conectividad_localidades",
+      "grupo": "expuestos",
+      "nombre": "Conectividad por localidad (Internet fijo)",
+      "archivo": "conectividad_localidades.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#fc8d59",
+        "radio": 9,
+        "campo_color": "categoria",
+        "colores": {
+          "Con fibra óptica": "#1a9850",
+          "Sin fibra o con fibra mínima": "#fc8d59",
+          "Solo satelital": "#d73027"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Cómo se conecta a Internet fijo cada localidad del partido, según los accesos que declaran los prestadores ante ENACOM: verde si predomina la fibra óptica, naranja si no hay fibra o es mínima (ADSL, cable o inalámbrico) y rojo si solo hay conexión satelital. La ventana trae la cantidad de accesos por tecnología.",
+      "que_no_representa": "No es un mapa de cobertura: no dice por dónde pasa la red, qué barrios alcanza ni si funciona sin energía. No incluye la telefonía celular ni la red troncal de fibra (ARSAT), que no tiene traza publicada.",
+      "limitaciones": "ENACOM no informa en el archivo a qué período corresponden los datos. Son declaraciones juradas de los prestadores y cuentan accesos (contratos), no hogares. Hay 253 accesos del partido sin localidad asignada (237 satelitales y 16 inalámbricos) que no tienen punto. Costa Bonita no está en la capa de localidades del IGN: usa el punto central de su límite en OpenStreetMap.",
+      "fecha_datos_fija": "ENACOM no informa el período; descargado el 01/10/2026.",
+      "licencia_leida_a_mano": "Términos de uso de ENACOM (https://www.enacom.gob.ar/terminos-de-uso_p1004) leídos a mano por un colaborador el 01/10/2026, porque el sitio no responde desde el entorno: el texto y la lectura están en DATOS.md, sección 18."
+    },
+    {
+      "organismo": "de Grande, P. E. y Salvia, H. A. (2024), CONICET Digital, con datos del Censo 2022 del INDEC (base Redatam); geometría de los radios censales de la Provincia de Buenos Aires",
+      "url_fuente": "http://hdl.handle.net/11336/277944",
+      "url_datos": "https://ri.conicet.gov.ar/bitstream/handle/11336/277944/Indicadores_de_hogares__2022.zip?sequence=8&isAllowed=y",
+      "licencia": "CC BY 2.5 (indicadores) y CC BY 4.0 (geometría de los radios, Provincia de Buenos Aires)",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "url_declaracion_licencia": "https://ri.conicet.gov.ar/handle/11336/277944",
+      "frase_licencia": "Creative Commons Attribution 2.5",
+      "licencias_extra": [
+        {
+          "url_licencia": "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=radios-censales",
+          "frase_licencia": "\"license_id\": \"CC-BY-4.0\""
+        }
+      ],
+      "cita": "de Grande, P. E. y Salvia, H. A. (2024). Indicadores del Censo Nacional de Población, Hogares y Viviendas, 2022 [Conjunto de datos]. CONICET Digital. http://hdl.handle.net/11336/277944. Geometría: Provincia de Buenos Aires, Radios censales del Censo 2022, CC BY 4.0. Datos: INDEC, Censo 2022.",
+      "formato": "CSV de indicadores por radio unidos a la geometría provincial por scripts/armar_vulnerabilidad.py",
+      "id": "vulnerabilidad_radios",
+      "grupo": "vulnerabilidad",
+      "nombre": "Necesidades básicas insatisfechas por radio censal (Censo 2022)",
+      "archivo": "vulnerabilidad_radios.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#54278f",
+        "grosor": 0.6,
+        "campo_color": "nbi",
+        "colores": {
+          "Menos de 2,5 %": "#f2f0f7",
+          "2,5 a 5 %": "#cbc9e2",
+          "5 a 10 %": "#9e9ac8",
+          "10 % o más": "#6a51a3",
+          "Menos de 20 hogares": "#d9d9d9"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Los 229 radios censales del partido coloreados según el porcentaje de hogares con al menos una necesidad básica insatisfecha (NBI). La ventana suma otras condiciones que pesan ante un siniestro: hacinamiento, falta de agua de red y de cloaca, cocina a garrafa o leña, cobertura de salud solo pública y la proporción de niñas, niños y adolescentes y de personas de 70 años o más.",
+      "que_no_representa": "No mide la vulnerabilidad completa: NBI registra carencias materiales del hogar, y la vulnerabilidad también depende de la organización comunitaria, las redes y la relación con el Estado (MARCO_CONCEPTUAL.md, sección 2). Un radio con NBI bajo puede tener hogares en situación crítica.",
+      "limitaciones": "Datos del día del censo (18/05/2022). En los 45 radios con menos de 20 hogares no se calculan porcentajes, porque con tan pocos casos engañan: van en gris. Los porcentajes de personas usan la población en hogares familiares. En el partido, el 3,1 % de los hogares tiene NBI: las diferencias entre radios son chicas en números absolutos.",
+      "fecha_datos_fija": "Censo 2022 (18/05/2022); indicadores publicados en 2024 (actualizados el 29/04/2025)."
+    },
+    {
+      "organismo": "Subsecretaría de Integración Socio Urbana (Registro Nacional de Barrios Populares, RENABAP)",
+      "url_fuente": "https://datos.gob.ar/dataset/registro-nacional-de-barrios-populares",
+      "url_datos": "https://archivo.infraestructura.gob.ar/dataset/ssisu/20231205_info_publica.geojson",
+      "licencia": "Creative Commons Atribución (el catálogo no indica la versión)",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "url_declaracion_licencia": "https://datos.gob.ar/api/3/action/package_show?id=registro-nacional-de-barrios-populares",
+      "frase_licencia": "\"license_title\": \"Creative Commons Attribution\"",
+      "cita": "Subsecretaría de Integración Socio Urbana. Registro Nacional de Barrios Populares (RENABAP), Barrios Populares de Argentina, corte del 05/12/2023. Datos Argentina, Creative Commons Atribución.",
+      "formato": "GeoJSON nacional, recortado al partido por scripts/descargar_renabap.py; coordenadas redondeadas a 5 decimales",
+      "id": "barrios_populares",
+      "grupo": "vulnerabilidad",
+      "nombre": "Barrios populares (RENABAP)",
+      "archivo": "barrios_populares.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#7b3294",
+        "relleno": "#c2a5cf"
+      },
+      "activa_al_inicio": false,
+      "fecha_datos_fija": "Corte del 05/12/2023, según el nombre del archivo publicado.",
+      "que_representa": "Los 9 barrios populares que el registro nacional ubica en el partido (8 en Necochea y 1 en Quequén), con unas 460 familias. Para cada uno: cantidad aproximada de familias y viviendas, década de origen, cómo accede a la electricidad, el agua y las cloacas, con qué cocina y calefacciona, y si las familias tienen título de propiedad.",
+      "que_no_representa": "No mide la vulnerabilidad: muestra algunas condiciones materiales de cada barrio. La vulnerabilidad no se reduce a la pobreza; también depende de la organización del barrio, de sus redes y de su relación con el Estado, que el registro no releva. No incluye a las personas en situación de calle ni la pobreza dispersa en el resto de la ciudad, y no contiene datos de personas.",
+      "limitaciones": "Es una foto de diciembre de 2023: los cambios posteriores (obras, relocalizaciones, barrios nuevos) no aparecen. Las familias y viviendas son aproximadas. El criterio para que un barrio entre al registro lo fija el decreto 2670/2015 (al que remite la Ley 27.453), cuyo texto todavía no se revisó para este mapa. Algunos campos figuran como \"Sin Datos\" en la fuente."
+    },
+    {
+      "organismo": "Ministerio de Seguridad de la Provincia de Buenos Aires, Instituto Geográfico Nacional (WFS) y OpenStreetMap (colaboradores)",
+      "url_fuente": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "url_datos": "https://catalogo.datos.gba.gob.ar/es_AR/dataset/comisarias ; https://wms.ign.gob.ar/geoserver/wfs (estructuras_operativas_y_defensivas_FA517 y _090102) ; https://overpass-api.de/api/interpreter y https://api.openstreetmap.org/api/0.6/",
+      "licencia": "Términos y Condiciones del IGN; CC BY 4.0 (Provincia de Buenos Aires); ODbL 1.0 para lo que proviene de OpenStreetMap",
+      "url_licencia": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "frase_licencia": "Los datos descargados deben compartirse de manera libre y gratuita",
+      "licencias_extra": [
+        {
+          "url_licencia": "https://www.openstreetmap.org/copyright",
+          "frase_licencia": "Open Data Commons Open Database License"
+        },
+        {
+          "url_licencia": "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias",
+          "frase_licencia": "\"license_id\": \"CC-BY-4.0\""
+        },
+        {
+          "url_licencia": "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias-de-la-mujer",
+          "frase_licencia": "\"license_id\": \"CC-BY-4.0\""
+        }
+      ],
+      "crudo_osm": true,
+      "cita": "Ministerio de Seguridad de la Provincia de Buenos Aires, \"Comisarías\" y \"Comisarías de la Mujer\" (Datos Abiertos PBA, CC BY 4.0). FUENTE: Instituto Geográfico Nacional de la República Argentina (Comisaría Necochea 1ª, Policía Federal, Prefectura Naval y bomberos). © colaboradores de OpenStreetMap, ODbL (Defensa Civil, Centro Operativo de Monitoreo, guardavidas, guardaparques, Cruz Roja y los cuarteles de bomberos de partidos vecinos).",
+      "formato": "GeoJSON armado por scripts/armar_respuesta.py a partir del CSV de la Provincia, el WFS del IGN y OpenStreetMap",
+      "id": "organismos",
+      "grupo": "respuesta",
+      "nombre": "Organismos de respuesta",
+      "archivo": "organismos.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#4d4d4d",
+        "radio": 6,
+        "colores": {
+          "Policía": "#253494",
+          "Bomberos": "#d62728",
+          "Prefectura Naval": "#1d91c0",
+          "Defensa Civil": "#ff7f0e",
+          "Centro Operativo de Monitoreo": "#6a3d9a",
+          "Guardavidas": "#e8b400",
+          "Guardaparques": "#33a02c",
+          "Cruz Roja": "#e7298a",
+          "Radioaficionados": "#8c6d31"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Los cuerpos que intervienen en la gestión del riesgo y los siniestros en el partido, cada uno con su color: policía (comisarías, subcomisarías, el Comando de Patrullas y, cuando se carguen, la Policía Rural y la Policía Vial), Prefectura Naval, bomberos, Defensa Civil, el Centro Operativo de Monitoreo, guardavidas, guardaparques, Cruz Roja y radioaficionados. Según el municipio, estos organismos trabajan en conjunto ante los temporales (por ejemplo, https://necochea.gov.ar/arboles-y-postes-caidos-techos-volados-y-cuatro-auto-evacuados-por-los-fuertes-vientos/, 26/08/2021). Los radioaficionados están porque la Provincia les asigna un papel en las comunicaciones de emergencia (Decreto 275/2021, Anexo II, acciones de la Dirección Provincial de Defensa Civil). También se muestran, fuera del límite, los cuarteles de bomberos de partidos vecinos que asisten al de Necochea: Bomberos Voluntarios de San Cayetano (cuartel de la ciudad y destacamento del balneario, para el oeste del partido) Bomberos Voluntarios de Benito Juárez (para el norte) y los bomberos de Lobería (cuartel de la ciudad y destacamento de San Manuel).",
+      "que_no_representa": "No indica dotación, equipamiento, horarios ni área de cobertura. Los guardavidas funcionan solo en temporada de verano. No incluye cámaras de videovigilancia ni datos de las personas que trabajan en cada organismo.",
+      "limitaciones": "Fuentes en orden de prioridad: las comisarías de la Provincia (autoridad sobre su policía; junio de 2026), el IGN (posiciones confirmadas por un colaborador en el visor del IGN; sin fecha informada), ubicaciones fijadas en OpenStreetMap y el resto de OpenStreetMap. Si dos fuentes traen el mismo organismo a menos de 200 m o con el mismo nombre, queda la primera. La Comisaría Necochea 1ª figura en la Provincia sin coordenadas, así que se usa el punto del IGN. La coordenada que la Provincia da para la Comisaría de la Mujer no cae en su propia dirección (Calle 24 N° 4242, confirmada por un colaborador) sino en Calle 24 y 67: se usa el punto del IGN, que está en esa dirección. La Provincia no publica en datos abiertos la ubicación del Comando de Patrullas, la Policía Rural ni la Policía Vial, y ninguna de las tres figura en el IGN ni en OpenStreetMap (búsqueda del 27/09/2026); lo mismo pasa con los radio clubes. El Comando de Patrullas se publica con el punto que aportó un colaborador que conoce el lugar (28/09/2026), y la ventana lo dice. Los bomberos voluntarios de Ramón Santamarina no tienen cuartel propio publicado: su punto marca el pueblo y no señala ninguna vivienda. La cobertura de los cuarteles de San Cayetano, Benito Juárez y Lobería la informa un colaborador que vive en el partido; la de Lobería la confirma el municipio (incendio de Costa Bonita, 17/12/2020). Sus puntos salen de OpenStreetMap, salvo el de San Manuel. Guardavidas, guardaparques, Cruz Roja, esas tres dependencias policiales y los radio clubes aparecen a medida que se cargan en OpenStreetMap. Los predios y edificios se muestran como su punto central.",
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "respuesta",
+        "activa_al_inicio": false
+      }
+    },
+    {
+      "organismo": "OpenStreetMap (colaboradores), vía su API; selección de un colaborador",
+      "url_fuente": "https://www.openstreetmap.org/",
+      "url_datos": "https://api.openstreetmap.org/api/0.6/",
+      "licencia": "ODbL 1.0",
+      "url_licencia": "https://www.openstreetmap.org/copyright",
+      "frase_licencia": "Open Data Commons Open Database License",
+      "cita": "© colaboradores de OpenStreetMap. Datos disponibles bajo la Open Database License (ODbL).",
+      "formato": "GeoJSON armado por scripts/armar_respuesta.py a partir de la API de OpenStreetMap",
+      "id": "refugios",
+      "grupo": "respuesta",
+      "nombre": "Lugares de refugio",
+      "archivo": "refugios.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#8c510a",
+        "radio": 7,
+        "campo_color": "uso",
+        "colores": {
+          "Evacuación ante catástrofes": "#8c510a",
+          "Personas en situación de calle": "#01665e"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Lugares de refugio, con un color según a quién alojan: el Polideportivo Municipal \"Edgardo Hugo Yelpo\", único refugio designado por Defensa Civil para evacuación ante catástrofes, y el espacio nocturno de la parroquia Nuestra Señora de la Medalla Milagrosa, en el salón frente al templo, refugio para personas en situación de calle con pocos lugares. Los dos datos los aportó un colaborador.",
+      "que_no_representa": "No indica capacidad ni si el refugio está abierto. La parroquia no es un lugar de evacuación ni depende de Defensa Civil. Ante una emergencia, el lugar de evacuación lo indica Defensa Civil.",
+      "limitaciones": "La lista está en datos/refugios.json; el nombre y la ubicación salen de OpenStreetMap. Se muestra el punto central de cada edificio, salvo cuando el refugio funciona en otro edificio que el cargado en OpenStreetMap: ahí va el punto que aportó el colaborador."
+    },
+    {
+      "organismo": "Colaboradores del proyecto",
+      "url_fuente": "https://github.com/Observatorio-Necochea/mapa/blob/main/datos/asistencia.json",
+      "url_datos": "datos/asistencia.json (repositorio del proyecto)",
+      "licencia": "CC BY 4.0 (aporte de colaboradores del proyecto)",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "licencia_propia": "Fuente propia: puntos aportados por colaboradores del proyecto que conocen el lugar, publicados bajo CC BY 4.0.",
+      "cita": "Red de asistencia del partido de Necochea (colaboradores del proyecto), CC BY 4.0.",
+      "formato": "GeoJSON armado por scripts/armar_respuesta.py a partir de datos/asistencia.json",
+      "id": "red_asistencia",
+      "grupo": "respuesta",
+      "nombre": "Red de asistencia",
+      "archivo": "red_asistencia.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#c51b7d",
+        "radio": 6
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Organizaciones que asisten a la población vulnerable antes, durante y después de un siniestro: Cáritas, comedores, parroquias, templos y otras. Son la parte visible de la organización comunitaria que amortigua el impacto de un desastre (ver MARCO_CONCEPTUAL.md, sección 2).",
+      "que_no_representa": "No indica qué servicios presta cada organización, sus horarios ni su capacidad. No es un lugar de evacuación: ante una emergencia, el lugar de evacuación lo indica Defensa Civil.",
+      "limitaciones": "Está en construcción: por ahora tiene solo los puntos que aportaron colaboradores que conocen el lugar, y cada ventana lo dice. Los puntos de Cáritas del mapa \"Mapas Cáritas\" (Mapa Poblaciones) están pendientes de descarga (DATOS.md, sección 13.1)."
+    },
+    {
+      "organismo": "Municipalidad de Necochea (Dirección de Relaciones con la Comunidad y DDHH, Área GIS; Secretaría de Gobierno; Secretaría de Salud) y OpenStreetMap (colaboradores)",
+      "url_fuente": "https://necochea.gov.ar/mapas-utiles/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM (exportación KML) ; https://api.openstreetmap.org/api/0.6/",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026). Lo tomado de OpenStreetMap, ODbL 1.0.",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "frase_licencia": "facilitar su circulación y redistribución",
+      "licencias_extra": [
+        {
+          "url_licencia": "https://www.openstreetmap.org/copyright",
+          "frase_licencia": "Open Data Commons Open Database License"
+        }
+      ],
+      "cita": "Municipalidad de Necochea, Dirección de Relaciones con la Comunidad y DDHH (Área GIS), \"Info Zona Playa - 2023\"; notas municipales del 26/12/2025 (guardavidas) y del 14/01/2026 (postas sanitarias). Algunos puestos: © colaboradores de OpenStreetMap (ODbL).",
+      "formato": "GeoJSON armado por scripts/armar_playa.py a partir del KML municipal y de la API de OpenStreetMap, según la lista de datos/servicios_playa.json",
+      "id": "servicios_playa",
+      "grupo": "respuesta",
+      "nombre": "Servicios de playa",
+      "archivo": "servicios_playa.geojson",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#e8b400",
+        "radio": 5,
+        "campo_color": "tipo",
+        "colores": {
+          "Guardavidas": "#e8b400",
+          "Posta sanitaria": "#e7298a",
+          "Posta de seguridad": "#253494",
+          "Prefectura Naval (puesto de verano)": "#1d91c0"
+        }
+      },
+      "activa_al_inicio": false,
+      "que_representa": "Los puestos de guardavidas de las playas y de los balnearios del río Quequén Grande, las tres postas sanitarias de verano, la posta de seguridad de Villa Zabala, y el puesto de verano de Prefectura. Todos funcionan en temporada de verano; la base de guardaparques, que funciona todo el año, está en \"Organismos de respuesta\".",
+      "que_no_representa": "No indica si el puesto está abierto hoy ni sus horarios, que cambian cada temporada y dentro de ella (la Municipalidad los informa cada año). No incluye los guardavidas privados de cada balneario. Un puesto sin guardavidas no es una playa segura para bañarse.",
+      "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026 y con la de la segunda etapa de la temporada 2026-2027 (26/11/2026); los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, el paso entre dos balnearios, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada.",
+      "mapas": [
+        "playa"
+      ],
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": true,
+        "filtro": "temporada_2627",
+        "nombre": "Guardavidas, temporada 2026-2027"
+      }
+    },
+    {
+      "id": "inventario_local",
+      "grupo": "inventario",
+      "nombre": "Eventos y vulnerabilidades registrados en medios locales",
+      "archivo": "inventario_local.geojson",
+      "organismo": "Inventario local de eventos y vulnerabilidades del partido de Necochea (colaboradores del proyecto), a partir de notas de medios locales",
+      "licencia": "CC BY 4.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "motivo_pendiente": "El formulario ya recibe registros, pero todavía no hay ninguno revisado y aprobado. Cada registro se publica solo después de que el proyecto verifica la nota de origen y que no contenga datos personales.",
+      "que_representa": "Eventos adversos (inundaciones, temporales, incendios, accidentes tecnológicos) y vulnerabilidades observadas en el partido, cada uno con la nota periodística de origen enlazada, al estilo de la base DesInventar.",
+      "que_no_representa": "No es un registro oficial ni completo: depende de lo que publicaron los medios y de lo que cargaron los colaboradores.",
+      "geometria": "punto",
+      "estilo": {
+        "color": "#e6550d",
+        "radio": 6
+      },
+      "activa_al_inicio": false,
+      "formato": "Formulario de KoboToolbox y registros cargados por el proyecto desde el archivo de prensa (datos/inventario/registros_proyecto.csv), procesados a GeoJSON por scripts/procesar_inventario.py",
+      "cita": "Inventario local de eventos y vulnerabilidades del partido de Necochea (colaboradores del proyecto), CC BY 4.0. Cada registro cita la nota periodística de origen.",
+      "licencia_propia": "Fuente propia: cada colaborador acepta publicar su registro bajo CC BY 4.0 en el formulario; solo se publican los registros aprobados tras revisar la nota de origen.",
+      "mensaje_sin_archivo": "Todavía no hay registros aprobados.",
+      "limitaciones": "Abarca los eventos desde el 1/1/1980 (criterio del proyecto, 28/09/2026: incluye la inundación de abril de 1980, la mayor registrada en la ciudad). Los registros anteriores a los años 2000 salen casi todos de notas de aniversario, que recuerdan solo los eventos grandes: la cantidad de eventos por década no sirve para ver tendencias. Los registros sin punto propio se muestran juntos en el punto de su localidad (IGN), que no es el lugar del evento; los de zona rural sin punto solo cuentan en el resumen. Las cifras de efectos son las que informó la nota, sin verificación independiente; un campo vacío significa sin dato, no cero. Los primeros registros salen de crónicas de Ecos Diarios que repasan eventos históricos; cuando una nota no nombra la localidad y se la asigna por el contexto, el registro lo dice en sus observaciones.",
+      "url_formulario": "https://ee.kobotoolbox.org/x/JsHKYrg5"
+    },
+    {
+      "organismo": "Municipalidad de Necochea (Dirección de Relaciones con la Comunidad y DDHH, Área GIS)",
+      "url_fuente": "https://necochea.gov.ar/mapas-utiles/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM (exportación KML)",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "frase_licencia": "facilitar su circulación y redistribución",
+      "grupo": "referencia",
+      "activa_al_inicio": false,
+      "mapas": [
+        "playa"
+      ],
+      "cita": "Municipalidad de Necochea, Dirección de Relaciones con la Comunidad y DDHH (Área GIS), mapa de la zona de playa publicado en Mapas Útiles, carpetas \"Circulación zona costera\" y \"Sentido circulación\".",
+      "formato": "GeoJSON armado a mano a partir de la exportación KML del mapa municipal (leída el 15/12/2026): coordenadas tal como vienen, sin redibujar",
+      "id": "circulacion_costera",
+      "nombre": "Circulación vehicular en la costa",
+      "archivo": "circulacion_costera.geojson",
+      "geometria": "mixta",
+      "estilo": {
+        "color": "#0288d1",
+        "grosor": 3.5,
+        "campo_color": "sentido",
+        "trazo_por_color": true,
+        "colores": {
+          "Hacia el oeste": "#ff5252",
+          "Hacia el este": "#673ab7",
+          "Hacia el norte": "#0288d1",
+          "Hacia el sur": "#e6b800"
+        }
+      },
+      "que_representa": "El sentido de circulación de los vehículos en la zona costera del oeste, de Miguel Lillo a la calle 209: los recorridos de acceso (avenida 2) y de retorno (avenida 10), las calles que suben o bajan hacia la playa y las flechas del mapa municipal que marcan el sentido.",
+      "que_no_representa": "No indica velocidades, horarios ni cortes de tránsito, que pueden cambiar en la temporada. No cubre el resto de la costa.",
+      "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 10 tramos y 10 flechas. Las flechas son dibujos del mapa, no señales ubicadas en la calle.",
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
+      }
+    },
+    {
+      "organismo": "Municipalidad de Necochea (Dirección de Relaciones con la Comunidad y DDHH, Área GIS)",
+      "url_fuente": "https://necochea.gov.ar/mapas-utiles/",
+      "url_datos": "https://www.google.com/maps/d/viewer?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM (exportación KML)",
+      "licencia": "Información pública de la Municipalidad de Necochea, sin licencia declarada: se usa citando la fuente (decisión de Sebastián, 05/10/2026).",
+      "url_licencia": "https://necochea.gov.ar/transparencia/",
+      "frase_licencia": "facilitar su circulación y redistribución",
+      "grupo": "referencia",
+      "activa_al_inicio": false,
+      "mapas": [
+        "playa"
+      ],
+      "cita": "Municipalidad de Necochea, Dirección de Relaciones con la Comunidad y DDHH (Área GIS), mapa de la zona de playa publicado en Mapas Útiles, carpeta \"Bajadas 4 x 4\".",
+      "formato": "GeoJSON armado a mano a partir de la exportación KML del mapa municipal (leída el 15/12/2026): coordenadas tal como vienen, sin redibujar; no se copian las fotos que el KML referencia",
+      "id": "bajadas_4x4",
+      "nombre": "Bajadas 4x4 y zonas vehiculares",
+      "archivo": "bajadas_4x4.geojson",
+      "geometria": "poligono",
+      "estilo": {
+        "color": "#555555",
+        "campo_color": "tipo",
+        "colores": {
+          "Zona vehicular": "#7cb342",
+          "Bajada y subida": "#f9a825",
+          "Bajada": "#0f9d58",
+          "Subida": "#880e4f"
+        }
+      },
+      "que_representa": "Las bajadas y subidas de vehículos a la playa y las dos zonas de la arena donde se permite circular en vehículo (Puerto y Muelle-Kabril), según el mapa municipal.",
+      "que_no_representa": "No dice en qué horario se puede bajar ni si una bajada está habilitada hoy. Fuera de estas zonas, la circulación en la playa no está marcada en el mapa.",
+      "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 8 polígonos. Los límites son los que dibujó el municipio, a la escala de su mapa.",
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
+      }
+    }
+  ],
+  "grupos_playa": [
+    {
+      "id": "playa",
+      "nombre": "En la playa"
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud"
+    },
+    {
+      "id": "respuesta",
+      "nombre": "Organismos de respuesta"
+    },
+    {
+      "id": "verde",
+      "nombre": "Forestaciones y bosques"
+    },
+    {
+      "id": "referencia",
+      "nombre": "Referencia"
+    }
+  ]
+}

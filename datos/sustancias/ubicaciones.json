@@ -1,0 +1,487 @@
+{
+  "nota": "Puntos de la capa de sustancias peligrosas (regla de ubicación de CLAUDE.md, decisión del proyecto del 28/09/2026). Cada establecimiento de un listado oficial se ubica uno por uno y cada punto dice de dónde sale. \"punto\": [latitud, longitud], o \"fuente\" cuando se usan las coordenadas del propio listado. Nada se publica hasta que el proyecto lo aprueba (\"aprobado\": true). Los que no se pudieron ubicar llevan el motivo en \"sin_ubicar\". Las claves son el expediente del padrón, la dirección de la distribuidora de GLP o el nombre de la planta aceitera (empresas); no se guardan nombres de personas.",
+  "armado": "2026-09-28",
+  "padron_1102": {
+    "EX-2022-108227643- -APN-DNEYR#MEC": {
+      "punto": [
+        -38.55634,
+        -58.70052
+      ],
+      "fuente_punto": "Mitad del tramo de la Av. 542 entre las calles 541 y 545 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2019-56784480-APN-DGDOMEN#MHA": {
+      "sin_ubicar": "Quequén no tiene direcciones cargadas en OpenStreetMap: con calle y número solos no se puede ubicar la cuadra. Un colaborador no pudo confirmarla (28/09/2026); después buscó la dirección y no encontró ningún establecimiento (28/09/2026): queda pendiente."
+    },
+    "EX-2018-53858298-APN-DGDOMEN#MHA": {
+      "punto": [
+        -38.54147,
+        -58.68127
+      ],
+      "osm": "node/1561541541",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, la del parador de la Ruta 88, que es la misma dirección del padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2018-37889574-APN-DGDO#MEN": {
+      "sin_ubicar": "No corresponde al partido, según un colaborador (28/09/2026); el empalme de la Ruta 228 con la Ruta 75 que carga OpenStreetMap también queda fuera del límite."
+    },
+    "EX-2018-56076406-APN-DGDOMEN#MHA": {
+      "sin_ubicar": "Quequén no tiene direcciones cargadas en OpenStreetMap: con calle y número solos no se puede ubicar la cuadra. Un colaborador no pudo confirmarla (28/09/2026); después buscó la dirección y no encontró ningún establecimiento (28/09/2026): queda pendiente."
+    },
+    "EXP-S01:0388350/2005": {
+      "punto": [
+        -38.54587,
+        -58.74993
+      ],
+      "osm": "node/1561525331",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en la esquina de Av. 59 y Calle 80 que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0261113/2011": {
+      "punto": [
+        -38.53977,
+        -58.75891
+      ],
+      "osm": "node/5251243141",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, al final de la cuadra del 4500 de la Av. 59 según las direcciones de OSM.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0416306/2005": {
+      "punto": [
+        -38.55865,
+        -58.73448
+      ],
+      "osm": "node/1561541565",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, al final de la cuadra del 2000 de la Av. 59 según las direcciones de OSM (en OSM figura otro operador).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0014794/2006": {
+      "punto": [
+        -38.57876,
+        -58.71023
+      ],
+      "osm": "way/183904319",
+      "fuente_punto": "Centro del predio de la Central Termoeléctrica Necochea en OpenStreetMap.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2026-20410560- -APN-DNEYR#MEC": {
+      "punto": [
+        -38.56379,
+        -58.70504
+      ],
+      "fuente_punto": "Predio de la empresa en Quequén, punto aportado por un colaborador (28/09/2026). Quequén no tiene direcciones cargadas en OpenStreetMap.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2024-90998978- -APN-DNEYR#MEC": {
+      "sin_ubicar": "Fletero (distribuidor por cuenta de terceros): no almacena, no se publica."
+    },
+    "S01:0282955/2016": {
+      "punto": [
+        -38.55032,
+        -58.72375
+      ],
+      "osm": "node/4044575146",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en la esquina de Calle 574 y Calle 519 que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2017-4771506-APN-DDYME#MEM": {
+      "punto": [
+        -38.57772,
+        -58.72909
+      ],
+      "osm": "node/1561525337",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en la esquina de Av. 79 y Av. 10 que declara el padrón (en OSM figura otro operador).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2018-48858361-APN-DGDOMEN#MHA": {
+      "punto": [
+        -38.24293,
+        -59.14398
+      ],
+      "osm": "node/4044575140",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en el cruce de las rutas 86 y 85 que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0043912/2007": {
+      "sin_ubicar": "Fletero (distribuidor por cuenta de terceros): no almacena, no se publica."
+    },
+    "EX-2021-125149057- -APN-DNEYR#MEC": {
+      "punto": [
+        -38.56671,
+        -58.73884
+      ],
+      "osm": "node/1561525336",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en la esquina de Av. 75 y Av. 42 que declara el padrón (en OSM figura otro operador).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2021-111179871- -APN-DNRYC#MEC": {
+      "punto": [
+        -38.53057,
+        -58.70272
+      ],
+      "fuente_punto": "Cruce de la Av. Circunvalación con la Ruta 227 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0435568/2005": {
+      "punto": [
+        -38.56633,
+        -58.72318
+      ],
+      "osm": "node/1561525335",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la esquina de Av. 59 y Calle 26.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0273371/2008": {
+      "punto": [
+        -38.53455,
+        -58.70785
+      ],
+      "osm": "way/433838242",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la esquina de Av. 578 y Av. 565.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0003394/2006": {
+      "punto": [
+        -38.55296,
+        -58.76809
+      ],
+      "fuente_punto": "Predio donde se guardan los colectivos, punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0036224/2006": {
+      "sin_ubicar": "Descartada: según un colaborador (28/09/2026), que lo verificó en la guía de rutas 2026, no hay GNC en Energía ni en San Cayetano; la boca más cercana sobre la Ruta 228 queda fuera del partido. La inscripción no corresponde a un establecimiento del partido."
+    },
+    "EXP-S01:0036230/2006": {
+      "punto": [
+        -38.54862,
+        -58.7028
+      ],
+      "fuente_punto": "Esquina de Av. Almirante Brown y Calle 554 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0036234/2006": {
+      "punto": [
+        -38.56754,
+        -58.70076
+      ],
+      "fuente_punto": "Planta de fertilizantes, punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0037637/2006": {
+      "punto": [
+        -38.2791,
+        -59.20625
+      ],
+      "fuente_punto": "Mitad del tramo de la Calle 28 entre las calles 35 y 37 de La Dulce en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2022-59219709- -APN-DNEYR#MEC": {
+      "sin_ubicar": "Fletero (distribuidor por cuenta de terceros): no almacena, no se publica."
+    },
+    "EX-2017-18143298-APN-DDYME#MEM": {
+      "sin_ubicar": "La dirección (Calle 114 N° 715) no existe, según un colaborador (28/09/2026)."
+    },
+    "EXP-S01:0066443/2006": {
+      "sin_ubicar": "No corresponde al partido, según un colaborador (28/09/2026): la dirección (Av. Mitre 587 y Barragán) no es de Necochea."
+    },
+    "EXP-S01:0040575/2006": {
+      "punto": [
+        -38.54629,
+        -58.7038
+      ],
+      "fuente_punto": "Esquina de Calle 558 y Calle 553 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2022-34354503- -APN-DNEYR#MEC": {
+      "punto": [
+        -38.55279,
+        -58.73
+      ],
+      "osm": "node/1561541548",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la esquina de Calle 47 y Calle 50.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0091747/2006": {
+      "punto": [
+        -38.55279,
+        -58.73
+      ],
+      "osm": "node/1561541548",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón (misma dirección que la inscripción de GNC y líquidos).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0076317/2007": {
+      "punto": [
+        -38.5279,
+        -58.75988
+      ],
+      "osm": "node/1561525318",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en el cruce de la Ruta 228 y la Av. 43.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0184266/2014": {
+      "punto": [
+        -38.54975,
+        -58.74546
+      ],
+      "fuente_punto": "Coordenadas que declara el propio padrón, en la esquina de Av. 59 y Calle 70, donde OpenStreetMap carga dos estaciones.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01: 0249419/2012": {
+      "punto": [
+        -38.01514,
+        -59.26018
+      ],
+      "osm": "node/3801339124",
+      "fuente_punto": "Estación de servicio del acceso por la Ruta 80 en OpenStreetMap, del mismo titular del padrón; un colaborador confirmó que es la única sobre ese tramo (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0386001/2005": {
+      "punto": [
+        -38.01514,
+        -59.26018
+      ],
+      "osm": "node/3801339124",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, sobre la Ruta 80.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2017-619243-APN-DDYME#MEM": {
+      "punto": [
+        -38.56098,
+        -58.73138
+      ],
+      "osm": "node/1561541576",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la esquina de Av. 59 y Av. 42.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0023305/2007": {
+      "punto": [
+        -38.55475,
+        -58.72741
+      ],
+      "osm": "node/1561541562",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la cuadra del 1900 de la Calle 47.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2021-37889354- -APN-DNRYC#MEC": {
+      "punto": [
+        -38.54931,
+        -58.69263
+      ],
+      "fuente_punto": "Predio de una cooperativa agropecuaria, punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0322211/2012": {
+      "punto": [
+        -38.27919,
+        -59.20839
+      ],
+      "fuente_punto": "Planta de silos de La Dulce (no es una vivienda), punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01: 0201662/2016": {
+      "punto": [
+        -38.5422,
+        -58.68626
+      ],
+      "fuente_punto": "Predio donde se guardan fertilizantes, sobre la Av. Circunvalación (el tramo de la calle 575 se conoce por ese nombre), punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0167716/2014": {
+      "punto": [
+        -38.5422,
+        -58.68626
+      ],
+      "fuente_punto": "Predio donde se guardan fertilizantes, sobre la Av. Circunvalación (el tramo de la calle 575 se conoce por ese nombre), punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0336711/2011": {
+      "punto": [
+        -38.53167,
+        -58.77611
+      ],
+      "fuente_punto": "Coordenadas que declara el propio padrón; coincide con la estación de OSM de ese lugar.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0120587/2010": {
+      "punto": [
+        -38.55888,
+        -58.73286
+      ],
+      "osm": "way/899320333",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la esquina de Av. 59 y Calle 46.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01: 0007844/2015": {
+      "sin_ubicar": "Fletero (distribuidor por cuenta de terceros): no almacena, no se publica."
+    },
+    "EXP-S01:0270703/2013": {
+      "punto": [
+        -38.55058,
+        -58.73476
+      ],
+      "osm": "node/1561525333",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, en la cuadra del 2400 de la Av. 58.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0377634/2005": {
+      "punto": [
+        -38.28053,
+        -59.20541
+      ],
+      "osm": "way/899142161",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, en la esquina de Calle 26 y Calle 35 de La Dulce que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0388367/2005": {
+      "punto": [
+        -38.54147,
+        -58.68127
+      ],
+      "osm": "node/1561541541",
+      "fuente_punto": "Estación de servicio de OpenStreetMap, cuyo operador en OSM es el mismo titular del padrón, sobre la Ruta 88.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2017-22888826-DDYME#MEM": {
+      "punto": [
+        -38.53766,
+        -58.73754
+      ],
+      "fuente_punto": "Cruce de la Ruta 86 con la Calle 78 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EXP-S01:0021473/2006": {
+      "punto": [
+        -38.57149,
+        -58.71618
+      ],
+      "fuente_punto": "Depósito de gasoil en la banquina de pescadores, al final de la Av. 59, punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2024-13232140- -APN-DNEYR#MEC": {
+      "punto": [
+        -38.5596,
+        -58.71631
+      ],
+      "fuente_punto": "Coordenadas que declara el propio padrón, en la esquina de Calle 515 y Av. 554.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "EX-2019-2104686-APN-DGDOMEN#MHA": {
+      "punto": [
+        -38.53057,
+        -58.70272
+      ],
+      "fuente_punto": "Cruce de la Av. Circunvalación con la Ruta 227 en OpenStreetMap, que declara el padrón.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    }
+  },
+  "glp": {
+    "AVENIDA 59 N/KM 5336": {
+      "punto": "fuente",
+      "fuente_punto": "Coordenadas de la Secretaría de Energía, sobre la Av. 59.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "CALLE 25 N/KM 4985": {
+      "punto": "fuente",
+      "fuente_punto": "Coordenadas de la Secretaría de Energía, sobre la Calle 25.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "RUTA PROVINCIAL 86 N/KM 4176 ENTRE CALLE 90 Y 86": {
+      "punto": "fuente",
+      "fuente_punto": "Coordenadas de la Secretaría de Energía, entre las calles 86 y 90, junto a la Ruta 86.",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "CALLE 575 N/KM 2669": {
+      "punto": [
+        -38.53901,
+        -58.6919
+      ],
+      "fuente_punto": "Predio de la distribuidora sobre la Av. Circunvalación (el tramo de la calle 575 se conoce por ese nombre), punto aportado por un colaborador (28/09/2026).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    }
+  },
+  "aceiteras": {
+    "Oleaginosa Moreno Hnos. SA": {
+      "punto": "fuente",
+      "fuente_punto": "Coordenadas de la Secretaría de Energía, que las georreferenció con datos de la Cámara de la Industria Aceitera (CIARA).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    },
+    "Renova S.A.": {
+      "punto": "fuente",
+      "fuente_punto": "Coordenadas de la Secretaría de Energía, que las georreferenció con datos de la Cámara de la Industria Aceitera (CIARA).",
+      "aprobado": true,
+      "aprobado_por": "revisión del proyecto, 28/09/2026"
+    }
+  },
+  "otras_fuentes": {
+    "_nota": "Establecimientos que no figuran en un listado oficial con ubicación, documentados por otra fuente pública (presentaciones ante organismos, prensa). Cada uno trae sus datos completos y su fuente; se publica solo con \"aprobado\": true.",
+    "Pier Doce": {
+      "categoria": "Terminales de fertilizantes",
+      "tipo": "Terminal de fertilizantes Pier Doce",
+      "detalle": "Tanques de urea nitrato de amonio y de tiosulfato de amonio (presentación de la empresa ante la ANMaC, 05/03/2018). Planta de fertilizantes líquidos de 24.000 m³ y celda de sólidos de 76.000 toneladas, en los sitios 11 y 12 del puerto (Ecos Diarios, 02/12/2020).",
+      "localidad": "Necochea",
+      "fuentes": [
+        [
+          "Pier Doce S.A., presentación ante la ANMaC del 05/03/2018, publicada por el Consorcio de Gestión del Puerto Quequén",
+          "https://www.puertoquequen.com/descargas/pierdoce/3%20-%20Nota%20Presentaci%C3%B3n%20ANMaC/Presentaci%C3%B3n%20ANMaC%20-%2027-03-18.pdf"
+        ],
+        [
+          "Ecos Diarios, \"Con el primer desembarque, Pier Doce inauguró su nueva terminal de fertilizantes\", 02/12/2020",
+          "https://elecos.com.ar/con-el-primer-desembarque-pier-doce-inauguro-su-nueva-terminal-de-fertilizantes"
+        ]
+      ],
+      "punto": [
+        -38.57752,
+        -58.70887
+      ],
+      "fuente_punto": "Galpón de la terminal en OpenStreetMap (way/1238450150, punto central), nombre cargado por un colaborador (05/10/2026).",
+      "aprobado": true,
+      "aprobado_por": "Sebastián, 05/10/2026 (pedido de armarlo; el punto es el mismo que aprobó para el inventario)"
+    }
+  }
+}

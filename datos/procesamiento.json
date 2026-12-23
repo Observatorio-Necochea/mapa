@@ -1,0 +1,969 @@
+{
+  "limite": {
+    "procesado": "2026-09-28T05:39:31+00:00",
+    "archivo_crudo": "ign/departamento_06581.geojson",
+    "sha256_crudo": "ed02e677d0305b4db7b62dd91d772f60a8fba3d35d745814eb2ad0ad629b8f8f",
+    "elementos": 1,
+    "vertices": 32136,
+    "caja": [
+      -59.67703,
+      -38.73667,
+      -58.61945,
+      -37.61675
+    ],
+    "atributos_origen": {
+      "gid": 1105,
+      "objeto": "Departamento",
+      "fna": "Partido de Necochea",
+      "gna": "Partido",
+      "nam": "Necochea",
+      "in1": "06581",
+      "fdc": "ARBA - Gerencia de Servicios Catastrales",
+      "sag": "IGN"
+    },
+    "fecha_datos": null
+  },
+  "incendios_modis": {
+    "procesado": "2026-09-28T05:39:31+00:00",
+    "archivo_crudo": "firms/modis_*_Argentina_caja.csv",
+    "elementos": 654,
+    "fecha_datos": "2000-11-16 a 2024-11-12",
+    "anios_con_archivo": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "focos_por_anio": {
+      "2000": 3,
+      "2001": 28,
+      "2002": 37,
+      "2003": 73,
+      "2004": 84,
+      "2005": 65,
+      "2006": 47,
+      "2007": 37,
+      "2008": 9,
+      "2009": 24,
+      "2010": 10,
+      "2011": 21,
+      "2012": 19,
+      "2013": 14,
+      "2014": 20,
+      "2015": 14,
+      "2016": 17,
+      "2017": 11,
+      "2018": 15,
+      "2019": 17,
+      "2020": 17,
+      "2021": 30,
+      "2022": 19,
+      "2023": 6,
+      "2024": 17
+    },
+    "focos_por_tipo": {
+      "0": 637,
+      "2": 17
+    },
+    "versiones": [
+      "6.03",
+      "6.2",
+      "61.03"
+    ]
+  },
+  "incendios_viirs": {
+    "procesado": "2026-09-28T05:39:31+00:00",
+    "archivo_crudo": "firms/viirs-snpp_*_Argentina_caja.csv",
+    "elementos": 601,
+    "fecha_datos": "2012-02-10 a 2024-12-20",
+    "anios_con_archivo": [
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "focos_por_anio": {
+      "2012": 41,
+      "2013": 30,
+      "2014": 78,
+      "2015": 44,
+      "2016": 55,
+      "2017": 45,
+      "2018": 56,
+      "2019": 43,
+      "2020": 55,
+      "2021": 44,
+      "2022": 56,
+      "2023": 23,
+      "2024": 31
+    },
+    "focos_por_tipo": {
+      "0": 601
+    },
+    "versiones": [
+      "2"
+    ]
+  },
+  "hidrografia": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "osm/hidrografia.json",
+    "sha256_crudo": "b41f3669bac79d533bcc2f0b509650877300642a873d952c5101bf5d7fd9491b",
+    "elementos": 2279,
+    "fecha_datos": "2026-09-26T17:21:54Z",
+    "servidor_overpass": "https://overpass-api.de/api/interpreter",
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 2337,
+      "geometria_incompleta": 0
+    }
+  },
+  "portuaria_instalaciones": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "osm/portuaria.json",
+    "sha256_crudo": "8f6f209ea217d76708a4ba1740f8e37698f8bc69ca53bc9f384792bc6f9ccac0",
+    "elementos": 643,
+    "fecha_datos": "2026-09-26T17:24:01Z",
+    "servidor_overpass": "https://overpass-api.de/api/interpreter",
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 1067,
+      "geometria_incompleta": 0
+    }
+  },
+  "ferrocarril": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_transporte_ferroviario_AN010": "842ca3bb89a6c278c1256e9c595d94d75388877dc72467d9cb571c1fc3903e9a",
+      "puntos_de_transporte_ferroviario_AN070": "28294434773f3ef307af25f527f7a2c4490e7b4bb736e2ccae9ef58ede72da7f"
+    },
+    "elementos": 14,
+    "capas_wfs": {
+      "lineas_de_transporte_ferroviario_AN010": {
+        "en_la_caja": 12,
+        "en_el_partido": 6
+      },
+      "puntos_de_transporte_ferroviario_AN070": {
+        "en_la_caja": 20,
+        "en_el_partido": 8
+      }
+    },
+    "fecha_datos": null,
+    "por_tipo": {
+      "Vía desmantelada": 2,
+      "Vía activa": 3,
+      "Vía abandonada": 1,
+      "Estación abandonada": 8
+    }
+  },
+  "red_vial": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "vial_nacional": "c7e2b9987f811a33142cf7189799b7a9d9c89661842dc47996142a3aa3927e7a",
+      "vial_provincial": "d0ed2949f85e297416dfcec165747eb267a3be98b2cdc428b51ad08e2a7af597"
+    },
+    "elementos": 19,
+    "capas_wfs": {
+      "vial_nacional": {
+        "en_la_caja": 9,
+        "en_el_partido": 6
+      },
+      "vial_provincial": {
+        "en_la_caja": 45,
+        "en_el_partido": 13
+      }
+    },
+    "fecha_datos": null
+  },
+  "hidrografia_ign": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_aguas_continentales_perenne": "600b1a7d0087ab90678b6a5af2d6fd50f1b5a249d13fdc764d264509dcfe60eb",
+      "lineas_de_aguas_continentales_intermitentes": "843a0e1d87c6f457eb36665cb7f4ffbf290c0a7caf0373caf3ae285194692035",
+      "lineas_de_aguas_continentales_BH020": "167793ed1dc6dd5bbded9b68466724febf096ddc0da3038b6082ceeca0798a4d",
+      "lineas_de_aguas_continentales_BH030": "54fc6cc0afe9c8ee04e2c05df584afc43eab231c6b89a626ad31b2e9b091832b",
+      "areas_de_aguas_continentales_perenne": "feb21766695ed6edcea2150f86eef50a70a17c565924366b995e4895ee61b72d",
+      "areas_de_aguas_continentales_intermitente": "a2caf16c04842462a8ce68714722deb8abb1015486159c0c08194d729b97eee0",
+      "areas_de_aguas_continentales_BH020": "6fd7b7ac07bb9359531bac87733578d9b3b8fc07849014127faaca925c5cd9dc",
+      "areas_de_aguas_continentales_BH140": "025f4434b850c7acb8b66b607ea945dff3b254519948cdeee37a36d7e03002ae",
+      "areas_de_aguas_continentales_BH130": "76865864b8923e7596953e4b7c4170814157c0e7b5f46530a2d8ede33a518362"
+    },
+    "elementos": 138,
+    "capas_wfs": {
+      "lineas_de_aguas_continentales_perenne": {
+        "en_la_caja": 98,
+        "en_el_partido": 34
+      },
+      "lineas_de_aguas_continentales_intermitentes": {
+        "en_la_caja": 197,
+        "en_el_partido": 54
+      },
+      "lineas_de_aguas_continentales_BH020": {
+        "en_la_caja": 0,
+        "en_el_partido": 0
+      },
+      "lineas_de_aguas_continentales_BH030": {
+        "en_la_caja": 18,
+        "en_el_partido": 6
+      },
+      "areas_de_aguas_continentales_perenne": {
+        "en_la_caja": 117,
+        "en_el_partido": 43
+      },
+      "areas_de_aguas_continentales_intermitente": {
+        "en_la_caja": 0,
+        "en_el_partido": 0
+      },
+      "areas_de_aguas_continentales_BH020": {
+        "en_la_caja": 0,
+        "en_el_partido": 0
+      },
+      "areas_de_aguas_continentales_BH140": {
+        "en_la_caja": 1,
+        "en_el_partido": 1
+      },
+      "areas_de_aguas_continentales_BH130": {
+        "en_la_caja": 0,
+        "en_el_partido": 0
+      }
+    },
+    "fecha_datos": null
+  },
+  "curvas_nivel": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_geomorfologia_CA010": "ff7c8a508d96b6ddfb4c6f37fd5796762fadd841cee29e203ba39066f4daba62"
+    },
+    "elementos": 229,
+    "capas_wfs": {
+      "lineas_de_geomorfologia_CA010": {
+        "en_la_caja": 551,
+        "en_el_partido": 229
+      }
+    },
+    "fecha_datos": null
+  },
+  "localidades": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "localidad_bahra": "7ea09e5f6e6436e79a462dda8b8881ea2ad02c9e67c474796b60e6916d092e44"
+    },
+    "elementos": 6,
+    "capas_wfs": {
+      "localidad_bahra": {
+        "en_la_caja": 15,
+        "en_el_partido": 6
+      }
+    },
+    "fecha_datos": null
+  },
+  "planta_urbana": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "areas_de_asentamientos_y_edificios_020105": "2fc46d4eb2d61eca5c271314e588a784641e07aec737d57e585dddcf37ab5706"
+    },
+    "elementos": 7,
+    "capas_wfs": {
+      "areas_de_asentamientos_y_edificios_020105": {
+        "en_la_caja": 16,
+        "en_el_partido": 7
+      }
+    },
+    "fecha_datos": null
+  },
+  "vegetacion_hidrofila": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "vegetacion_hidrofila_ED020": "f22b24ae5e56ca2835adc8c47bb46497f708cc0e2b0260159c8f8552c5e05061"
+    },
+    "elementos": 40,
+    "capas_wfs": {
+      "vegetacion_hidrofila_ED020": {
+        "en_la_caja": 107,
+        "en_el_partido": 40
+      }
+    },
+    "fecha_datos": null
+  },
+  "puentes_vados": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "puntos_de_cruces_y_enlaces_AQ040": "be2be54a2fb7b6fff30e637d076923695207c4c6493bd02dd4b639c3be0636b7",
+      "puntos_de_cruces_y_enlaces_BH070": "04c3d37cd1cec174a7a9757c0cdf3130dcdd416ba543313e60564a912d6f7d86"
+    },
+    "elementos": 16,
+    "capas_wfs": {
+      "puntos_de_cruces_y_enlaces_AQ040": {
+        "en_la_caja": 37,
+        "en_el_partido": 14
+      },
+      "puntos_de_cruces_y_enlaces_BH070": {
+        "en_la_caja": 3,
+        "en_el_partido": 2
+      }
+    },
+    "fecha_datos": null
+  },
+  "forestaciones": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "vegetacion_arborea_060301": "bcc83b764520ef3a8b1f7cdc1077fb3ddebe391c9900b23046e1188a805ad6cd",
+      "vegetacion_arborea_EC015": "bf693d85ed37e20419456f27d79de241d940b674a4ad5b90cf72fa99b2bf73e3",
+      "plantacion_permanente_KB025": "c0a9a855f6ebba262de1eb3021e7af5d580720369e4fcc8b2d1311b350439d5b"
+    },
+    "elementos": 47,
+    "capas_wfs": {
+      "vegetacion_arborea_060301": {
+        "en_la_caja": 63,
+        "en_el_partido": 36
+      },
+      "vegetacion_arborea_EC015": {
+        "en_la_caja": 9,
+        "en_el_partido": 7
+      },
+      "plantacion_permanente_KB025": {
+        "en_la_caja": 4,
+        "en_el_partido": 4
+      }
+    },
+    "fecha_datos": null
+  },
+  "energia_ductos": {
+    "procesado": "2026-09-26T18:50:59+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_estructura_asociada_ducto_subterraneo": "6186a09a68201e052a0688807f38e8d36906365dbf2be66a9c6674515f1d9c0a",
+      "lineas_de_energia_AT030": "3d3cbdc83bb29542b8638be3ac3bce2b90e0dcc8024ca4c076d6a64ce3d3408f",
+      "puntos_de_energia_AD010": "3b15f93890872bfc8adc1155e04f15366a06006f459786db28dede5e8b36fa9d",
+      "puntos_de_energia_AD030": "7ba240b4b84504c8f6c031fd5a32d2cf302ca6f978d0952d6659c42675bd8b47"
+    },
+    "elementos": 11,
+    "capas_wfs": {
+      "lineas_de_estructura_asociada_ducto_subterraneo": {
+        "en_la_caja": 1,
+        "en_el_partido": 0
+      },
+      "lineas_de_energia_AT030": {
+        "en_la_caja": 9,
+        "en_el_partido": 7
+      },
+      "puntos_de_energia_AD010": {
+        "en_la_caja": 2,
+        "en_el_partido": 2
+      },
+      "puntos_de_energia_AD030": {
+        "en_la_caja": 3,
+        "en_el_partido": 2
+      }
+    },
+    "fecha_datos": null
+  },
+  "industria_residuos": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "areas_de_fabricacion_y_procesamiento_AC070": "90b5416af718bb1a770954fad4484019ab2bab59fc7cb3ce06267fece345fce0",
+      "puntos_de_fabricacion_y_procesamiento_AC000": "14e5d6a472095af1b3932767c8f3d196db4e117288bf25e5f937d9ecf5e6c83f",
+      "infraestructura_de_transporte_AQ170": "c5fcebd51b1b0775fd9abd14a21c34b67296f57fe5e7f3a163537bb468777d46",
+      "areas_de_gestion_de_residuos_AB000": "e5f88ed69830cbc5886de6b60e997bb7f1b8f4ee246c350f8988282c6c5dadf0",
+      "areas_de_fabricacion_y_procesamiento_AC507": "d9ca0d5c1562c832840a7f46c4138fc33b77c25a476be7848df55f2498b1494a",
+      "puntos_de_fabricacion_y_procesamiento_AC507": "57e0a8b2f3e8d905d258c9edb6ec2883a77e75da572073709a21826273b71031"
+    },
+    "elementos": 31,
+    "capas_wfs": {
+      "areas_de_fabricacion_y_procesamiento_AC070": {
+        "en_la_caja": 3,
+        "en_el_partido": 1
+      },
+      "puntos_de_fabricacion_y_procesamiento_AC000": {
+        "en_la_caja": 4,
+        "en_el_partido": 3
+      },
+      "infraestructura_de_transporte_AQ170": {
+        "en_la_caja": 37,
+        "en_el_partido": 22
+      },
+      "areas_de_gestion_de_residuos_AB000": {
+        "en_la_caja": 3,
+        "en_el_partido": 1
+      },
+      "areas_de_fabricacion_y_procesamiento_AC507": {
+        "en_la_caja": 3,
+        "en_el_partido": 2
+      },
+      "puntos_de_fabricacion_y_procesamiento_AC507": {
+        "en_la_caja": 3,
+        "en_el_partido": 2
+      }
+    },
+    "fecha_datos": null
+  },
+  "puerto_navegacion": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "puntos_de_puertos_y_muelles_BB005": "9d348e69de1e11dbf8fac613f6cdba9a6730a78ff40ed56b8f4b63fbc812972a",
+      "lineas_de_puertos_y_muelles_BB041": "b19c8b07d74ffadeca448027c127cb90c200f69905357ab5bd7de4cc2d29bcf9",
+      "puntos_de_puertos_y_muelles_BB041": "ecc2643e4f7120735bf4d6378aa770b1691e05eb27cbd693fb7cca39fb730d9e",
+      "ayuda_a_la_navegacion_BC050": "7ca4cbfb75f41dbc9488320f0808bb4676565fbb4986bd85985918c4c27a0abf",
+      "ayuda_a_la_navegacion_BC101": "3d43193578d0120e4905080cd5357534034117baebe4c9b55ede89bb5b268f4e",
+      "mareas_y_corrientes_BG020": "9333602d5fe177dea073e37fd4f6bfecdf4c265b1b6592ef5f68c068e72e9df1"
+    },
+    "elementos": 9,
+    "capas_wfs": {
+      "puntos_de_puertos_y_muelles_BB005": {
+        "en_la_caja": 1,
+        "en_el_partido": 1
+      },
+      "lineas_de_puertos_y_muelles_BB041": {
+        "en_la_caja": 2,
+        "en_el_partido": 2
+      },
+      "puntos_de_puertos_y_muelles_BB041": {
+        "en_la_caja": 2,
+        "en_el_partido": 2
+      },
+      "ayuda_a_la_navegacion_BC050": {
+        "en_la_caja": 1,
+        "en_el_partido": 1
+      },
+      "ayuda_a_la_navegacion_BC101": {
+        "en_la_caja": 2,
+        "en_el_partido": 2
+      },
+      "mareas_y_corrientes_BG020": {
+        "en_la_caja": 1,
+        "en_el_partido": 1
+      }
+    },
+    "fecha_datos": null
+  },
+  "educacion": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "puntos_de_ciencia_y_educacion_020601": "8e9df90081173a0f8a0ae82daa2a5ae90a8b8b3fb349438004c8e85ca1066dca",
+      "puntos_de_ciencia_y_educacion_020602": "8fcddc6fe85523e03beaa866fcbaf5bcb53e9efe91a2b72cfb1c6f8cc84ae861"
+    },
+    "elementos": 140,
+    "capas_wfs": {
+      "puntos_de_ciencia_y_educacion_020601": {
+        "en_la_caja": 224,
+        "en_el_partido": 137
+      },
+      "puntos_de_ciencia_y_educacion_020602": {
+        "en_la_caja": 3,
+        "en_el_partido": 3
+      }
+    },
+    "fecha_datos": null
+  },
+  "salud": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "salud_020801": "1fd68fe64de2dd0281276e43355a506a877fa1a45b9848baf5de6c5cbdb7cbe6"
+    },
+    "elementos": 22,
+    "capas_wfs": {
+      "salud_020801": {
+        "en_la_caja": 32,
+        "en_el_partido": 22
+      }
+    },
+    "fecha_datos": null
+  },
+  "energia": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "ign/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_estructura_asociada_ducto_subterraneo": "6186a09a68201e052a0688807f38e8d36906365dbf2be66a9c6674515f1d9c0a",
+      "lineas_de_energia_AT030": "3d3cbdc83bb29542b8638be3ac3bce2b90e0dcc8024ca4c076d6a64ce3d3408f",
+      "puntos_de_energia_AD010": "3b15f93890872bfc8adc1155e04f15366a06006f459786db28dede5e8b36fa9d",
+      "puntos_de_energia_AD030": "7ba240b4b84504c8f6c031fd5a32d2cf302ca6f978d0952d6659c42675bd8b47"
+    },
+    "elementos": 11,
+    "capas_wfs": {
+      "lineas_de_estructura_asociada_ducto_subterraneo": {
+        "en_la_caja": 1,
+        "en_el_partido": 0
+      },
+      "lineas_de_energia_AT030": {
+        "en_la_caja": 9,
+        "en_el_partido": 7
+      },
+      "puntos_de_energia_AD010": {
+        "en_la_caja": 2,
+        "en_el_partido": 2
+      },
+      "puntos_de_energia_AD030": {
+        "en_la_caja": 3,
+        "en_el_partido": 2
+      }
+    },
+    "fecha_datos": null
+  },
+  "media_tension": {
+    "procesado": "2026-09-28T05:39:36+00:00",
+    "archivo_crudo": "energia/-buenos-aires-alta-tensin-media-tensin-lneas.zip",
+    "sha256_crudo": "4674d971f0d3765867acdf1d90e3d4bcee700747689dc658c457fe4b5d4f6e9e",
+    "elementos": 5502,
+    "tramos_en_la_provincia": 225185,
+    "tramos_por_tension_kv": {
+      "13.2": 5500,
+      "33.0": 2
+    },
+    "por_tipo": {
+      "Aérea": 4236,
+      "Subterránea": 1266
+    },
+    "fecha_datos": null
+  },
+  "organismos": {
+    "procesado": "2026-10-05T03:26:21+00:00",
+    "archivo_crudo": "osm/respuesta.json",
+    "sha256_crudo": "c956e875550d03f759b1c9d06ca60069e2a141c527f46ceb2ae5e8dadb4e36a6",
+    "sha256_crudos_ign": {
+      "estructuras_operativas_y_defensivas_FA517": "9c05e15c4c740bea1b81a01d4f7a14064c31553c8a1f016457c9f204e824d57e",
+      "estructuras_operativas_y_defensivas_090102": "d053462a73c82cd7919d89cadac0b0967273b7f8166810a39e6ecd0c05dffecf"
+    },
+    "sha256_comisarias_pba": {
+      "comisarias-pba-2026.csv": "e1ca926e4ade907a5433c1025778103adea2d924ff060617d8dcc58375b79728",
+      "comisarias-mujer.csv": "6a9ef1b58b000ed50fdbb8da60967346b0b04904c9e7e862bb1b45fef8879a55"
+    },
+    "pba_sin_coordenadas": [
+      "Comisaría Necochea 1°"
+    ],
+    "elementos": 26,
+    "por_organismo": {
+      "Bomberos": 9,
+      "Centro Operativo de Monitoreo": 1,
+      "Cruz Roja": 2,
+      "Defensa Civil": 1,
+      "Guardaparques": 1,
+      "Guardavidas": 1,
+      "Policía": 9,
+      "Prefectura Naval": 1,
+      "Radioaficionados": 1
+    },
+    "por_fuente": {
+      "OpenStreetMap": 10,
+      "IGN": 6,
+      "Colaborador": 7,
+      "Provincia de Buenos Aires": 3
+    },
+    "de_partidos_vecinos": [
+      "Bomberos Voluntarios de Benito Juárez",
+      "Bomberos Voluntarios de San Cayetano",
+      "Cuartel de Bomberos Lobería",
+      "Destacamento Bomberos Voluntarios del Balneario de San Cayetano",
+      "Destacamento de Bomberos San Manuel"
+    ],
+    "caja_verificacion": [
+      -59.80751,
+      -38.74479,
+      -58.61945,
+      -37.61675
+    ],
+    "ambito_verificacion": "zona del partido y de los cuarteles vecinos",
+    "descartados_por_duplicados": 6,
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 2,
+      "geometria_incompleta": 0
+    },
+    "fecha_datos": "OpenStreetMap al 2026-09-26T23:42:00Z (UTC); IGN sin fecha informada."
+  },
+  "refugios": {
+    "procesado": "2026-10-05T03:26:22+00:00",
+    "archivo_crudo": "osm/refugios/",
+    "elementos": 2,
+    "por_tipo": {
+      "Personas en situación de calle": 1,
+      "Evacuación ante catástrofes": 1
+    },
+    "fecha_datos": "2026-07-30"
+  },
+  "torres_postes": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "osm/torres.json",
+    "sha256_crudo": "93d58602011c51bf62699afc60f32d270e31433c795e0f7336873655cb157c21",
+    "elementos": 1474,
+    "fecha_datos": "2026-09-27T22:23:36Z",
+    "servidor_overpass": "https://overpass-api.de/api/interpreter",
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 0,
+      "geometria_incompleta": 0
+    }
+  },
+  "barrios_populares": {
+    "procesado": "2026-09-28T05:39:36+00:00",
+    "archivo_crudo": "renabap/20231205_info_publica.geojson",
+    "sha256_crudo": "69e2f325dd042d0bde50b007a4a2cd7194f8d63a93f81c5845737c294643e27a",
+    "elementos": 9,
+    "barrios_en_el_pais": 6467,
+    "familias_aproximadas": 460,
+    "fecha_datos": "Corte del 05/12/2023, según el nombre del archivo publicado."
+  },
+  "cuenca_quequen": {
+    "procesado": "2026-09-28T05:39:34+00:00",
+    "archivo_crudo": "cuencas/cuencas-hdricas-cohife.zip",
+    "sha256_crudo": "17ba455b3403c4dd9a8788c582968b593be6c6ac0a190c72ac8699aa90220c0f",
+    "elementos": 1,
+    "area_km2_aproximada": 9788,
+    "partidos_porcentaje_aproximado": {
+      "Benito Juárez": 39.5,
+      "Necochea": 23.9,
+      "Lobería": 22.0,
+      "Adolfo Gonzales Chaves": 5.9,
+      "Tandil": 4.7,
+      "San Cayetano": 2.8,
+      "Azul": 0.9
+    },
+    "caja_verificacion": [
+      -60.260565472999986,
+      -38.58268104199993,
+      -58.57978685099994,
+      -37.31725955099995
+    ],
+    "fecha_datos": null
+  },
+  "red_hidrica_cuenca": {
+    "procesado": "2026-09-28T05:39:34+00:00",
+    "archivo_crudo": "ign_cuenca/*.geojson",
+    "sha256_crudos": {
+      "lineas_de_aguas_continentales_perenne": "0941e60cbae91c3fcc27bf69534b52c77b5b6243dce2dec434d52e17ba71f645",
+      "lineas_de_aguas_continentales_intermitentes": "520d485b42f4a876cc7daf400d6cd43b1dc2b0239fd4f7c2d4e40cd42337b123",
+      "lineas_de_aguas_continentales_BH030": "0dfed9e8246d0f8ee62e98ad086615011ae41ecc549e484c9c8b321fbd13c5ba"
+    },
+    "elementos": 329,
+    "capas_wfs": {
+      "lineas_de_aguas_continentales_perenne": {
+        "en_la_caja": 186,
+        "en_la_cuenca": 91
+      },
+      "lineas_de_aguas_continentales_intermitentes": {
+        "en_la_caja": 392,
+        "en_la_cuenca": 192
+      },
+      "lineas_de_aguas_continentales_BH030": {
+        "en_la_caja": 48,
+        "en_la_cuenca": 46
+      }
+    },
+    "por_tipo": {
+      "Corriente de agua perenne": 91,
+      "Corriente de agua intermitente": 192,
+      "Acequia, zanja o zanjón": 46
+    },
+    "caja_verificacion": [
+      -60.260565472999986,
+      -38.58268104199993,
+      -58.57978685099994,
+      -37.31725955099995
+    ],
+    "fecha_datos": null
+  },
+  "postes_via_publica": {
+    "procesado": "2026-09-28T05:39:32+00:00",
+    "archivo_crudo": "osm/torres.json",
+    "sha256_crudo": "93d58602011c51bf62699afc60f32d270e31433c795e0f7336873655cb157c21",
+    "elementos": 1,
+    "por_tipo": {
+      "Poste eléctrico de baja tensión o sin tensión informada": 1
+    },
+    "fecha_datos": "2026-09-27T22:23:36Z",
+    "servidor_overpass": "https://overpass-api.de/api/interpreter",
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 0,
+      "geometria_incompleta": 0
+    }
+  },
+  "antenas": {
+    "procesado": "2026-10-21T13:28:01+00:00",
+    "archivo_crudo": "osm/antenas.json",
+    "sha256_crudo": "e197b69be007f5435bded9c44e8d91da0294042c558e736f8848f6589a13de1b",
+    "elementos": 23,
+    "por_tipo": {
+      "Radio y televisión": 9,
+      "Telefonía móvil": 12,
+      "Usos múltiples": 2
+    },
+    "fecha_datos": "2026-10-21T13:24:36Z",
+    "servidor_overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "descartes_de_la_consulta": {
+      "excluidos": 0,
+      "fuera_del_partido": 0,
+      "geometria_incompleta": 0
+    }
+  },
+  "inventario_local": {
+    "procesado": "2026-11-29T15:50:50+00:00",
+    "archivo_crudo": "datos/crudos/inventario/kobo_2026-11-29.csv, datos/inventario/registros_proyecto.csv",
+    "sha256_crudo": {
+      "kobo_2026-11-29.csv": "871b6cec93f5a54b929e6ed519cc7ac3f4609cd5fab179e6cb6691ad676f8b5e",
+      "registros_proyecto.csv": "c73223825d322cc2ccc3bc33c9ae6761afe58e346728d42e3d47058df4024052"
+    },
+    "elementos": 42,
+    "registros": 61,
+    "fecha_datos": "Registros aprobados al 2026-11-29; eventos entre 1980-04-29 y 2026-09-21"
+  },
+  "envases_fitosanitarios": {
+    "procesado": "2026-09-28T05:39:36+00:00",
+    "archivo_crudo": "envases/centros-almacenamiento-transitorio-envases-fitosanitarios.csv",
+    "sha256_crudo": "ffea33162663a730df9896db1601da8efe53a5be9923b6cbbedc41cb7fa709e6",
+    "elementos": 2,
+    "centros_en_el_pais": 25,
+    "sin_coordenadas": 0,
+    "fecha_datos": "Recurso actualizado por última vez el 11/09/2019, según datos.gob.ar."
+  },
+  "sustancias_peligrosas": {
+    "procesado": "2026-10-05T04:10:15+00:00",
+    "archivo_crudo": "sustancias/",
+    "sha256_crudo": {
+      "res1102-padronoperadores-publico.xls.zip": "830b0b8b16949aa33cb29998d5b98c3f76a8786f262c1c27ef10d6fb81faa12b",
+      "distribuidoras-de-glp.csv": "f9cbe0921e8839a1cbc49f7b15f40ede7dc48e564620d589c42d213c9abf120f",
+      "plantas-productoras-y-refinadoras-de-aceite-vegetal.csv": "c1bfe94c10e61d513fe94ee89d56d1972bd6713e5483f4fb006367b418aba522"
+    },
+    "elementos": 42,
+    "registros": 47,
+    "por_tipo": {
+      "Depósitos de combustible": 16,
+      "Terminales de fertilizantes": 1,
+      "Gas envasado (GLP)": 4,
+      "Plantas aceiteras": 2,
+      "Estaciones de servicio": 19
+    },
+    "fleteros_descartados": 4,
+    "sin_aprobar": [],
+    "sin_ubicar": [
+      "padron_1102: EX-2019-56784480-APN-DGDOMEN#MHA (Quequén no tiene direcciones cargadas en OpenStreetMap: con calle y número solos no se puede ubicar la cuadra. Un colaborador no pudo confirmarla (28/09/2026); después buscó la dirección y no encontró ningún establecimiento (28/09/2026): queda pendiente.)",
+      "padron_1102: EX-2018-37889574-APN-DGDO#MEN (No corresponde al partido, según un colaborador (28/09/2026); el empalme de la Ruta 228 con la Ruta 75 que carga OpenStreetMap también queda fuera del límite.)",
+      "padron_1102: EX-2018-56076406-APN-DGDOMEN#MHA (Quequén no tiene direcciones cargadas en OpenStreetMap: con calle y número solos no se puede ubicar la cuadra. Un colaborador no pudo confirmarla (28/09/2026); después buscó la dirección y no encontró ningún establecimiento (28/09/2026): queda pendiente.)",
+      "padron_1102: EXP-S01:0036224/2006 (Descartada: según un colaborador (28/09/2026), que lo verificó en la guía de rutas 2026, no hay GNC en Energía ni en San Cayetano; la boca más cercana sobre la Ruta 228 queda fuera del partido. La inscripción no corresponde a un establecimiento del partido.)",
+      "padron_1102: EX-2017-18143298-APN-DDYME#MEM (La dirección (Calle 114 N° 715) no existe, según un colaborador (28/09/2026).)",
+      "padron_1102: EXP-S01:0066443/2006 (No corresponde al partido, según un colaborador (28/09/2026): la dirección (Av. Mitre 587 y Barragán) no es de Necochea.)"
+    ],
+    "nuevos_en_los_listados": [],
+    "fuera_del_partido": [],
+    "fecha_datos": "Padrón de combustibles actualizado al: 28/09/2026 02:59:39; distribuidoras de GLP y plantas aceiteras según la fecha de cada recurso en Datos Argentina."
+  },
+  "red_asistencia": {
+    "procesado": "2026-10-05T03:26:22+00:00",
+    "archivo_crudo": "datos/asistencia.json",
+    "elementos": 9,
+    "por_tipo": {
+      "Personas en situación de calle": 2,
+      "Organización de ayuda social": 1,
+      "Comedor": 2,
+      "Cáritas": 4
+    },
+    "fecha_datos": "Puntos aportados por colaboradores; ver la fecha en cada punto."
+  },
+  "conectividad_localidades": {
+    "procesado": "2026-10-01T01:21:20+00:00",
+    "archivo_crudo": "enacom/internet_accesos_tecnologias_localidades.csv",
+    "sha256_crudo": "197d9bd02c19bb77cd9d54c91b4b9de6976725d531d8e87f899b03636dcca1eb",
+    "elementos": 7,
+    "por_tipo": {
+      "Con fibra óptica": 1,
+      "Sin fibra o con fibra mínima": 4,
+      "Solo satelital": 2
+    },
+    "accesos_sin_localidad": {
+      "SATELITAL": 237,
+      "WIRELESS": 16
+    },
+    "fecha_datos": "ENACOM no informa el período en el archivo; descargado a mano el 01/10/2026."
+  },
+  "gasoductos": {
+    "procesado": "2026-10-01T03:27:38+00:00",
+    "archivo_crudo": "gas/gasoductos-de-distribucin.csv",
+    "sha256_crudo": "c4209c42c1e3b1e65f23d936caf9af1ae290ee2d5e11242d918119cc51567599",
+    "elementos": 5,
+    "gasoductos_en_el_pais": 18635,
+    "sin_geometria": 1,
+    "fecha_datos": null
+  },
+  "poblacion_radios": {
+    "procesado": "2026-10-01T03:30:39+00:00",
+    "archivo_crudo": "censo/radios_2022_conDatos_1habHa.gpkg",
+    "sha256_crudo": "124e6e1e6ed28012c656d75987f2010fd6c37044b44b40084aeb3afe72bceb1e",
+    "elementos": 162,
+    "radios_en_el_pais": 53879,
+    "poblacion_en_los_radios": 98127,
+    "por_tipo": {
+      "20 a 40 hab/ha": 43,
+      "40 a 80 hab/ha": 58,
+      "80 a 150 hab/ha": 10,
+      "1 a 20 hab/ha": 50,
+      "150 a 300 hab/ha": 1
+    },
+    "fecha_datos": "Censo Nacional de Población, Hogares y Viviendas, 18/05/2022 (INDEC)."
+  },
+  "vulnerabilidad_radios": {
+    "procesado": "2026-10-01T03:34:19+00:00",
+    "archivos_crudos": {
+      "hogares": "censo/Indicadores_de_hogares__2022.zip",
+      "personas": "censo/Indicadores_de_personas__2022.zip",
+      "radios": "censo/radios-censales-2022-geojson.zip"
+    },
+    "sha256_crudo": "e08da3a227ea5379ce291f4197688101e0e726776c3f4be5d5a79fb59bcfc7d8",
+    "elementos": 229,
+    "por_tipo": {
+      "Menos de 2,5 %": 96,
+      "5 a 10 %": 32,
+      "2,5 a 5 %": 48,
+      "10 % o más": 8,
+      "Menos de 20 hogares": 45
+    },
+    "hogares": 39406,
+    "poblacion": 101483,
+    "fecha_datos": "Censo Nacional de Población, Hogares y Viviendas, 18/05/2022 (INDEC)."
+  },
+  "servicios_playa": {
+    "procesado": "2026-10-05T02:57:38+00:00",
+    "archivo_crudo": "municipio/info_zona_playa.kml",
+    "sha256_kml": "6f1c58a45c0915ae8f3026fd5c4e1acf21cfcfd9ca01a50f25bee75905656a1b",
+    "elementos": 42,
+    "por_tipo": {
+      "Posta sanitaria": 3,
+      "Posta de seguridad": 1,
+      "Prefectura Naval (puesto de verano)": 1,
+      "Guardavidas": 37
+    },
+    "no_publicados": [],
+    "pendientes": [
+      "Guardavidas Puesto 61"
+    ],
+    "fecha_datos": "Mapa municipal de 2023; vigencia según la nota municipal de la segunda etapa de la temporada 2026-2027 (26/11/2026); OpenStreetMap al 2026-08-04 (UTC)."
+  },
+  "portuaria_zonificacion": {
+    "procesado": "2026-10-05T03:02:46+00:00",
+    "archivo_crudo": "municipio/ZONIFICACIONWEB_2.js",
+    "sha256_crudo": "333d82bf1c4587f9303e4fc085b4c4d71df6a9e62d961963a7fea056135389d8",
+    "elementos": 148,
+    "por_tipo": {
+      "Rural": 1,
+      "Complementaria, semiurbanizada y de reserva": 21,
+      "Comercial y administrativa": 25,
+      "Equipamiento y usos específicos": 30,
+      "Residencial": 46,
+      "Sujeta a estudio": 1,
+      "Verde, playa y frente marítimo": 11,
+      "Industrial y portuaria": 13
+    },
+    "zonas_sin_categoria": []
+  },
+  "agua_pozos_bombeo": {
+    "procesado": "2026-10-05T03:02:46+00:00",
+    "archivo_crudo": "municipio/pozos_obras_sanitarias.kml",
+    "sha256_crudo": "d7707030e16b5d5b6f672ef9b8e3f1b50dd5f088e7edb1f73fb0765862585d39",
+    "elementos": 59,
+    "por_tipo": {
+      "Pozos de explotación de agua": 48,
+      "Cámaras de bombeo": 11
+    },
+    "fecha_datos": "Mapa de Obras Sanitarias (Google My Maps del municipio); fechas de actualización de los puntos entre el 27/12/2021 y 28/12/2021."
+  },
+  "inundaciones_peligrosidad": {
+    "procesado": "2026-10-07T16:47:07+00:00",
+    "archivo_crudo": "gsw/",
+    "sha256_crudo": {
+      "occurrence_60W_30S_v1_5_2024.tif": "dc2914708df1ec27fc5db1bae11124149e79bd7c5c7028e461432815b4f5cdb5",
+      "recurrence_60W_30S_v1_5_2024.tif": "c208ab195c7287d8883d1f5234f38c744a241cf4c3c9ea6ef344ce5c48442c92"
+    },
+    "elementos": 141565,
+    "por_tipo": {
+      "Mínima": 3716,
+      "Media": 5021,
+      "Alta": 1999,
+      "Agua permanente": 2004
+    },
+    "png_bytes": 109329,
+    "fecha_datos": "Global Surface Water 1.5 del JRC: imágenes Landsat de 1984 a 2024 (publicado el 01/07/2026)."
+  },
+  "circulacion_costera": {
+    "procesado": "2026-12-15T16:30:00+00:00",
+    "archivo_crudo": "exportación KML del mapa municipal, leída el 15/12/2026 en el navegador de Sebastián (el entorno no llega a google.com)",
+    "elementos": 20,
+    "por_tipo": {
+      "Hacia el oeste": 4,
+      "Hacia el este": 3,
+      "Hacia el norte": 11,
+      "Hacia el sur": 2
+    },
+    "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026."
+  },
+  "bajadas_4x4": {
+    "procesado": "2026-12-15T16:30:00+00:00",
+    "archivo_crudo": "exportación KML del mapa municipal, leída el 15/12/2026 en el navegador de Sebastián (el entorno no llega a google.com)",
+    "elementos": 8,
+    "por_tipo": {
+      "Zona vehicular": 2,
+      "Bajada y subida": 4,
+      "Bajada": 1,
+      "Subida": 1
+    },
+    "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026."
+  },
+  "snic_necochea": {
+    "procesado": "2026-12-18T17:41:39+00:00",
+    "archivo_crudo": "snic/snic-departamentos-anual.csv",
+    "sha256_crudo": "efa426a8a466803b44ee7dd755cd11c8ba728806a8feb159e36bbd1d14f3ca4c",
+    "filas_partido": 1062,
+    "anios": 26,
+    "desde": "2000",
+    "hasta": "2025"
+  },
+  "sat_muertes_viales": {
+    "procesado": "2026-12-18T17:41:39+00:00",
+    "archivo_crudo": "snic/SAT-MV-BU.csv",
+    "sha256_crudo": "331c5666e0cb7bbe4cee4b6470d36509fd9135b5091d859f7ea8fd155884ff6c",
+    "hechos_unicos": 61,
+    "con_coordenadas": 41,
+    "sin_coordenadas": 20,
+    "desde": 2017,
+    "hasta": 2025
+  }
+}

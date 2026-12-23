@@ -1,0 +1,122 @@
+{
+  "https://datosgobar.github.io/georef-ar-api/terms/": {
+    "leido": "2026-09-26T18:30:33+00:00",
+    "frase": "se disponibilizan bajo la licencia Creative Commons Attribution 4.0",
+    "encontrada": true,
+    "fragmento": "ETL ETL Inicio Datos Instalación y Ejecución Condiciones de uso ¶ Legales ¶ Los datos del Servicio de Normalización de Datos Geográficos de Argentina se disponibilizan bajo la licencia Creative Commons Attribution 4.0 y pueden ser usados para cualquier fin, incluyendo fines comerciales. Técnicas ¶ La API del servicio de normalización se encuentra en estado alpha de desarrollo y las cuotas de uso abierto sin autenticación no están definidas. A medida que el servic"
+  },
+  "https://www.openstreetmap.org/copyright": {
+    "leido": "2026-10-07T16:49:43+00:00",
+    "frase": "Open Data Commons Open Database License",
+    "encontrada": true,
+    "fragmento": "ty . Support the project by joining the OSM Foundation and making a donation . OpenStreetMap licensing OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result on"
+  },
+  "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy": {
+    "leido": "2026-10-07T16:48:12+00:00",
+    "frase": "data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)",
+    "encontrada": true,
+    "fragmento": "as such and the use of that data shall be in accordance with the designated license. Unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0). While there are no restrictions on the use of these data, data users are very strongly urged to cite the data used in their work products. NASA occasionally uses copyrighted material by permission on its website. NASA's use does not convey any righ"
+  },
+  "https://www.ign.gob.ar/descargas/tyc1.html": {
+    "leido": "2026-10-07T16:49:34+00:00",
+    "frase": "Los datos descargados deben compartirse de manera libre y gratuita",
+    "encontrada": true,
+    "fragmento": "lización o reutilización. 4. En el caso de que se generen productos derivados, deberá además mencionarse la fecha de los datos originales del IGN. 5. Los datos descargados deben compartirse de manera libre y gratuita. 6. Se permite su uso comercial únicamente en el caso de obras derivadas en que la información sea utilizada como insumo para generar un nuevo producto. La reutilización puede incluir la copia, difusión, modificación, adaptación, extracción, reorden"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=redes-de-distribucion-electrica-del-consejo-federal": {
+    "leido": "2026-10-05T03:03:46+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "rio/temas-datos-gob-ar/SuperTheme/ENER\"], \"dataset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"884d79ee-4135-5177-b286-3e756838f4b0\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"\", \"maintainer_email\": \"\", \"metadata_created\": \"2026-08-03T17:23:13.234207\", \"metadata_modified\": \"2026-08-03T17:23:13.234211\", \"name\": \"redes-de-distribucion-electrica-del-consejo-federal\", \"notes\": \"Re"
+  },
+  "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias": {
+    "leido": "2026-10-07T16:49:36+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "8a-4444-bbbe-5dc39479aa4a\", \"datastore_active\": true, \"id\": \"8d31bb16-3489-4ede-9e63-072f7f17383d\", \"size\": 54713, \"icon_url\": \"\", \"state\": \"active\", \"license_id\": \"CC-BY-4.0\", \"accessURL\": \"\", \"hash\": \"\", \"description\": \"Comisar\\u00edas georreferenciadas que contienen los campos: municipio, dependencia, tel\\u00e9fono, direcci\\u00f3n, latitud y longitud. \\r\\nActualizaci\\u00f3n: junio 2026. \", \"format\": \"CSV\", \"fileName\":"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=registro-nacional-de-barrios-populares": {
+    "leido": "2026-10-07T16:49:32+00:00",
+    "frase": "\"license_title\": \"Creative Commons Attribution\"",
+    "encontrada": true,
+    "fragmento": "aset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"d2b68df4-cfc0-5101-acdd-a557bd83d295\", \"isopen\": false, \"license_id\": \"Creative Commons Attribution\", \"license_title\": \"Creative Commons Attribution\", \"maintainer\": null, \"maintainer_email\": null, \"metadata_created\": \"2026-08-03T17:27:20.486611\", \"metadata_modified\": \"2026-08-03T17:27:20.486616\", \"name\": \"registro-nacional-de-barrios-populares\", \"notes\": \"Mapa de los barrios populares de Argentin"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=cuencas-hidricas-cohife": {
+    "leido": "2026-10-05T03:03:30+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "rio/temas-datos-gob-ar/SuperTheme/ENER\"], \"dataset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"fda5b04e-22ba-51b9-aea4-fcb7cc0f36f0\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"\", \"maintainer_email\": \"\", \"metadata_created\": \"2026-08-03T17:21:55.775376\", \"metadata_modified\": \"2026-08-03T17:21:55.775379\", \"name\": \"cuencas-hidricas-cohife\", \"notes\": \"Cuencas h\\u00eddricas de la Re"
+  },
+  "https://opendatacommons.org/licenses/odbl/1-0/": {
+    "leido": "2026-10-07T16:49:15+00:00",
+    "frase": "Open Data Commons Open Database License",
+    "encontrada": true,
+    "fragmento": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data Contents Legal tools for Open Data Open Data Commons Open Database License (ODbL) v1.0 Disclaimer Open Data Commons is not a law firm and does not provide legal services of any kind. Open Da"
+  },
+  "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias-de-la-mujer": {
+    "leido": "2026-10-07T16:49:38+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "bf-4bee-9e70-346edbb8236c\", \"datastore_active\": true, \"id\": \"03f20b6c-e645-4c08-ba3b-4f0e9b555a65\", \"size\": 32483, \"icon_url\": \"\", \"state\": \"active\", \"license_id\": \"CC-BY-4.0\", \"accessURL\": \"\", \"hash\": \"\", \"description\": \"Comisar\\u00edas de la mujer georreferenciadas. Contiene los campos: municipio, localidad, coordinaci\\u00f3n, direcci\\u00f3n, tel\\u00e9fono, latitud y longitud.\\r\\nActualizaci\\u00f3n: junio 2026. \", \"form"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=centros-de-almacenamiento-transitorio-de-envases-de-productos-fitosanitarios": {
+    "leido": "2026-10-07T16:48:27+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "rio/temas-datos-gob-ar/SuperTheme/ENVI\"], \"dataset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"2ee21b8b-08fc-5ba4-9ec5-5b169eca80a6\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"Direcci\\u00f3n de Producciones Sostenibles\", \"maintainer_email\": \"produccionessostenibles@magyp.gob.ar\", \"metadata_created\": \"2026-08-03T15:54:00.351530\", \"metadata_modified\": \"2026-08-03T15:54:00.351534"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=registro-de-operadores-autorizados-para-la-venta-de-combustibles-liquidos": {
+    "leido": "2026-10-07T16:48:35+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "rio/temas-datos-gob-ar/SuperTheme/ENER\"], \"dataset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"6ad4aae2-e44b-563d-af2f-d2594d9cc0dd\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"Secretar\\u00eda de Energ\\u00eda. Subsecretar\\u00eda de Hidrocarburos.\", \"maintainer_email\": \"\", \"metadata_created\": \"2026-08-03T17:21:51.890784\", \"metadata_modified\": \"2026-08-03T17:21:51.890788\", \"name\""
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=operadores_glp": {
+    "leido": "2026-10-05T03:03:49+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "nfra.datos.gob.ar/vocabulario/temas-datos-gob-ar/hidrocarburos-combustibles-fosiles\"], \"id\": \"5ba9aa59-2bb6-57b0-b251-7822d67236cd\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"Secretar\\u00eda de Energ\\u00eda. Subsecretar\\u00eda de Eficiencia e Informaci\\u00f3n Energ\\u00e9tica. Direcci\\u00f3n Nacional de Escenarios y Evaluaci\\u00f3n de Proyectos. Direcci\\u00f3n de Informaci\\u00"
+  },
+  "https://datos.gob.ar/api/3/action/package_show?id=plantas-productoras-y-refinadoras-de-aceite-vegetal": {
+    "leido": "2026-10-07T16:48:45+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "rio/temas-datos-gob-ar/SuperTheme/ENER\"], \"dataset_theme\": [\"Tema espec\\u00edfico 1\"], \"id\": \"2984023a-9883-5ad9-bb29-af7e59f880d4\", \"isopen\": false, \"license_id\": \"CC-BY-4.0\", \"license_title\": \"CC-BY-4.0\", \"maintainer\": \"Secretar\\u00eda de Energ\\u00eda. Subsecretar\\u00eda de Eficiencia e Informaci\\u00f3n Energ\\u00e9tica. Direcci\\u00f3n Nacional de Escenarios y Evaluaci\\u00f3n de proyectos. Direcci\\u00f3n Nacional de Info"
+  },
+  "http://datos.energia.gob.ar/api/3/action/package_show?id=transporte-hidrocarburos-ductos-troncales-gasoductos": {
+    "leido": "2026-10-07T16:48:16+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "09icontransporte.svg\", \"title\": \"Transporte de Hidrocarburos\", \"id\": \"af3b18fa-a212-4614-a044-19f1eadb27f7\", \"name\": \"transporte-de-hidrocarburos\"}], \"license_id\": \"CC-BY-4.0\", \"relationships_as_subject\": [], \"organization\": {\"description\": \"\", \"created\": \"2017-04-10T08:54:23.453997\", \"title\": \"Subsecretar\\u00eda de Eficiencia e Informaci\\u00f3n Energ\\u00e9tica\", \"name\": \"secretaria-de-planeamiento-energetico-estrategico\""
+  },
+  "https://ri.conicet.gov.ar/handle/11336/284095": {
+    "leido": "2026-10-07T16:48:56+00:00",
+    "frase": "Creative Commons Attribution 2.5",
+    "encontrada": true,
+    "fragmento": "ormato de citación y aplique estas normas de reutilización. Excepto donde se diga explícitamente, este item se publica bajo la siguiente descripción: Creative Commons Attribution 2.5 Unported (CC BY 2.5) Compartir Archivos del conjunto de datos Archivo Notas de uso Tamaño radios_2022_conDatos_1habHa.gpkg Conjunto de datos Más 41.63Mb Descarga estilo_de_representacion_densidad_de_poblacion_por_radios.sld Estilo de representación"
+  },
+  "https://ri.conicet.gov.ar/handle/11336/277944": {
+    "leido": "2026-10-07T16:49:21+00:00",
+    "frase": "Creative Commons Attribution 2.5",
+    "encontrada": true,
+    "fragmento": "ormato de citación y aplique estas normas de reutilización. Excepto donde se diga explícitamente, este item se publica bajo la siguiente descripción: Creative Commons Attribution 2.5 Unported (CC BY 2.5) Compartir Archivos del conjunto de datos Archivo Notas de uso Tamaño Indicadores_de_personas__2022.zip Niveles de radio, departamento y jurisdicción. Formatos csv y SPSS. Más 14.77Mb Descarga Indicadores_de_hogares__2022.zip Niv"
+  },
+  "https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=radios-censales": {
+    "leido": "2026-10-07T16:49:23+00:00",
+    "frase": "\"license_id\": \"CC-BY-4.0\"",
+    "encontrada": true,
+    "fragmento": "4076-acd4-511db0e9bffb\", \"datastore_active\": true, \"id\": \"b08fd634-a011-42db-b3c5-3788ce57e234\", \"size\": 25010099, \"icon_url\": \"\", \"state\": \"active\", \"license_id\": \"CC-BY-4.0\", \"accessURL\": \"\", \"hash\": \"\", \"description\": \"Representa la ubicaci\\u00f3n de las unidades geogr\\u00e1ficas empleadas en el censo, acompa\\u00f1adas con su c\\u00f3digo, nombre e informaci\\u00f3n estad\\u00edstica b\\u00e1sica.\", \"format\": \"CSV\", \"fileN"
+  },
+  "https://necochea.gov.ar/transparencia/": {
+    "leido": "2026-10-07T16:49:42+00:00",
+    "frase": "facilitar su circulación y redistribución",
+    "encontrada": true,
+    "fragmento": "establece que la información en poder del Estado debe ser accesible para todas las personas y estar disponible en formatos electrónicos abiertos para facilitar su circulación y redistribución. Presupuesto Situación Económica Financiera Ord. Fiscal Impositiva Presupuesto Archivos correspondientes al «Presupuesto de Gastos y Cálculos de Recursos de la Municipalidad de Necochea» por periodo anual. Búsqueda * por lo menos ingrese tres (3) ca"
+  },
+  "https://global-surface-water.appspot.com/download": {
+    "leido": "2026-10-07T16:48:00+00:00",
+    "frase": "provided free of charge, without restriction of use",
+    "encontrada": true,
+    "fragmento": "S The new dataset 1984-2024 is available to download Last updated: 26-08-2026 License All data here is produced under the Copernicus Programme and is provided free of charge, without restriction of use. For the full license information see the Copernicus Regulation . Publications, models and data products that make use of these datasets must include proper acknowledgement, including citing datasets and the journal article as in the following citat"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de servicios de playa · Necochea</title>
+  <meta name="description" content="Mapa de servicios de playa de Necochea y Quequén, temporada 2026-2027: puestos de guardavidas, salud, organismos de respuesta y forestaciones, con el viento medido en el Puerto Quequén.">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-mapa="playa" class="modo-playa">
+  <header class="cabecera">
+    <h1><a href="./" title="Ir al inicio: Observatorio Necochea"><span class="titulo-largo">Mapa de servicios de playa · Necochea</span><span class="titulo-medio">Servicios de playa · Necochea</span><span class="titulo-corto">Playa Necochea</span></a></h1>
+    <a class="obra-cabecera" href="metodologia.html#colectivo" title="Sitio en construcción: es un proyecto colectivo y abierto">
+      <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><defs><pattern id="rayas-mini" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#2b2b2b"/><rect x="2" width="2" height="4" fill="#f2b705"/></pattern></defs><rect x="3" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="13" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="1" y="5" width="16" height="4.5" rx="0.8" fill="url(#rayas-mini)" stroke="#2b2b2b" stroke-width="0.6"/><path d="M20 6 L23.5 19 H16.5 Z" fill="#e8590c"/><path d="M19 10.5 H21 L21.7 13.2 H18.3 Z" fill="#fff"/></svg>
+      <span class="obra-texto">En construcción</span>
+    </a>
+    <button id="boton-capas" type="button" aria-controls="panel" aria-expanded="false">Capas</button>
+    <nav>
+      <a class="ir-inicio" href="./">Inicio</a>
+      <a href="playa.html" aria-current="page">Playa</a>
+      <a href="metodologia.html#playa">Metodología</a>
+    </nav>
+  </header>
+
+  <div class="app">
+    <aside id="panel" class="panel" aria-label="Capas del mapa de playa">
+      <div class="en-construccion" role="note">
+        <svg class="dibujo-obra" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <defs><pattern id="rayas-obra" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#2b2b2b"/><rect x="4" width="4" height="8" fill="#f2b705"/></pattern></defs>
+          <rect x="8" y="14" width="3" height="32" fill="#6b6b6b"/><rect x="37" y="14" width="3" height="32" fill="#6b6b6b"/>
+          <rect x="3" y="12" width="42" height="9" rx="1.5" fill="url(#rayas-obra)" stroke="#2b2b2b"/>
+          <rect x="3" y="27" width="42" height="7" rx="1.5" fill="url(#rayas-obra)" stroke="#2b2b2b"/>
+          <circle cx="24" cy="7" r="3.5" fill="#f2b705" stroke="#2b2b2b"/>
+          <path d="M53 14 L61 44 H45 Z" fill="#e8590c"/><path d="M50.3 24 H55.7 L57.1 29.5 H48.9 Z" fill="#fff"/>
+          <rect x="43" y="43" width="20" height="3" rx="1" fill="#c2410c"/>
+        </svg>
+        <p><strong>Sitio en construcción.</strong></p>
+      </div>
+      <div class="aviso aviso-playa">
+        <!-- Íconos de Lucide (lucide-static 1.59.0, licencia ISC: vendor/lucide/LICENSE): phone, message-circle y siren. -->
+        <p class="ap-titulo"><strong>Ante una emergencia en la playa,</strong> avisá al guardavidas más cercano o comunicate con:</p>
+        <ul class="ap-numeros">
+          <li><a href="tel:147"><svg class="ap-icono" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span><b>147</b> Atención Vecinal (SUAV) del Municipio</span></a></li>
+          <li><a href="https://wa.me/5493764500055" target="_blank" rel="noopener"><svg class="ap-icono" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span><b>Necochea Boty</b> el 147 por WhatsApp</span></a></li>
+          <li><a href="tel:911"><svg class="ap-icono" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg><span><b>911</b> Policía, bomberos y Provincia</span></a></li>
+        </ul>
+        <p class="ap-otros"><a href="https://www.argentina.gob.ar/tema/emergencias" target="_blank" rel="noopener">Otros números de emergencia</a></p>
+      </div>
+      <p class="aviso">Puestos de guardavidas, salud, organismos de respuesta y forestaciones de Necochea y Quequén, temporada 2026-2027. Solo muestra lo que tiene una fuente de esta temporada. No es un mapa oficial: los horarios y los puestos pueden cambiar. En la <a href="metodologia.html#playa">metodología</a> está de dónde sale cada dato.</p>
+      <div id="lista-capas"><p>Cargando capas…</p></div>
+      <div class="pie-panel">
+        Mapa de fondo: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (ODbL). El mapa de fondo necesita conexión.
+        Proyecto colectivo y abierto. Lo empezó Juan Sebastián Bértole, estudiante del <a href="https://iuv.edu.ar/index.html" rel="noopener">Instituto Universitario Vucetich</a>. Código bajo licencia MIT; cada capa conserva la licencia de su fuente.
+        <a href="https://github.com/Observatorio-Necochea/mapa">Repositorio</a>.
+      </div>
+    </aside>
+    <main id="mapa" aria-label="Mapa"></main>
+        <div class="aviso-flotante">
+      <!-- Viento del anemómetro del Puerto Quequén (pedido de Sebastián, 19/12/2026). Reemplaza por ahora al cartel "Pronóstico de playa" (js/pronostico_playa.js y datos/pronostico_playa.json siguen en el repositorio). -->
+      <section id="viento-playa" class="aviso viento-playa" aria-label="Viento en la playa" aria-live="polite" hidden></section>
+      <!-- Aviso del Operativo de Sol a Sol en funcionamiento (pedido de Sebastián, 21/12/2026): reemplaza al del
+           lanzamiento. Sin data-hasta: queda hasta que él pida sacarlo (js/aviso_temporal.js). Fuente en DATOS.md.
+           Ícono "sun" de Lucide (ISC). -->
+      <div id="aviso-operativo-sol" class="aviso aviso-temporal" data-desde="2026-12-21" hidden>
+        <button class="cerrar" type="button" aria-label="Cerrar el aviso">×</button>
+        <svg class="at-icono" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <p><strong>Operativo de Sol a Sol 2026-2027:</strong> ya está en funcionamiento.</p>
+      </div>
+      <p id="aviso-sin-conexion" class="aviso" role="status" hidden>Sin conexión: las capas guardadas siguen disponibles, pero el mapa de fondo necesita conexión para verse.</p>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/lucide/iconos.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/viento_playa.js"></script>
+  <script src="js/aviso_temporal.js"></script>
+</body>
+</html>

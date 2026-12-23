@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Observatorio Necochea</title>
+  <meta name="description" content="Observatorio Necochea: datos abiertos para conocer las amenazas, lo que queda expuesto y la historia de los eventos del partido de Necochea. Herramientas: el mapa para la gestión del riesgo, el mapa de servicios de playa y los datos públicos sobre la seguridad.">
+  <meta name="theme-color" content="#020306">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <!-- Portada animada "Observatorio Necochea" (decisión de Sebastián, 16/10/2026). El mapa está en mapa.html. -->
+<style>
+/* Concepto: una pantalla de observación en la noche. El partido se arma solo sobre el negro, los ríos
+   brillan en cian, el mar respira bajo la costa y el nombre lo trae la arena de la playa. */
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vendor/josefin-sans/josefin-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vendor/josefin-sans/josefin-sans-latin-700-normal.woff2") format("woff2");
+}
+:root {
+  --negro: #020306;        /* fondo: negro profundo */
+  --tinta: #eef3f6;        /* texto principal */
+  --tenue: #8796a4;        /* texto secundario y localidades */
+  --costa: #dcc9a3;        /* contorno del partido y arena */
+  --rio: #19e3ff;          /* ríos: cian */
+  --mar: #0fb5d1;          /* agua baja junto a la costa: cian */
+  --mar-hondo: #03222e;    /* agua profunda */
+  --espuma: #dcfbff;       /* espuma de la rompiente */
+  --electricidad: #b08cff; /* líneas de media tensión */
+  --gas: #ff6fa5;          /* gasoductos */
+  --evento: #ff8a4c;       /* eventos del inventario */
+  --foco: #f2c14e;         /* focos de calor satelitales */
+  --panel: #0c131a;        /* fondo de la ventana de aviso */
+  --titulo: "Josefin Sans", "Century Gothic", system-ui, sans-serif;
+  --cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dato: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--tinta);
+  font-family: var(--cuerpo);
+}
+.escena {
+  position: relative;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+  isolation: isolate;
+}
+.escena canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+#mar { z-index: -3; }
+#lienzo { z-index: -2; }
+#arena { z-index: 2; }
+.lectura {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-family: var(--dato);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--tenue);
+  font-variant-numeric: tabular-nums;
+}
+.lectura strong { color: var(--tinta); font-weight: 500; }
+.cabeza { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.arriba { display: grid; gap: 10px; min-width: 0; }
+/* Pronóstico de Open-Meteo (pedido de Sebastián, 09/12/2026): debajo de las alertas, que valen más. */
+.pronostico {
+  justify-self: start;
+  width: 100%;
+  max-width: min(34rem, calc(40vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--negro) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.pronostico[hidden] { display: none; }
+/* Observación propia del Observatorio (decisión de Sebastián, 12/12/2026): aparte de las alertas, con borde punteado
+   para que no se confunda con una alerta oficial. */
+.observacion {
+  justify-self: start;
+  width: 100%;
+  max-width: min(34rem, calc(40vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px dashed color-mix(in srgb, var(--rio) 60%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--negro) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.observacion[hidden] { display: none; }
+.obs-titulo { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font-family: var(--titulo); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.obs-icono { color: var(--rio); flex: none; }
+.obs-texto { margin: 0; }
+.obs-nota { margin: 4px 0 0; font-size: 11.5px; color: var(--tenue); }
+.obs-aviso { color: var(--tinta); opacity: 0.85; }
+.pron-titulo { margin: 0 0 8px; font-family: var(--titulo); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.pron-cuerpo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.pron-ahora { display: flex; align-items: center; gap: 10px; }
+.pron-ahora > div { display: grid; }
+.pron-grados { font-size: 1.9rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.pron-estado { color: var(--tinta); }
+.pron-viento { display: inline-flex; align-items: center; gap: 4px; color: var(--tenue); font-size: 12px; }
+.pron-dias { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex: 1 1 100%; min-width: 0; }
+.pron-dia { flex: 1; min-width: 64px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 8px;
+  background: color-mix(in srgb, var(--tinta) 6%, transparent); font-variant-numeric: tabular-nums; }
+.pron-nombre { font-size: 12px; color: var(--tenue); }
+.pron-temp b { color: var(--tinta); font-weight: 600; }
+.pron-temp { color: var(--tenue); }
+.pron-lluvia { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; color: #8fd0ff; white-space: nowrap; }
+.pron-icono { flex: none; }
+.pron-nota { margin: 8px 0 0; font-size: 11px; color: var(--tenue); }
+.pronostico a { color: var(--rio); text-underline-offset: 2px; }
+/* Alertas del SMN (pedido de Sebastián, 01/11/2026): arriba de todo, visibles sin desplazarse en el celular. */
+.alertas {
+  justify-self: start;
+  width: 100%;
+  max-width: min(34rem, calc(40vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--negro) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.alertas[hidden] { display: none; }
+.alertas-sin-publicar { display: inline-flex; align-items: center; gap: 8px; }
+.alertas-sin-publicar .motosierra { flex: none; color: var(--evento); }
+.alertas.con-vigente { border-color: color-mix(in srgb, var(--foco) 55%, transparent); }
+.alertas.con-vigente-alta { border-color: color-mix(in srgb, var(--evento) 70%, transparent); }
+.alertas-titulo {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.alertas-caja > summary {
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding-right: 26px;
+  list-style: none;
+  cursor: pointer;
+}
+.alertas-caja > summary::-webkit-details-marker { display: none; }
+.alertas-caja > summary .alertas-titulo { flex-basis: 100%; margin: 0; }
+.alertas-caja > summary:focus-visible { outline: 2px solid var(--rio); outline-offset: 4px; border-radius: 4px; }
+/* Flecha que indica que se despliega; gira al abrir. */
+.alertas-abrir {
+  position: absolute; right: 2px; top: 2px;
+  width: 9px; height: 9px;
+  border-right: 2px solid var(--tenue); border-bottom: 2px solid var(--tenue);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.alertas-caja[open] .alertas-abrir { transform: translateY(4px) rotate(225deg); }
+.alerta-smn { margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent); }
+.alerta-descripcion { margin-top: 4px; }
+.alerta-cabeza { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.alerta-evento { display: inline-flex; align-items: center; gap: 6px; font-size: 1rem; font-weight: 600; }
+.alerta-icono { flex: none; }
+.alerta-cuando { font-size: 12px; color: var(--tenue); }
+.alerta-dato { margin: 0; }
+.alertas a { color: var(--rio); text-underline-offset: 2px; }
+.alertas a:focus-visible { outline: 2px solid var(--rio); outline-offset: 2px; }
+.alerta-texto summary { cursor: pointer; color: var(--rio); }
+.alerta-texto p { margin: 4px 0 2px; }
+.alerta-xml { font-size: 11.5px; color: var(--tenue); }
+.alertas-nota { margin: 6px 0 0; font-size: 11.5px; color: var(--tenue); }
+.alertas-offline { color: var(--tinta); }
+/* El nivel (alerta amarilla, naranja o roja) se lee en el texto y en el ícono, no solo en el color. */
+.sev {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 1px 8px 1px 6px;
+  border: 1px solid currentColor; border-radius: 999px;
+  font-family: var(--dato); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.sev-menor, .sev-sd { color: var(--tenue); }
+.sev-aviso { color: var(--tinta); }
+.sev-moderada { color: var(--foco); }
+.sev-severa { color: var(--evento); }
+.sev-extrema { color: #ff5a4f; }
+.contador { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.contador span { white-space: nowrap; }
+.punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.punto.evento { background: var(--evento); }
+.punto.foco { background: var(--foco); }
+.presentacion {
+  position: relative;
+  align-self: end;
+  min-width: 0;            /* la columna no se estira con el título: el título se ajusta a ella */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 50rem;        /* el título puede ser ancho; la bajada y el botón tienen su propio límite */
+  padding-block: 24px 8px;
+}
+.presentacion::before {
+  /* velo para que el texto se lea sobre el mapa y el mar */
+  content: "";
+  position: absolute;
+  inset: -80px -80px -70px -80px;
+  /* closest-side: el velo llega a transparente antes de cualquier borde de su caja, así no deja una línea */
+  background: radial-gradient(closest-side at 45% 55%, color-mix(in srgb, var(--negro) 85%, transparent) 45%, transparent 100%);
+  z-index: -1;
+}
+h1 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;        /* negrita (pedido de Sebastián, 10/12/2026) */
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+  /* "OBSERVATORIO" mide 8,63 veces el tamaño de la letra: el título se achica para entrar en pantallas angostas. */
+  font-size: clamp(1.6rem, calc((100vw - 36px) / 8.8), 5.6rem);
+  padding-top: 0.1em;
+  text-wrap: balance;
+}
+h1 span { display: block; color: var(--costa); }
+.bajada {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 30rem;
+}
+.herramienta { display: grid; gap: 10px; justify-items: start; max-width: 34rem; }
+.etiqueta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--tenue);
+}
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--costa);
+  color: var(--negro);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.entrar small { display: block; font-weight: 400; font-size: 0.8rem; opacity: 0.8; }
+.entrar svg { flex: none; transition: transform 0.2s ease; }
+.entrar:hover { background: var(--tinta); }
+.entrar:hover svg { transform: translateX(4px); }
+.entrar:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
+.entrar-playa { background: #7fd3e0; }
+.entrar-seguridad { background: #dff1f7; }
+.entrar-vial { background: #fbe3bd; }
+/* Enlace a Satellites on Fire (pedido de Sebastián, 04/12/2026): incendios en tiempo real en un sitio externo, con la
+ * llama de Lucide (la misma del inventario para "Incendio") en el color de los focos de calor.
+ * Es solo un enlace: sus términos no permiten distribuir sus datos (ver DATOS.md, amenaza "Incendios"). */
+.externo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--foco) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--negro) 60%, transparent);
+  color: var(--tinta);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.externo small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--tenue); }
+.externo .llama { color: var(--foco); }
+.externo .gotas { color: #4fb3ff; }
+.externo-lluvia:hover { border-color: #4fb3ff; background: color-mix(in srgb, #4fb3ff 14%, var(--negro)); }
+.externo svg { flex: none; }
+.externo:hover { border-color: var(--foco); background: color-mix(in srgb, var(--foco) 14%, var(--negro)); }
+.externo:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
+/* Aviso antes de abrir Satellites on Fire (pedido de Sebastián, 04/12/2026): ventana flotante en la computadora;
+ * en el celular ocupa toda la pantalla, para que se lea como una página y los botones queden a mano. */
+html:has(.aviso[open]) { overflow: hidden; }
+.aviso {
+  width: min(32rem, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--foco) 55%, transparent);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--tinta);
+  font-family: var(--cuerpo);
+  line-height: 1.5;
+}
+.aviso[open] { display: flex; flex-direction: column; animation: aviso-entra 0.18s ease-out; }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(6px); } }
+.aviso::backdrop { background: rgb(2 3 6 / 0.8); }
+.aviso-cuerpo { min-height: 0; overflow-y: auto; padding: 22px 24px 4px; }
+.aviso-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foco);
+}
+.aviso-titulo svg { flex: none; }
+.aviso p { margin: 0 0 12px; font-size: 1.02rem; }
+.aviso .aviso-legal {
+  margin: 16px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--tinta) 14%, transparent);
+  font-size: 0.8rem;
+  color: var(--tenue);
+}
+.aviso-legal a { color: var(--rio); text-underline-offset: 2px; white-space: nowrap; }
+.aviso-acciones { display: flex; justify-content: flex-end; gap: 10px; padding: 8px 24px 20px; }
+.aviso-acciones > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font: 600 1rem var(--cuerpo);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.aviso-volver { border: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent); background: transparent; color: var(--tinta); }
+.aviso-volver:hover { border-color: var(--tinta); }
+.aviso-continuar { border: 1px solid var(--costa); background: var(--costa); color: var(--negro); }
+.aviso-continuar:hover { border-color: var(--tinta); background: var(--tinta); }
+.aviso a:focus-visible, .aviso button:focus-visible { outline: 3px solid var(--rio); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .aviso {
+    width: 100%; max-width: none;
+    height: 100%; height: 100dvh; max-height: none;
+    margin: 0;
+    border: 0; border-radius: 0;
+  }
+  .aviso-cuerpo { flex: 1; padding: max(28px, env(safe-area-inset-top, 0px)) 20px 4px; }
+  .aviso p { font-size: 1.08rem; }
+  .aviso-acciones { padding: 12px 20px max(20px, env(safe-area-inset-bottom, 0px)); }
+  .aviso-acciones > * { flex: 1; }
+}
+.pie {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.75rem;
+  color: var(--tenue);
+  line-height: 1.5;
+  padding-top: 12px;
+  text-shadow: 0 0 2px var(--negro), 0 0 8px var(--negro);   /* se lee también sobre el agua */
+}
+.trazo { display: inline-block; width: 14px; height: 0; border-top: 2px solid; margin-right: 6px; vertical-align: 3px; }
+.trazo.rio { color: var(--rio); }
+.trazo.electricidad { color: var(--electricidad); border-top-style: dotted; }
+.trazo.gas { color: var(--gas); border-top-style: dashed; }
+
+/* Solo con el script en marcha: el título espera a la arena y el resto entra después. */
+.con-arena h1 { opacity: 0; }
+.con-arena .bajada, .con-arena .herramienta { opacity: 0; transform: translateY(8px); }
+h1, .bajada, .herramienta { transition: opacity 0.9s ease, transform 0.9s ease; }
+.titulo-listo h1 { opacity: 1; }
+.texto-listo .bajada, .texto-listo .herramienta { opacity: 1; transform: none; }
+.texto-listo .herramienta { transition-delay: 0.25s; }
+
+@media (max-width: 759px) {
+  .lectura { font-size: 11px; }
+  .alertas, .pronostico, .observacion { max-width: none; }
+  /* En el celular el título va más chico, con margen de sobra (pedido de Sebastián, 16/10/2026). */
+  h1 { font-size: calc((100vw - 40px) / 11); }
+  .escena { grid-template-rows: auto minmax(52vh, 1fr) auto; }
+}
+@media (max-height: 640px) and (min-width: 700px) {
+  h1 { font-size: clamp(2.2rem, 7vw, 4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1, .bajada, .herramienta, .entrar, .entrar svg, .externo, .aviso-acciones > * { transition: none; }
+  .aviso[open] { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="escena" id="escena">
+  <canvas id="mar" aria-hidden="true"></canvas>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <canvas id="arena" aria-hidden="true"></canvas>
+
+  <div class="cabeza" id="cabeza">
+  <div class="lectura">
+    <span>38°33′ S · 58°44′ O<br>Partido de Necochea · 4.546 km²</span>
+    <span class="contador">
+      <span><strong id="anio">1980</strong></span>
+      <span><i class="punto evento"></i><strong id="n-eventos">0</strong> eventos</span>
+      <span><i class="punto foco"></i><strong id="n-focos">0</strong> focos de calor</span>
+    </span>
+  </div>
+  <div class="arriba" id="arriba">
+  <section class="alertas" id="alertas" aria-live="polite" aria-label="Alertas del Servicio Meteorológico Nacional" hidden></section>
+  <section class="observacion" id="observacion" aria-live="polite" aria-label="Observación del Observatorio" hidden></section>
+  <section class="pronostico" id="pronostico" aria-label="Pronóstico para Necochea" hidden></section>
+  </div>
+  </div>
+
+  <div></div>
+
+  <section class="presentacion">
+    <h1 id="titulo">Observatorio <span>Necochea</span></h1>
+    <p class="bajada">Datos abiertos para conocer mejor el lugar donde vivimos y herramientas como aporte para la gestión local</p>
+    <div class="herramienta">
+      <span class="etiqueta">Herramientas</span>
+      <a class="entrar" href="mapa.html">
+        <span>Mapa para la gestión del riesgo<small>Entrar al mapa</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- Segunda herramienta (pedido de Sebastián, 15/12/2026): el mapa de servicios de playa, de diciembre a abril. -->
+      <a class="entrar entrar-playa" href="playa.html">
+        <span>Mapa de servicios de playa<small>Guardavidas, salud y viento en la playa · temporada 2026-2027</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- Tercera herramienta (pedido de Sebastián, 15/12/2026): datos públicos sobre la seguridad, con hechos publicados por
+           la prensa y novedades de causas, sin nombres ni domicilios. DATOS.md, sección 38. -->
+      <a class="entrar entrar-seguridad" href="seguridad.html">
+        <span>Datos públicos sobre la seguridad<small>Hechos publicados y causas · Necochea, Lobería y San Cayetano</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- Cuarta herramienta (pedido de Sebastián, 16/12/2026): siniestros viales, en su propia página (seguridad-vial.html)
+           desde el mismo día, separada de la de delitos. DATOS.md, sección 39. -->
+      <a class="entrar entrar-vial" href="seguridad-vial.html">
+        <span>Datos sobre seguridad vial<small>Siniestros viales publicados por la prensa · partido de Necochea · 2026</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="externo" href="https://app.satellitesonfire.com/" target="_blank" rel="noopener" data-aviso="aviso-sof"
+         aria-label="Incendios en tiempo real, en Satellites on Fire (sitio externo, se abre en otra pestaña)">
+        <svg class="llama" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+        <span>Incendios en tiempo real<small>Satellites on Fire · sitio externo</small></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <!-- Lluvia en tiempo real (pedido de Sebastián, 10/12/2026): el mapa de radar de Alarma de Lluvia, que usa los radares
+           del SMN. DATOS.md, sección 33. -->
+      <a class="externo externo-lluvia" href="https://www.rain-alarm.com/es/" target="_blank" rel="noopener" data-aviso="aviso-lluvia"
+         aria-label="Lluvia en tiempo real, en Alarma de Lluvia (sitio externo, se abre en otra pestaña)">
+        <svg class="gotas" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+        <span>Lluvia en tiempo real<small>Radar del SMN en Alarma de Lluvia · sitio externo</small></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span><i class="trazo rio"></i>Ríos y límite: IGN</span>
+    <span><i class="trazo electricidad"></i>Media tensión: Secretaría de Energía</span>
+    <span><i class="trazo gas"></i>Gasoductos: ENARGAS</span>
+    <span><i class="punto foco"></i>Focos de calor: NASA FIRMS, VIIRS 2012 a 2024 (un foco no es un incendio confirmado)</span>
+    <span><i class="punto evento"></i>Eventos: inventario local, 1980 a 2026</span>
+    <span>Contacto: <a href="mailto:observatorionecochea@proton.me" style="color:inherit">observatorionecochea@proton.me</a></span>
+  </footer>
+</main>
+
+<!-- Aviso antes de abrir Satellites on Fire (texto de Sebastián, 04/12/2026). Sin JavaScript, el botón abre el sitio directo.
+     De dónde sale cada afirmación: DATOS.md, amenaza "Incendios", "Aviso antes de abrir Satellites on Fire". -->
+<dialog class="aviso" id="aviso-sof" aria-labelledby="aviso-sof-titulo" aria-describedby="aviso-sof-texto">
+  <div class="aviso-cuerpo">
+    <h2 class="aviso-titulo" id="aviso-sof-titulo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+      Atención
+    </h2>
+    <div id="aviso-sof-texto">
+      <p>Para ver Necochea de cerca, buscar un lugar o ir a tu ubicación GPS, la página pide registrarse sin costo.</p>
+      <p>Se muestran detecciones satelitales de calor en tiempo real. No equivalen a incendios confirmados, pero las que contrastamos en el terreno marcaron cada foco con exactitud.</p>
+    </div>
+    <p class="aviso-legal">Satellites on Fire es un servicio de SOFARG S.A.S., con sede en Córdoba. Sus datos no son abiertos: los derechos son de la empresa o de terceros, y difundirlos requiere su autorización escrita.
+      <a href="https://app.satellitesonfire.com/terms-and-conditions" target="_blank" rel="noopener" aria-label="Términos y condiciones de Satellites on Fire (se abre en otra pestaña)">Términos y condiciones</a> ·
+      <a href="https://app.satellitesonfire.com/privacy-policy" target="_blank" rel="noopener" aria-label="Privacidad en Satellites on Fire (se abre en otra pestaña)">Privacidad</a></p>
+  </div>
+  <div class="aviso-acciones">
+    <button type="button" class="aviso-volver">Volver</button>
+    <a class="aviso-continuar" href="https://app.satellitesonfire.com/" target="_blank" rel="noopener" autofocus
+       aria-label="Continuar a Satellites on Fire (se abre en otra pestaña)">Continuar
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+</dialog>
+
+<!-- Aviso antes de abrir Alarma de Lluvia (10/12/2026). De dónde sale cada afirmación: DATOS.md, sección 33. -->
+<dialog class="aviso" id="aviso-lluvia" aria-labelledby="aviso-lluvia-titulo" aria-describedby="aviso-lluvia-texto">
+  <div class="aviso-cuerpo">
+    <h2 class="aviso-titulo" id="aviso-lluvia-titulo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+      Atención
+    </h2>
+    <div id="aviso-lluvia-texto">
+      <p>El mapa muestra la lluvia que ven los radares, casi en tiempo real. Para Necochea sirven los radares del SMN de Mar del Plata y Bahía Blanca.</p>
+      <p>Un radar muestra lo que llueve ahora: no es una alerta ni un pronóstico. Ante una alerta, vale lo que diga el SMN.</p>
+    </div>
+    <p class="aviso-legal">Alarma de Lluvia es un servicio de Michael Diener - Software. Los datos de radar de la Argentina son del Servicio Meteorológico Nacional (CC BY 2.5), procesados por el servicio, y el mapa usa Google Maps.
+      <a href="https://www.rain-alarm.com/terms.html" target="_blank" rel="noopener" aria-label="Términos de Alarma de Lluvia, en inglés (se abre en otra pestaña)">Términos (en inglés)</a></p>
+  </div>
+  <div class="aviso-acciones">
+    <button type="button" class="aviso-volver">Volver</button>
+    <a class="aviso-continuar" href="https://www.rain-alarm.com/es/" target="_blank" rel="noopener" autofocus
+       aria-label="Continuar a Alarma de Lluvia (se abre en otra pestaña)">Continuar
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+</dialog>
+
+<script src="vendor/lucide/iconos.js"></script>
+<script src="js/alertas.js"></script>
+<script src="js/pronostico.js"></script>
+<script src="js/observaciones.js"></script>
+<script>
+// Alertas del SMN: se piden primero porque el bloque corre el resto hacia abajo y la arena tiene que
+// apuntar al título ya ubicado. Si tardan más de 1,5 segundos, la portada arranca igual.
+const elAlertas = document.getElementById("alertas");
+// Alertas y pronóstico van juntos arriba: el partido se corre lo que mide el conjunto.
+const elArriba = document.getElementById("arriba");
+let alCambiarAlertas = null;
+function marcarAlertas() {
+  elAlertas.classList.toggle("con-vigente", !!elAlertas.querySelector(".alerta-cabeza"));
+  elAlertas.classList.toggle("con-vigente-alta", !!elAlertas.querySelector(".sev-severa, .sev-extrema"));
+}
+const alertasListas = window.AlertasSMN
+  ? AlertasSMN.montar(elAlertas, function () { marcarAlertas(); if (alCambiarAlertas) alCambiarAlertas(); }).then(marcarAlertas)
+  : Promise.resolve();
+// El pronóstico (Open-Meteo) no demora el arranque: cuando llega, el dibujo se reacomoda como con las alertas.
+// La animación espera también al pronóstico (con el mismo tope de 1,5 segundos): si llegara después de que arranca,
+// el bloque cambiaría de alto y el dibujo pasaría directo a su estado final, sin la arena.
+const observacionLista = window.ObservacionesObservatorio
+  ? ObservacionesObservatorio.montar(document.getElementById("observacion"), function () { if (alCambiarAlertas) alCambiarAlertas(); })
+  : Promise.resolve();
+const pronosticoListo = window.PronosticoNecochea
+  ? PronosticoNecochea.montar(document.getElementById("pronostico"), function () { if (alCambiarAlertas) alCambiarAlertas(); })
+  : Promise.resolve();
+let alertasDibujadas = false;
+alertasListas.then(() => { alertasDibujadas = true; });
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// Los datos salen de datos/portada.json, que arma scripts/armar_portada.py con capas ya verificadas.
+Promise.all([
+  fetch("datos/portada.json").then((r) => r.json()),
+  Promise.race([Promise.all([alertasListas, pronosticoListo, observacionLista]), new Promise((r) => setTimeout(r, 1500))]),
+]).then(function ([DATOS]) {
+  const escena = document.getElementById("escena");
+  const cMar = document.getElementById("mar"), cMapa = document.getElementById("lienzo"), cArena = document.getElementById("arena");
+  const ctx = cMapa.getContext("2d"), xArena = cArena.getContext("2d");
+  const css = getComputedStyle(document.documentElement);
+  const tk = (t) => css.getPropertyValue(t).trim();
+  const C = { costa: tk("--costa"), rio: tk("--rio"), mar: tk("--mar"), hondo: tk("--mar-hondo"), espuma: tk("--espuma"), elec: tk("--electricidad"), gas: tk("--gas"),
+              evento: tk("--evento"), foco: tk("--foco"), tenue: tk("--tenue"), tinta: tk("--tinta"), negro: tk("--negro") };
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const elAnio = document.getElementById("anio"), elEventos = document.getElementById("n-eventos"), elFocos = document.getElementById("n-focos");
+
+  const LAT0 = -38.2, K = Math.cos(LAT0 * Math.PI / 180);
+  const pts = DATOS.limite.flat();
+  const minX = Math.min(...pts.map(p => p[0] * K)), maxX = Math.max(...pts.map(p => p[0] * K));
+  const minY = Math.min(...pts.map(p => -p[1])), maxY = Math.max(...pts.map(p => -p[1]));
+  const A0 = 1980, A1 = 2026;
+
+  // Línea de tiempo en milisegundos.
+  const T = { limite: [0, 2200], rios: [900, 3400], localidades: [1600, 2600], elec: [2400, 4800], gas: [2900, 5000],
+              anios: [3800, 9800], arena: 700, fin: 10600 };
+  const lerp01 = (t, [a, b]) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const suave = (x) => x * x * (3 - 2 * x);
+
+  // Cada punto recibe un momento propio dentro de su año, para que aparezcan de a uno y no en bloque.
+  const azar = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const momento = (a) => T.anios[0] + ((a - A0 + azar()) / (A1 - A0 + 1)) * (T.anios[1] - T.anios[0]);
+  const focos = DATOS.focos.map(f => ({ ...f, t: momento(f.a) }));
+  const eventos = DATOS.eventos.map(e => ({ ...e, t: momento(e.a) }));
+
+  // ---------- Agua con WebGL: oleaje, reflejos y espuma calculados en la placa de video ----------
+  // La costa llega como una línea de puntos en píxeles de pantalla; el mar es todo lo que queda al sur.
+  function crearAguaGL(canvas) {
+    let gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    const MAX = 48;
+    const vs = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
+    const fs = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 res; uniform float esc; uniform float t; uniform float apar;
+uniform vec2 costa[${MAX}]; uniform int n;
+uniform vec3 cBaja; uniform vec3 cHonda; uniform vec3 cEspuma; uniform float prof;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ruido(vec2 p) {
+  vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * ruido(p); p = p * 2.03 + 17.0; a *= 0.5; } return v; }
+// Altura del agua: s recorre la costa, d es la distancia mar adentro (en píxeles de pantalla).
+float altura(float s, float d) {
+  float h = 0.0;
+  h += 0.55 * sin(0.042 * (d + 16.0 * t) + 0.7 * sin(s * 0.007 + 0.25 * t));   // mar de fondo
+  h += 0.30 * sin(0.075 * (d + 12.0 * t) + s * 0.011 + 1.3);                    // segundo tren de olas
+  h += 0.16 * sin(0.12 * (0.9 * d + 0.3 * s + 20.0 * t));                       // olas cruzadas
+  h += 0.35 * fbm(vec2(s, d) * 0.055 + vec2(0.3 * t, 0.8 * t));                 // picado
+  return h;
+}
+void main() {
+  vec2 q = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / esc;
+  float dmin = 1e9, signo = -1.0, sa = 0.0, acum = 0.0;
+  for (int i = 0; i < ${MAX - 1}; i++) {
+    if (i >= n - 1) break;
+    vec2 a = costa[i], b = costa[i + 1], ab = b - a;
+    float L = max(length(ab), 0.001);
+    float h = clamp(dot(q - a, ab) / (L * L), 0.0, 1.0);
+    vec2 c = a + ab * h;
+    float dd = length(q - c);
+    if (dd < dmin) {
+      dmin = dd;
+      vec2 nn = vec2(-ab.y, ab.x) / L; if (nn.y < 0.0) nn = -nn;
+      signo = dot(q - c, nn) >= 0.0 ? 1.0 : -1.0;
+      sa = acum + h * L;
+    }
+    acum += L;
+  }
+  float d = dmin * signo;
+  if (d < -2.0) { gl_FragColor = vec4(0.0); return; }
+  d = max(d, 0.0);
+  // Normal de la superficie a partir de la altura.
+  float e = 1.5, h0 = altura(sa, d);
+  float hs = altura(sa + e, d), hd = altura(sa, d + e);
+  vec3 nrm = normalize(vec3(-(hs - h0) * 2.2, -(hd - h0) * 2.2, 1.0));
+  vec3 luz = normalize(vec3(-0.35, -0.55, 0.75));
+  float z = clamp(d / prof, 0.0, 1.0);
+  vec3 col = mix(cBaja, cHonda, smoothstep(0.0, 1.0, pow(z, 0.55)));
+  col *= 0.55 + 0.6 * max(dot(nrm, luz), 0.0);
+  col += cBaja * pow(1.0 - nrm.z, 2.0) * 1.2 * (1.0 - z);                       // brillo de las laderas
+  float brillo = pow(max(dot(reflect(-luz, nrm), vec3(0.0, 0.0, 1.0)), 0.0), 80.0);
+  col += cEspuma * brillo * (0.9 - 0.5 * z);                                    // reflejos
+  // Espuma: la orilla que sube y baja, y las crestas que revientan cerca de la playa.
+  float lavado = 5.0 + 4.0 * sin(t * 0.75 + sa * 0.012) + 3.0 * ruido(vec2(sa * 0.04, t * 0.5));
+  float encaje = 0.55 + 0.45 * ruido(vec2(sa, d) * 0.22 + vec2(0.0, t * 1.5));
+  float orilla = smoothstep(lavado + 7.0, lavado, d) * encaje;
+  float cresta = smoothstep(0.62, 0.95, h0) * smoothstep(110.0, 15.0, d) * ruido(vec2(sa, d) * 0.12 + t * 0.6);
+  float espuma = clamp(orilla + cresta * 0.8, 0.0, 1.0);
+  col = mix(col, cEspuma, espuma);
+  float a = apar * smoothstep(-2.0, 1.5, dmin * signo) * mix(1.0, 0.85, z);
+  gl_FragColor = vec4(col, a);
+}`;
+    const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    } catch (e) { return null; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(prog, n);
+    const u = { res: U("res"), esc: U("esc"), t: U("t"), apar: U("apar"), costa: U("costa"), n: U("n"),
+                cBaja: U("cBaja"), cHonda: U("cHonda"), cEspuma: U("cEspuma"), prof: U("prof") };
+    const rgb = (hex) => { const h = hex.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
+    gl.uniform3fv(u.cBaja, rgb(C.mar)); gl.uniform3fv(u.cHonda, rgb(C.hondo)); gl.uniform3fv(u.cEspuma, rgb(C.espuma));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    let escalaGL = 1, w = 0, h = 0;
+    return {
+      medir(anchoCss, altoCss) {
+        // El agua es suave: alcanza con un píxel por píxel de pantalla (menos en pantallas grandes).
+        escalaGL = Math.min(window.devicePixelRatio || 1, anchoCss > 1200 ? 1 : 1.5);
+        w = Math.round(anchoCss * escalaGL); h = Math.round(altoCss * escalaGL);
+        canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
+        gl.uniform2f(u.res, w, h); gl.uniform1f(u.esc, escalaGL);
+        gl.uniform1f(u.prof, Math.max(160, altoCss * 0.5));
+      },
+      costa(puntos) {
+        const lista = puntos.slice(0, MAX), plano = new Float32Array(MAX * 2);
+        lista.forEach((p, i) => { plano[2 * i] = p[0]; plano[2 * i + 1] = p[1]; });
+        gl.uniform2fv(u.costa, plano); gl.uniform1i(u.n, lista.length);
+      },
+      dibujar(segundos, aparicion) {
+        gl.uniform1f(u.t, segundos % 1000); gl.uniform1f(u.apar, aparicion);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      },
+    };
+  }
+
+  const aguaGL = crearAguaGL(cMar);
+  const xMar = aguaGL ? null : cMar.getContext("2d");
+
+  let ancho = 0, alto = 0, dpr = 1, escala = 1, ox = 0, oy = 0, altoAlertasUsado = 0;
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ancho = escena.clientWidth; alto = escena.clientHeight;
+    if (aguaGL) aguaGL.medir(ancho, alto);
+    for (const [c, x] of (aguaGL ? [] : [[cMar, xMar]]).concat([[cMapa, ctx], [cArena, xArena]])) {
+      c.width = Math.round(ancho * dpr); c.height = Math.round(alto * dpr);
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const vertical = ancho < 760;
+    // En el celular el bloque de alertas ocupa la parte de arriba: el partido baja lo mismo que mide el bloque.
+    altoAlertasUsado = elArriba.offsetHeight;
+    const extra = vertical && altoAlertasUsado ? altoAlertasUsado + 12 : 0;
+    // En el celular el partido termina por encima del título: la costa queda arriba y el nombre, sobre el mar
+    // (pedido de Sebastián, 10/12/2026: el título se superponía con el partido).
+    const yTitulo = vertical ? document.getElementById("titulo").getBoundingClientRect().top - escena.getBoundingClientRect().top : 0;
+    const zona = vertical
+      ? { x: ancho * 0.06, y: 92 + extra, w: ancho * 0.88, h: Math.max(160, Math.min((alto - extra) * 0.46, ancho * 1.1, yTitulo - 70 - (92 + extra))) }
+      : { x: ancho * 0.42, y: 56, w: ancho * 0.54, h: alto - 190 };
+    escala = Math.min(zona.w / (maxX - minX), zona.h / (maxY - minY));
+    ox = zona.x + (zona.w - (maxX - minX) * escala) / 2;
+    oy = zona.y + (zona.h - (maxY - minY) * escala) / 2;
+  }
+  const px = (p) => [ox + (p[0] * K - minX) * escala, oy + (-p[1] - minY) * escala];
+
+  function camino(linea, fraccion) {
+    const n = Math.max(2, Math.ceil(linea.length * fraccion));
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) { const [x, y] = px(linea[i]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+  }
+
+  // ---------- Mar: agua bajo la costa, prolongada hasta los bordes de la pantalla ----------
+  function costaPantalla() {
+    const c = DATOS.costa.map(px);
+    const pend = (a, b) => (b[1] - a[1]) / (b[0] - a[0] || 1);
+    const pi = pend(c[0], c[Math.min(6, c.length - 1)]), pf = pend(c[Math.max(0, c.length - 7)], c[c.length - 1]);
+    const izq = [0, c[0][1] - pi * c[0][0]];
+    const der = [ancho, c[c.length - 1][1] + pf * (ancho - c[c.length - 1][0])];
+    return [izq, ...c, der];
+  }
+  // La costa en tramos cortos, con su normal hacia el mar, para dibujar olas que la siguen.
+  let orilla = null, destellos = [];
+  function prepararMar() {
+    const c = costaPantalla(), salida = [];
+    const dx = c[c.length - 1][0] - c[0][0], dy = c[c.length - 1][1] - c[0][1], Lg = Math.hypot(dx, dy) || 1;
+    let nx = -dy / Lg, ny = dx / Lg;
+    if (ny < 0) { nx = -nx; ny = -ny; }
+    let s = 0;
+    for (let i = 0; i < c.length - 1; i++) {
+      const [x1, y1] = c[i], [x2, y2] = c[i + 1], L = Math.hypot(x2 - x1, y2 - y1) || 1;
+      for (let d = 0; d < L; d += 6) salida.push({ x: x1 + (x2 - x1) * d / L, y: y1 + (y2 - y1) * d / L, nx, ny, s: s + d });
+      s += L;
+    }
+    const u = c[c.length - 1]; salida.push({ ...salida[salida.length - 1], x: u[0], y: u[1], s });
+    orilla = salida;
+    destellos = Array.from({ length: 140 }, () => {
+      const o = orilla[Math.floor(azar() * orilla.length)], d = 8 + Math.pow(azar(), 1.6) * Math.max(80, alto * 0.45);
+      return { x: o.x + o.nx * d, y: o.y + o.ny * d, w: 0.6 + azar() * 1.6, f: azar() * 6.3, d };
+    });
+  }
+  function linea(d, amp, frec, fase) {
+    xMar.beginPath();
+    orilla.forEach((o, i) => {
+      const k = d + amp * Math.sin(o.s * frec + fase);
+      i ? xMar.lineTo(o.x + o.nx * k, o.y + o.ny * k) : xMar.moveTo(o.x + o.nx * k, o.y + o.ny * k);
+    });
+    xMar.stroke();
+  }
+  function dibujarMar(ms) {
+    if (aguaGL) {
+      if (!orilla) {
+        // En la desembocadura del Quequén el límite da un salto casi vertical; para el agua se omite.
+        orilla = costaPantalla().filter((p, i, l) => i === 0 || Math.abs(p[0] - l[i - 1][0]) > 2);
+        aguaGL.costa(orilla);
+      }
+      aguaGL.dibujar(quieto ? 3 : ms / 1000, suave(lerp01(ms, [0, 1800])));
+      return;
+    }
+    xMar.clearRect(0, 0, ancho, alto);
+    if (!orilla) prepararMar();
+    const aparicion = suave(lerp01(ms, [0, 1800]));
+    const s = quieto ? 0 : ms / 1000;
+    xMar.save();
+    xMar.beginPath();
+    orilla.forEach((o, i) => i ? xMar.lineTo(o.x, o.y) : xMar.moveTo(o.x, o.y));
+    xMar.lineTo(ancho, alto); xMar.lineTo(0, alto); xMar.closePath();
+    // Agua: cian claro en la rompiente, cada vez más honda mar adentro.
+    const medio = orilla[Math.floor(orilla.length / 2)];
+    const prof = Math.max(160, alto * 0.55);
+    const g = xMar.createLinearGradient(medio.x, medio.y, medio.x + medio.nx * prof, medio.y + medio.ny * prof);
+    g.addColorStop(0, C.mar); g.addColorStop(0.12, C.hondo); g.addColorStop(1, C.negro);
+    xMar.globalAlpha = 0.65 * aparicion; xMar.fillStyle = g; xMar.fill();
+    xMar.clip();
+    xMar.lineCap = "round"; xMar.lineJoin = "round";
+    // Olas que avanzan hacia la orilla: cada cresta se acerca, se ondula y se aclara al llegar.
+    const sep = 22, n = 12, avance = (s * 9) % sep;
+    for (let k = 0; k < n; k++) {
+      const d = k * sep + sep - avance;
+      const cerca = Math.max(0, 1 - d / (sep * n));
+      xMar.strokeStyle = C.rio;
+      xMar.globalAlpha = aparicion * (0.05 + 0.3 * cerca * cerca);
+      xMar.lineWidth = 0.8 + 1.2 * cerca;
+      linea(d, 2 + 3 * cerca, 0.018 + k * 0.002, s * 0.8 + k * 1.9);
+    }
+    // Espuma de la rompiente: sube y baja sobre la arena.
+    const vaiven = 3 + 3 * (Math.sin(s * 0.9) + 1);
+    xMar.strokeStyle = C.espuma;
+    xMar.globalAlpha = aparicion * 0.55; xMar.lineWidth = 1.6; linea(vaiven, 1.5, 0.05, s * 1.3);
+    xMar.globalAlpha = aparicion * 0.25; xMar.lineWidth = 1; linea(vaiven + 6, 2, 0.035, s * 1.1 + 2);
+    // Destellos sobre el agua.
+    xMar.fillStyle = C.espuma;
+    for (const b of destellos) {
+      const v = Math.pow(Math.max(0, Math.sin(s * b.w + b.f)), 14);
+      if (v < 0.02) continue;
+      xMar.globalAlpha = aparicion * v * 0.8 * Math.max(0.25, 1 - b.d / (alto * 0.5));
+      xMar.fillRect(b.x, b.y, 1.6, 1.6);
+    }
+    xMar.restore();
+  }
+
+  // ---------- Mapa ----------
+  function dibujarMapa(ms) {
+    ctx.clearRect(0, 0, ancho, alto);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+
+    const fe = suave(lerp01(ms, T.elec));
+    if (fe > 0) {
+      ctx.strokeStyle = C.elec; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.45 * fe;
+      ctx.setLineDash([1.5, 3]);
+      for (const l of DATOS.electricidad) camino(l, fe);
+      ctx.setLineDash([]);
+    }
+    const fg = suave(lerp01(ms, T.gas));
+    if (fg > 0) {
+      ctx.strokeStyle = C.gas; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.8 * fg;
+      ctx.setLineDash([6, 4]);
+      for (const l of DATOS.gas) camino(l, fg);
+      ctx.setLineDash([]);
+    }
+
+    const fr = suave(lerp01(ms, T.rios));
+    if (fr > 0) {
+      ctx.globalCompositeOperation = "lighter";
+      ctx.strokeStyle = C.rio;
+      for (const r of DATOS.rios) {           // halo
+        ctx.globalAlpha = 0.12 * fr; ctx.lineWidth = r.p ? 7 : 4; camino(r.c, fr);
+      }
+      for (const r of DATOS.rios) {           // trazo
+        ctx.globalAlpha = (r.p ? 0.95 : 0.6) * fr; ctx.lineWidth = r.p ? 1.6 : 0.9; camino(r.c, fr);
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    const fl = suave(lerp01(ms, T.limite));
+    ctx.globalAlpha = 1; ctx.strokeStyle = C.costa; ctx.lineWidth = 1.5;
+    for (const a of DATOS.limite) camino(a, fl);
+
+    const fn = suave(lerp01(ms, T.localidades));
+    if (fn > 0) {
+      ctx.globalAlpha = fn; ctx.fillStyle = C.tenue; ctx.font = "11px " + tk("--cuerpo");
+      for (const l of DATOS.localidades) {
+        const [x, y] = px(l.c);
+        ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fill();
+        const w = ctx.measureText(l.n).width;
+        if (x + 6 + w > ancho - 8) { ctx.textAlign = "right"; ctx.fillText(l.n, x - 6, y - 8); ctx.textAlign = "left"; }
+        else ctx.fillText(l.n, x + 6, y + 4);
+      }
+    }
+
+    let nf = 0, ne = 0;
+    ctx.fillStyle = C.foco;
+    for (const f of focos) {
+      const a = suave(Math.max(0, Math.min(1, (ms - f.t) / 700)));
+      if (a <= 0) continue;
+      nf++;
+      const [x, y] = px(f.c);
+      ctx.globalAlpha = 0.45 * a + 0.5 * a * (1 - Math.min(1, (ms - f.t) / 1400));
+      ctx.fillRect(x - 1, y - 1, 2, 2);
+    }
+    for (const e of eventos) {
+      const a = suave(Math.max(0, Math.min(1, (ms - e.t) / 900)));
+      if (a <= 0) continue;
+      ne++;
+      const [x, y] = px(e.c);
+      const onda = Math.min(1, (ms - e.t) / 1600);
+      if (onda < 1) {
+        ctx.globalAlpha = 0.4 * (1 - onda); ctx.strokeStyle = C.evento; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y, 3 + 12 * onda, 0, 2 * Math.PI); ctx.stroke();
+      }
+      ctx.globalAlpha = a; ctx.fillStyle = C.evento;
+      ctx.beginPath(); ctx.arc(x, y, 3.2 * (0.6 + 0.4 * a), 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = C.foco;
+    }
+    ctx.globalAlpha = 1;
+    const fa = lerp01(ms, T.anios);
+    elAnio.textContent = fa > 0 ? Math.min(A1, Math.floor(A0 + (A1 - A0 + 1) * fa)) : A0;
+    elEventos.textContent = ne; elFocos.textContent = nf;
+  }
+
+  // ---------- Arena: partículas que salen de la playa y forman el título ----------
+  let granos = [], arenaLista = false;
+  function prepararArena() {
+    const h1 = document.getElementById("titulo");
+    const tam = parseFloat(getComputedStyle(h1).fontSize);
+    const off = document.createElement("canvas");
+    off.width = Math.ceil(ancho); off.height = Math.ceil(alto);
+    const o = off.getContext("2d", { willReadFrequently: true });
+    o.font = `${getComputedStyle(h1).fontWeight} ${tam}px ${tk("--titulo")}`;
+    o.textBaseline = "alphabetic";
+    const asc = o.measureText("O").fontBoundingBoxAscent || tam * 0.8;
+    const base = escena.getBoundingClientRect();
+    const marcas = [];
+    // Se dibuja cada letra en el lugar exacto donde la pone el navegador.
+    const recorrer = (nodo, color) => {
+      for (const hijo of nodo.childNodes) {
+        if (hijo.nodeType === 3) {
+          for (let i = 0; i < hijo.length; i++) {
+            const ch = hijo.data[i]; if (!ch.trim()) continue;
+            const r = document.createRange(); r.setStart(hijo, i); r.setEnd(hijo, i + 1);
+            const b = r.getBoundingClientRect();
+            o.fillStyle = color;
+            o.fillText(ch.toUpperCase(), b.left - base.left, b.top - base.top + asc);
+            marcas.push(color);
+          }
+        } else if (hijo.nodeType === 1) recorrer(hijo, hijo.tagName === "SPAN" ? "#000002" : "#000001");
+      }
+    };
+    recorrer(h1, "#000001");
+    const datos = o.getImageData(0, 0, off.width, off.height).data;
+    // Arena más realista (pedido de Sebastián, 10/12/2026: "la arena que forman las palabras es muy cursi"): granos
+    // de tamaños y tonos distintos, sin grilla, que el viento levanta de la playa más cercana y arrastra a ras, con
+    // remolinos chicos y saltos cortos, en lugar de arcos amplios y puntos iguales. Algunos granos no se asientan:
+    // pasan de largo y se pierden.
+    const paso = Math.max(1.6, tam / 30);
+    const objetivos = [];
+    for (let y = 0; y < off.height; y += paso) for (let x = 0; x < off.width; x += paso) {
+      const i = (Math.round(y) * off.width + Math.round(x)) * 4;
+      if (datos[i + 3] > 128) objetivos.push([x + (azar() - 0.5) * paso, y + (azar() - 0.5) * paso, datos[i + 2] === 2]);
+    }
+    const costa = costaPantalla().slice(1, -1);
+    const xMin = Math.min(...objetivos.map(o => o[0])), xMax = Math.max(...objetivos.map(o => o[0]));
+    // Tonos de arena: más clara (casi blanca) para "Observatorio", la de la playa para "Necochea".
+    const CLARA = ["#fbf6ea", "#f4ecda", "#ece0c4", "#e2d3b2", "#d6c39d"];
+    const PLAYA = ["#ead9b4", "#dcc9a3", "#cfb88c", "#c2a777", "#b39565", "#9c8056", "#f0e2c2"];
+    const playaCerca = (x) => {
+      // El viento sopla del oeste: cada grano sale de la playa un poco a la izquierda de donde se asienta.
+      const fuente = x - 40 - azar() * 160;
+      let mejor = costa[0], d = Infinity;
+      for (const p of costa) { const dd = Math.abs(p[0] - fuente); if (dd < d) { d = dd; mejor = p; } }
+      return [mejor[0] + (azar() - 0.5) * 30, mejor[1] + (azar() - 0.3) * 10];
+    };
+    const grano = (x, y, segunda, suelto) => {
+      const desde = playaCerca(x);
+      const tonos = segunda ? PLAYA : CLARA;
+      return { x, y, desde, suelto,
+               remolino: 4 + azar() * 12, fase: azar() * 6.28, vueltas: 1 + azar() * 2.5, salto: 2 + azar() * 7,
+               retraso: T.arena + ((x - xMin) / (xMax - xMin || 1)) * 1300 + azar() * 900,
+               dur: suelto ? 1400 + azar() * 1200 : 1300 + azar() * 1100,
+               color: tonos[Math.floor(azar() * tonos.length)], tam: 0.7 + azar() * azar() * 1.6, alfa: 0.6 + azar() * 0.4 };
+    };
+    granos = objetivos.map(([x, y, segunda]) => grano(x, y, segunda, false));
+    // Granos sueltos: siguen de largo con el viento y se apagan (un 6 % del total).
+    const sueltos = Math.round(objetivos.length * 0.06);
+    for (let k = 0; k < sueltos; k++) {
+      const [x, y, segunda] = objetivos[Math.floor(azar() * objetivos.length)];
+      granos.push(grano(x + 60 + azar() * 220, y + (azar() - 0.5) * 80, segunda, true));
+    }
+    arenaLista = true;
+  }
+  let finArena = Infinity;
+  function dibujarArena(ms) {
+    xArena.clearRect(0, 0, ancho, alto);
+    if (!arenaLista) return;
+    const fundido = 1 - lerp01(ms, [finArena, finArena + 900]);
+    if (fundido <= 0) return;
+    let todos = true;
+    for (const g of granos) {
+      const t = Math.max(0, Math.min(1, (ms - g.retraso) / g.dur));
+      if (t < 1 && !g.suelto) todos = false;
+      if (t <= 0) continue;
+      if (g.suelto && t >= 1) continue;
+      // Avance que frena al asentarse; remolino y saltos que se apagan a medida que llega.
+      const e = 1 - Math.pow(1 - t, 3), queda = 1 - e;
+      const x = g.desde[0] + (g.x - g.desde[0]) * e + Math.sin(g.fase + t * 6.28 * g.vueltas) * g.remolino * queda;
+      const y = g.desde[1] + (g.y - g.desde[1]) * e - Math.abs(Math.sin(t * 3.14 * g.vueltas)) * g.salto * queda;
+      xArena.globalAlpha = g.alfa * Math.min(1, t * 4) * fundido * (g.suelto ? 1 - t : 1);
+      xArena.fillStyle = g.color;
+      xArena.fillRect(x, y, g.tam, g.tam);
+    }
+    if (todos && finArena === Infinity) {
+      finArena = ms;
+      escena.classList.add("titulo-listo");
+      setTimeout(() => escena.classList.add("texto-listo"), 500);
+    }
+  }
+
+  // ---------- Bucle ----------
+  let inicio = null, mapaQuieto = false;
+  function cuadro(ahora) {
+    if (inicio === null) inicio = ahora;
+    const ms = ahora - inicio;
+    dibujarMar(ms);
+    if (!mapaQuieto) {
+      dibujarMapa(ms);
+      dibujarArena(ms);
+      if (ms > T.fin && ms > finArena + 1000) { mapaQuieto = true; xArena.clearRect(0, 0, ancho, alto); }
+    }
+    requestAnimationFrame(cuadro);
+  }
+  function terminarYa() {
+    mapaQuieto = true; finArena = 0;
+    dibujarMar(T.fin); dibujarMapa(T.fin + 2000); xArena.clearRect(0, 0, ancho, alto);
+    escena.classList.add("titulo-listo", "texto-listo");
+  }
+
+  // El título se mide ya dibujado y se achica hasta que entre: así no depende de la letra que cargue
+  // el teléfono ni del tamaño de texto que tenga configurado.
+  function ajustarTitulo() {
+    const h1 = document.getElementById("titulo");
+    h1.style.fontSize = "";
+    for (let i = 0; i < 3 && h1.scrollWidth > h1.clientWidth + 1; i++) {
+      const actual = parseFloat(getComputedStyle(h1).fontSize);
+      h1.style.fontSize = (actual * (h1.clientWidth / h1.scrollWidth) * 0.9).toFixed(2) + "px";
+    }
+  }
+  ajustarTitulo();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarTitulo);
+  medir();
+  const rehacer = () => { ajustarTitulo(); medir(); orilla = null; terminarYa(); };
+  window.addEventListener("resize", rehacer);
+  // Si el bloque de alertas cambia de alto (llegó tarde, cargó la letra, se abrió o se actualizó), el dibujo
+  // se rehace para que el partido no quede debajo del bloque.
+  // Antes de que arranque la animación alcanza con volver a medir; después, el dibujo pasa a su estado final.
+  let arranco = false;
+  const siCambian = () => {
+    if (elArriba.offsetHeight === altoAlertasUsado) return;
+    if (!arranco && !quieto) { medir(); orilla = null; } else rehacer();
+  };
+  alCambiarAlertas = siCambian;
+  if ("ResizeObserver" in window) new ResizeObserver(siCambian).observe(elArriba);
+  if (!alertasDibujadas) alertasListas.then(siCambian);
+  if (quieto) { terminarYa(); return; }
+  escena.classList.add("con-arena");
+  const fuente = document.fonts && document.fonts.load ? document.fonts.load(`700 40px ${tk("--titulo")}`) : Promise.resolve();
+  Promise.race([fuente, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    arranco = true;
+    try { ajustarTitulo(); medir(); orilla = null; prepararArena(); } catch (e) { escena.classList.add("titulo-listo", "texto-listo"); }
+    requestAnimationFrame(cuadro);
+  });
+  // Red de seguridad: pase lo que pase, a los 9 segundos el texto se ve.
+  setTimeout(() => escena.classList.add("titulo-listo", "texto-listo"), 9000);
+
+}).catch(() => document.getElementById("escena").classList.add("titulo-listo", "texto-listo"));
+</script>
+<script>
+// Aviso antes de abrir Satellites on Fire: el botón de la portada abre primero la ventana. Si el navegador no
+// tiene <dialog>, el enlace sigue funcionando como siempre.
+// Lo mismo para cada botón externo con "data-aviso" (Satellites on Fire y Alarma de Lluvia).
+document.querySelectorAll("a.externo[data-aviso]").forEach(function (boton) {
+  const aviso = document.getElementById(boton.dataset.aviso);
+  if (!aviso || typeof aviso.showModal !== "function") return;
+  // Con el aviso, el botón ya no abre otra pestaña de entrada: se lo dice también a los lectores de pantalla.
+  boton.setAttribute("aria-haspopup", "dialog");
+  boton.setAttribute("aria-label", boton.getAttribute("aria-label").replace("se abre en otra pestaña", "antes se abre un aviso"));
+  boton.addEventListener("click", function (e) {
+    e.preventDefault();
+    aviso.showModal();
+  });
+  aviso.querySelector(".aviso-volver").addEventListener("click", () => aviso.close());
+  // "Continuar" abre el sitio en otra pestaña (lo hace el enlace) y cierra el aviso.
+  aviso.querySelector(".aviso-continuar").addEventListener("click", () => aviso.close());
+  // Un toque en el fondo oscurecido, fuera de la ventana, también la cierra.
+  aviso.addEventListener("click", (e) => { if (e.target === aviso) aviso.close(); });
+  aviso.addEventListener("close", () => boton.focus({ preventScroll: true }));
+});
+</script>
+
+</body>
+</html>

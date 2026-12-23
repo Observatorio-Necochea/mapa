@@ -1,0 +1,61 @@
+{
+  "_nota": "Elementos de OpenStreetMap que se publican en \"Organismos de respuesta\" con prioridad sobre el IGN y la Provincia, porque un colaborador confirmó su ubicación. Se traen de la API de OSM por su identificador. Los que llevan \"fuera_del_partido\" son cuarteles de partidos vecinos que asisten al de Necochea (decisión de Sebastián, 01/10/2026: forman parte del mismo sistema); se publican aunque caigan fuera del límite.",
+  "elementos": [
+    {
+      "osm": "way/698430678",
+      "organismo": "Prefectura Naval",
+      "fuente": "Ubicación confirmada por un colaborador (27/09/2026): https://www.openstreetmap.org/#map=19/-38.574593/-58.703578"
+    },
+    {
+      "osm": "node/14222511472",
+      "organismo": "Bomberos",
+      "fuente": "Cargado en OpenStreetMap por un colaborador a partir de su conocimiento del lugar (27/09/2026); cuartel de la Policía de la Provincia de Buenos Aires."
+    },
+    {
+      "osm": "node/14073727496",
+      "organismo": "Cruz Roja",
+      "nombre": "Posta sanitaria de la Cruz Roja",
+      "fuente": "Posta sanitaria de la Cruz Roja, según un colaborador (28/09/2026); funciona de diciembre a marzo. En OpenStreetMap figura como \"Posta Sanitaria\", junto a la Jefatura de Playa."
+    },
+    {
+      "osm": "node/14061966263",
+      "organismo": "Policía",
+      "nombre": "Base de Caballería (Policía de la Provincia de Buenos Aires)",
+      "fuente": "Base del Cuerpo de Caballería, según un colaborador (05/10/2026); Necochea Digital (26/12/2025) también la ubica en el parque Miguel Lillo. En OpenStreetMap figura como \"Base de Caballería\" (nombre cargado por un colaborador el 05/10/2026). Según el Ministerio de Seguridad bonaerense, Caballería es un organismo operacional para el orden público y la seguridad de las personas en concentraciones masivas (https://www.mseg.gba.gov.ar/areas/dircaballeria/index.html)."
+    },
+    {
+      "osm": "way/1234875706",
+      "organismo": "Policía",
+      "nombre": "Base del Grupo de Apoyo Departamental (GAD)",
+      "fuente": "Base de los Grupos de Apoyo Departamentales (GAD) de la Policía de la Provincia de Buenos Aires; en OpenStreetMap figura con ese nombre y la ubicación la confirmó un colaborador (05/10/2026)."
+    },
+    {
+      "osm": "node/14239945055",
+      "organismo": "Bomberos",
+      "partido": "San Cayetano",
+      "fuera_del_partido": true,
+      "fuente": "Cuartel de un partido vecino que asiste al de Necochea: destacamento del Balneario San Cayetano, de Bomberos Voluntarios de San Cayetano, que acude a los incendios del oeste del partido. Esa cobertura la informa un colaborador que vive en el partido (01/10/2026). Los cuerpos de bomberos voluntarios \"integrarán una organización operativa regional\" destinada \"a actuar en forma conjunta y solidaria ante situaciones de riesgo\" (Decreto provincial 4601/1990, reglamentario de la Ley 10.917, art. 13: https://normas.gba.gob.ar/documentos/xkD5roUA.html). La asistencia entre cuarteles de la zona está documentada: el 11/12/2023 bomberos de La Dulce y de Orense ayudaron en un incendio de campo junto al casco urbano de San Cayetano (Ecos Diarios: https://elecos.com.ar/incendio-de-grandes-dimensiones-en-san-cayetano)."
+    },
+    {
+      "osm": "node/6222248533",
+      "organismo": "Bomberos",
+      "partido": "San Cayetano",
+      "fuera_del_partido": true,
+      "fuente": "Cuartel de un partido vecino que asiste al de Necochea: entra al oeste del partido por la RP 75 y la RN 228. Esa cobertura la informa un colaborador que vive en el partido (01/10/2026). Los cuerpos de bomberos voluntarios \"integrarán una organización operativa regional\" destinada \"a actuar en forma conjunta y solidaria ante situaciones de riesgo\" (Decreto provincial 4601/1990, reglamentario de la Ley 10.917, art. 13: https://normas.gba.gob.ar/documentos/xkD5roUA.html). La asistencia entre cuarteles de la zona está documentada: el 11/12/2023 bomberos de La Dulce y de Orense ayudaron en un incendio de campo junto al casco urbano de San Cayetano (Ecos Diarios: https://elecos.com.ar/incendio-de-grandes-dimensiones-en-san-cayetano). Fundado el 29 de octubre de 1961; sede institucional en Juan Magnin 235 (ficha del Consejo de Federaciones de Bomberos Voluntarios: https://www.bomberosra.org.ar/bomberos/658-bomberos-voluntarios-de-san-cayetano)."
+    },
+    {
+      "osm": "node/5438304772",
+      "organismo": "Bomberos",
+      "partido": "Benito Juárez",
+      "fuera_del_partido": true,
+      "fuente": "Cuartel de un partido vecino que asiste al de Necochea: cubre los incendios del norte del partido por la RP 86. Esa cobertura la informa un colaborador que vive en el partido (01/10/2026). Los cuerpos de bomberos voluntarios \"integrarán una organización operativa regional\" destinada \"a actuar en forma conjunta y solidaria ante situaciones de riesgo\" (Decreto provincial 4601/1990, reglamentario de la Ley 10.917, art. 13: https://normas.gba.gob.ar/documentos/xkD5roUA.html). Fundado el 2 de junio de 1960; sede institucional en Av. Mitre 174 (ficha del Consejo de Federaciones de Bomberos Voluntarios: https://www.bomberosra.org.ar/bomberos/574-bomberos-voluntarios-de-benito-juarez)."
+    },
+    {
+      "osm": "node/14239988066",
+      "organismo": "Bomberos",
+      "partido": "Lobería",
+      "fuera_del_partido": true,
+      "fuente": "Cuartel de un partido vecino que asiste al de Necochea. Trabajó en el incendio que el 17/12/2020 afectó un pinar, campos y un sector de Costa Bonita, junto a los bomberos de Necochea y Quequén (Municipio de Necochea: https://necochea.gov.ar/se-controlo-un-incendio-que-afecto-un-pinar-campos-y-un-sector-de-costa-bonita/); la ayuda también va en sentido inverso: en enero de 2024 bomberos de Necochea y Quequén asistieron en un incendio en Moromar, en el partido de Lobería (Ecos Diarios: https://elecos.com.ar/bomberos-de-la-region-en-feroz-incendio-en-moromar). Depende de la Policía de la Provincia de Buenos Aires; en 2013 sumó cinco efectivos (Municipio de Lobería: https://loberia.gov.ar/?q=content/mas-personal-al-cuartel-bomberos)."
+    }
+  ]
+}

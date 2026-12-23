@@ -1,0 +1,16 @@
+{
+  "name": "Mapa para la gestión del riesgo del partido de Necochea",
+  "short_name": "Riesgos Necochea",
+  "description": "Mapa para la gestión del riesgo en el partido de Necochea, hecho con datos abiertos.",
+  "lang": "es-AR",
+  "start_url": "./mapa.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#1f4e79",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

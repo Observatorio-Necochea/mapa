@@ -1,0 +1,60 @@
+# Archivo de alertas del SMN que alcanzan al partido (scripts/archivar_alertas_smn.py).
+# Corre cada hora (decisión de Sebastián, 25/11/2026; del 03/11/2026 al 25/11/2026 corría cada 15 minutos)
+# y hace un commit en main solo si entró una alerta nueva.
+# Las tareas programadas de GitHub corren únicamente en la rama principal.
+name: Archivo de alertas del SMN
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alertas-smn
+  cancel-in-progress: false
+
+jobs:
+  archivar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Siempre la última versión de main: sin "ref", una corrida que esperó en la cola arranca del commit que había
+      # cuando la pidieron y choca con lo que guardó la corrida anterior (falla del 21/12/2026).
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Leer el canal del SMN
+        run: python3 scripts/archivar_alertas_smn.py
+
+      - name: Guardar si hubo alertas nuevas
+        run: |
+          archivo=docs/datos/alertas_smn.json
+          base=$(git rev-parse HEAD)
+          if git diff --quiet -- "$archivo"; then
+            echo "Sin alertas nuevas para el partido."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$archivo"
+          git commit -m "Alertas del SMN: archivo actualizado"
+          for intento in 1 2 3; do
+            git fetch origin main
+            # Si alguien cambió el archivo durante la lectura (por ejemplo, una carga a mano), no se mezclan las dos
+            # versiones: vale la de main, y la próxima corrida vuelve a leer el canal a partir de ella.
+            if ! git diff --quiet "$base" FETCH_HEAD -- "$archivo"; then
+              echo "::warning::El archivo de alertas cambió en main durante la lectura: lo actualiza la próxima corrida."
+              exit 0
+            fi
+            git rebase FETCH_HEAD
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::No se pudo subir el archivo de alertas en 3 intentos."
+          exit 1

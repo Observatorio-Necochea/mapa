@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodología del mapa para la gestión del riesgo de Necochea</title>
+  <meta name="description" content="Qué representa cada capa del mapa para la gestión del riesgo del partido de Necochea, qué no representa, sus fuentes, licencias y limitaciones.">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1><a href="./" title="Ir al inicio: Observatorio Necochea"><span class="titulo-largo">Mapa para la gestión del riesgo del partido de Necochea</span><span class="titulo-medio">Gestión del riesgo · Necochea</span><span class="titulo-corto">Riesgos Necochea</span></a></h1>
+    <a class="obra-cabecera" href="metodologia.html#colectivo" title="Sitio en construcción: es un proyecto colectivo y abierto">
+      <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><defs><pattern id="rayas-mini" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#2b2b2b"/><rect x="2" width="2" height="4" fill="#f2b705"/></pattern></defs><rect x="3" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="13" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="1" y="5" width="16" height="4.5" rx="0.8" fill="url(#rayas-mini)" stroke="#2b2b2b" stroke-width="0.6"/><path d="M20 6 L23.5 19 H16.5 Z" fill="#e8590c"/><path d="M19 10.5 H21 L21.7 13.2 H18.3 Z" fill="#fff"/></svg>
+      <span class="obra-texto">En construcción</span>
+    </a>
+    <nav>
+      <a class="ir-inicio" href="./">Inicio</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="metodologia.html" aria-current="page">Metodología</a>
+    </nav>
+    <!-- Formulario del inventario local (KoboToolbox); el mismo enlace está en datos/fuentes.json (url_formulario). -->
+    <a class="boton-colaborar" href="https://ee.kobotoolbox.org/x/JsHKYrg5" target="_blank" rel="noopener"
+       title="Formulario para sumar un evento adverso o una vulnerabilidad que ya publicó un medio, un organismo oficial o un fallo judicial. No es un canal de denuncias ni de reclamos. Se publica después de revisarlo."><span class="largo">Sumar una noticia</span><span class="corto">Sumar</span></a>
+  </header>
+
+  <main class="documento">
+    <h1>Metodología</h1>
+    <div class="en-construccion" role="note">
+      <svg class="dibujo-obra" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+        <defs><pattern id="rayas-obra" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#2b2b2b"/><rect x="4" width="4" height="8" fill="#f2b705"/></pattern></defs>
+        <rect x="8" y="14" width="3" height="32" fill="#6b6b6b"/><rect x="37" y="14" width="3" height="32" fill="#6b6b6b"/>
+        <rect x="3" y="12" width="42" height="9" rx="1.5" fill="url(#rayas-obra)" stroke="#2b2b2b"/>
+        <rect x="3" y="27" width="42" height="7" rx="1.5" fill="url(#rayas-obra)" stroke="#2b2b2b"/>
+        <circle cx="24" cy="7" r="3.5" fill="#f2b705" stroke="#2b2b2b"/>
+        <path d="M53 14 L61 44 H45 Z" fill="#e8590c"/><path d="M50.3 24 H55.7 L57.1 29.5 H48.9 Z" fill="#fff"/>
+        <rect x="43" y="43" width="20" height="3" rx="1" fill="#c2410c"/>
+      </svg>
+      <p><strong>Sitio en construcción.</strong></p>
+    </div>
+    <p class="aviso no-denuncias"><strong>Esto no es un canal de denuncias ni de reclamos:</strong> el inventario solo registra hechos que ya publicó un medio, un organismo oficial o un fallo judicial, con su enlace. Para un reclamo al Municipio, la línea 147 del <a href="https://necochea.gov.ar/atencion-al-vecino/" target="_blank" rel="noopener">Sistema Único de Atención Vecinal</a> (las 24 horas, todos los días); para otros reclamos, el organismo que corresponda; ante una emergencia, 911, 100 (bomberos), 103 (Defensa Civil) o 107 (emergencias médicas).</p>
+    <p>Este mapa reúne, para el partido de Necochea, datos abiertos sobre tres amenazas: inundaciones y anegamientos, incendios de pastizal y rurales, y actividad portuaria e industrial. Es una pieza de divulgación. No es un mapa oficial de riesgo, no tiene valor normativo y no reemplaza la información de Defensa Civil ni de los organismos competentes.</p>
+
+    <h2 id="por-que">Por qué un mapa para gestionar el riesgo</h2>
+    <p>El riesgo es una condición latente: anuncia daños que todavía no ocurrieron. Esa latencia es lo que permite actuar antes. Allan Lavell lo dice así: "Si no hubiese preaviso de condiciones de desastre futuro, estaríamos sujetos a la suerte y la pasividad en cuanto a decisiones concientes sobre la intervención" (Lavell, 2007, p. 9). Por eso la gestión del riesgo empieza por conocerlo, y ese conocimiento tiene un lugar: "El riesgo de desastre se manifiesta en territorios definidos y circunscritos" (p. 17), y su "expresión más fiel" está "en los niveles micro-sociales y micro-territoriales (los niveles locales, comunitarios, y familiares)" (p. 18). "La gestión se impulsa mejor desde los lugares en que el problema se siente y se sufre y la conciencia del riesgo se plasma" (p. 25).</p>
+    <p>Este sitio no es un mapa de riesgos en el sentido clásico, que marca zonas de probabilidad alta, media y baja. Se acerca más a lo que el mismo autor llama un sistema de información para la gestión: una "base de conocimiento de las amenazas, vulnerabilidades y riesgos, de vigilancia y alerta, de capacidad de respuesta y de procesos de gestión, al servicio de las instituciones y de la población" (p. 41). Por eso reúne amenazas, lo que queda expuesto, las capacidades de respuesta, las líneas vitales y la historia de los eventos del partido, incluidos los chicos, que anuncian los grandes. Por eso también está en construcción: "Las amenazas y vulnerabilidades, en fin, el riesgo, no son condiciones estáticas, sino más bien dinámicas y cambiantes" (p. 20).</p>
+    <p>Hay además una razón normativa. Desde 2021, los "Lineamientos para la elaboración del Plan de Gestión Integral del Riesgo" de la Provincia de Buenos Aires le piden a cada municipio, entre otras cosas, un registro de los eventos con "series históricas de datos", un mapa de riesgos con actualización periódica y al alcance "del público en general", y "mapas de respuestas" que indiquen "el lugar físico donde se alojan los recursos" (Ministerio de Seguridad de la Provincia de Buenos Aires, 2021, pp. 3-5). En Necochea no encontramos publicado ese plan ni una ordenanza de gestión del riesgo (búsquedas del 27 y 28/09/2026 en el sitio del municipio y en el Digesto del Concejo Deliberante). Este mapa no lo reemplaza: reúne, con datos abiertos, el material de base que un plan así necesita.</p>
+
+    <h2 id="destinatarios">A quién está dirigido</h2>
+    <p>El mapa le habla, ante todo, a quienes hacen circular la información: periodistas, docentes, estudiantes e investigadores, organizaciones barriales y sociales y equipos técnicos. Cada capa trae su origen, su fecha y sus limitaciones para que puedan citarla, discutirla o reutilizarla en su propio trabajo sin depender de este sitio.</p>
+    <p>La comunidad no es solo destinataria: también es coproductora. Quien vive en el partido conoce hechos que ningún registro oficial guardó, y puede sumarlos al inventario desde el botón "Sumar una noticia", con el enlace a la nota, el documento o el fallo que los respalda. Cada aporte se revisa antes de publicarse.</p>
+
+    <h2>Qué muestra y qué no</h2>
+    <p>El riesgo de desastre surge de combinar una amenaza con la exposición y la vulnerabilidad de lo que está expuesto. Este mapa no calcula esa combinación: muestra piezas sueltas. Algunas capas registran indicios de una amenaza (los focos de calor), otras ubican elementos que pueden originar un evento (silos, tanques, industrias, líneas de energía) o que quedarían expuestos a él (planta urbana, escuelas, centros de salud) y otras sirven de referencia para leer las demás (la hidrografía, el límite del partido). Ninguna capa, sola o combinada con otras, dice cuánto riesgo hay en un lugar.</p>
+    <p><strong>La cuenca, entera.</strong> Necochea y Quequén están en la desembocadura del río Quequén Grande, cuya cuenca ocupa unos 9.800 km² repartidos entre siete partidos; menos de un cuarto está dentro del partido de Necochea. Lo que ocurre aguas arriba (lluvias intensas, anegamientos, obras de drenaje) puede originar el problema, y el impacto se concentra aguas abajo, donde vive la mayor parte de la población. Por eso la capa de la cuenca y su red hídrica no se recortan por el límite del partido: al activarlas, el mapa se aleja para mostrarlas completas. Ninguna fuente abierta revisada registra los canales de la cuenca; esa ausencia es un dato, no una prueba de que no existan.</p>
+    <p>El grupo "Condiciones de vulnerabilidad" tampoco mide la vulnerabilidad. La capa de barrios populares muestra algunas condiciones materiales (acceso a servicios, tenencia de la tierra), que son solo una parte del problema: "la vulnerabilidad no puede considerarse sinónimo de pobreza. Mientras que la pobreza se refiere a necesidades insatisfechas, la vulnerabilidad se refiere a una falta de capacidad de defenderse y superar una crisis" (Maskrey, 1998, p. 12, siguiendo a Chambers, 1989). La organización de cada barrio, sus redes de ayuda y su relación con el Estado pesan tanto como las carencias, y ningún registro abierto las mide.</p>
+    <p>La regla del proyecto es no inventar, estimar ni simular datos para completar una capa. Cuando no hay un dato abierto que se pueda verificar, la capa figura como <strong>"pendiente de fuente"</strong> y no se dibuja nada en su lugar.</p>
+
+    <h2>Cómo se verifica cada capa</h2>
+    <p>Los datos se descargan con scripts en Python que están en el repositorio (carpeta <code>scripts</code>). Cada descarga queda registrada con su dirección, fecha y huella digital (SHA-256). Una capa se publica como verificada solo si pasa cuatro controles automáticos:</p>
+    <ol>
+      <li>el archivo existe, es GeoJSON válido y tiene elementos;</li>
+      <li>todos los elementos tocan el partido;</li>
+      <li>ningún elemento corresponde a vigilancia o seguridad (ver "Exclusiones");</li>
+      <li>la página de licencia de la fuente contiene, al momento de la verificación, la frase que declara esa licencia.</li>
+    </ol>
+    <p>El recorte al partido se hace con el límite del IGN, de origen catastral y con más de 32.000 vértices: un punto entra si cae dentro; una línea o un polígono entra si al menos uno de sus vértices cae dentro, de modo que un río o una ruta que cruza el límite se ve completo.</p>
+
+    <h2>Focos de calor: cómo leerlos</h2>
+    <p>Las dos capas de incendios vienen del sistema FIRMS de la NASA. Cada punto es el centro de un píxel en el que un satélite detectó una temperatura anómala en el momento de su pasada. Eso tiene consecuencias que conviene tener presentes:</p>
+    <ul>
+      <li><strong>Un foco de calor no es un incendio confirmado.</strong> Puede ser una quema agrícola, una fuente industrial o un falso positivo.</li>
+      <li>No mide superficie quemada. Un incendio grande puede generar muchos focos, y uno chico o breve puede no generar ninguno.</li>
+      <li>MODIS trabaja con píxeles de alrededor de 1 km y VIIRS con píxeles de alrededor de 375 m. Las nubes y la hora de paso del satélite provocan omisiones.</li>
+      <li>MODIS y VIIRS pueden detectar el mismo fuego. Las dos capas no se suman.</li>
+      <li>Cada foco trae un "tipo" inferido por FIRMS: 0, presunto incendio de vegetación; 1, volcán activo; 2, otra fuente terrestre estática; 3, costa afuera. No se filtró ninguno: el tipo se muestra al tocar el punto.</li>
+      <li>La hora es la de la pasada del satélite, en tiempo universal coordinado (UTC). No se convierte a hora local porque el huso de la Argentina cambió en algunos años de la serie.</li>
+    </ul>
+    <p>El aviso legal que acompaña los datos de FIRMS dice textualmente:</p>
+    <blockquote lang="en">"Due to the spatial resolution and other characteristics of these data, their use for tactical decision-making or informing about conditions at a local scale are not advised."</blockquote>
+    <p>En castellano (traducción propia): por la resolución espacial y otras características de estos datos, no se aconseja usarlos para tomar decisiones tácticas ni para informar sobre condiciones a escala local. Por eso estas capas sirven para ver patrones a lo largo de los años, no para seguir un incendio en curso ni para ubicar con precisión un foco.</p>
+
+    <h2 id="ficha">El partido en las estadísticas nacionales</h2>
+    <p>Además de las capas, el Instituto Geográfico Nacional publica indicadores de riesgo por partido. No se dibujan en el mapa porque son un solo valor para todo el partido (o para toda la región), pero ayudan a ubicar a Necochea en contexto.</p>
+    <div id="ficha-partido"><p>Cargando…</p></div>
+
+    <h2 id="inventario">Inventario local de eventos y vulnerabilidades</h2>
+    <p>Además de reutilizar datos de otros organismos, el proyecto arma su propio registro: eventos adversos ocurridos en el partido y vulnerabilidades observadas, tal como los reportaron los medios locales. Sigue la lógica de la base DesInventar, que desde 1970 registra desastres a partir de fuentes periodísticas y oficiales, para que los datos locales se puedan comparar con los de esa base.</p>
+    <p>Pueden cargar registros varias personas, mediante un <a href="https://ee.kobotoolbox.org/x/JsHKYrg5" rel="noopener">formulario de KoboToolbox</a> que no pide cuenta ni datos personales. Ninguno se publica sin una revisión previa, con estas reglas:</p>
+    <ul>
+      <li><strong>Sin nota, no hay registro.</strong> Cada evento o vulnerabilidad lleva el medio, el título, la fecha y el enlace a la nota que lo informa.</li>
+      <li><strong>Sin datos personales.</strong> Ni nombres de personas ni domicilios particulares. Las vulnerabilidades se registran en espacios públicos o por barrio, nunca por vivienda.</li>
+      <li><strong>Ubicación prudente.</strong> Como en DesInventar, la unidad es la localidad o el barrio. Solo se marca un punto exacto cuando la nota nombra un lugar público concreto (una esquina, un puente, una escuela). Una dirección no se convierte en coordenadas.</li>
+      <li><strong>Sin copiar las notas.</strong> Se registran datos y el enlace, no el texto.</li>
+    </ul>
+    <p>La clasificación sigue la <a href="https://www.desinventar.org/docs/DesInventar-GuiaMetodologica-2.pdf">Guía Metodológica de DesInventar</a> (versión 8.1.9, 2009), en castellano, con sus tipos de evento y sus variables de efectos. Tres aclaraciones. Los incendios y las explosiones incluyen los de origen humano o tecnológico, como en esa guía (la versión internacional en inglés los limita a los inducidos por fenómenos naturales). "Afectados" son las personas con efectos indirectos, como cortes de servicios o aislamiento; los que sufrieron daño directo son "damnificados". Y cuando una nota informa familias en lugar de personas, la cifra se anota tal cual en las observaciones: la guía propone convertirla a personas, pero eso sería estimar. Un efecto sin cifra significa que la nota no la dio, no que fue cero.</p>
+    <p>Cuando un registro no marca un punto propio, el mapa lo muestra en el punto de su localidad, junto con los demás de la misma localidad: ese punto no es el lugar del evento.</p>
+    <p>Los registros aprobados se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0</a>, citando "Inventario local de eventos y vulnerabilidades del partido de Necochea". No es un registro oficial ni completo: refleja lo que publicaron los medios y lo que cargaron los colaboradores.</p>
+
+    <h2>Capas, fuentes y limitaciones</h2>
+    <p>Esta sección se genera a partir del mismo registro que usa el mapa (<code>datos/capas.json</code>), así que siempre muestra el estado de la última verificación.</p>
+    <div id="fichas"><p>Cargando…</p></div>
+
+    <h2>Dónde seguir la situación actual</h2>
+    <p>Este mapa reúne registros históricos y elementos fijos: no sirve para seguir un evento en curso. Para la situación del momento están las fuentes oficiales de monitoreo:</p>
+    <ul>
+      <li><strong>Humedad del suelo</strong>, Autoridad del Agua de la provincia: <a href="https://ada.gba.gov.ar/humedad-suelo/">ada.gba.gov.ar/humedad-suelo</a>. Informes de estado hídrico elaborados con imágenes satelitales.</li>
+      <li><strong>Red hidrométrica</strong>, Autoridad del Agua: <a href="https://ada.gba.gov.ar/red-hidrometrica/">ada.gba.gov.ar/red-hidrometrica</a>. Estaciones que miden el nivel de los ríos y el de la napa freática. Sus mediciones se consultan en el visor de la ADA: <a href="https://gis.ada.gba.gov.ar/gis/?l=red_hidrometrica">estaciones hidrométricas</a> y <a href="https://gis.ada.gba.gov.ar/gis/?l=freatimetros">freatímetros</a>.</li>
+      <li><strong>Alertas meteorológicas</strong>, Servicio Meteorológico Nacional: <a href="https://www.smn.gob.ar/alertas">smn.gob.ar/alertas</a>.</li>
+      <li><strong>Índice de peligro de incendio</strong>, Servicio Meteorológico Nacional: <a href="https://www.smn.gob.ar/indices_peligro_fuego">smn.gob.ar/indices_peligro_fuego</a>. Es un índice meteorológico diario, no un registro de incendios.</li>
+      <li><strong>Focos de calor en tiempo casi real</strong>, NASA FIRMS: <a href="https://firms.modaps.eosdis.nasa.gov/map/">firms.modaps.eosdis.nasa.gov/map</a>. Valen las mismas advertencias que para las capas de este mapa: un foco de calor no es un incendio confirmado.</li>
+    </ul>
+    <p><strong>Un vacío en el mar.</strong> El Servicio de Hidrografía Naval emite avisos y alertas de crecida para la costa atlántica bonaerense, pero su área va de Mar del Plata a San Clemente del Tuyú: la costa de Necochea queda afuera. Tampoco publica lecturas del mareógrafo de Puerto Quequén: según respondió el propio SHN por correo (28/09/2026), esa estación está desinstalada, a la espera de un equipo nuevo, y se trabaja para ampliar los avisos de crecida hacia el sur, hasta la zona de Bahía Blanca. Mientras tanto, ante una sudestada ningún aviso del SHN sobre el nivel del mar alcanza al partido (sitio del SHN, hidro.gov.ar, consultado el 27/09/2026; no se enlaza porque sus condiciones de uso piden autorización para hacerlo). Para la marea en el puerto, el SHN remite a la página de datos meteorológicos y oceanográficos del Puerto Quequén: <a href="https://www.puertoquequenmetocean.com/tide" rel="noopener">puertoquequenmetocean.com/tide</a>.</p>
+    <p><strong>Cobertura móvil.</strong> Este mapa no muestra la cobertura de telefonía celular. Para verla por operador (Claro, Movistar y Personal) hay un mapa de nPerf con mediciones de usuarios de su aplicación: <a href="https://www.nperf.com/es/map/AR/3430443.Necochea">nperf.com/es/map/AR/3430443.Necochea</a>. No es una fuente oficial, mide la velocidad que registraron quienes hicieron la prueba y no indica dónde están las antenas ni si resisten un corte de energía. Sus datos son de nPerf, que los ofrece en CSV bajo presupuesto, y no se reutilizan aquí.</p>
+    <p>Ante una emergencia, las indicaciones que valen son las de Defensa Civil y los canales oficiales del municipio.</p>
+
+    <h2 id="playa">Mapa de servicios de playa</h2>
+    <p>Este mapa reúne los servicios de la costa de Necochea y Quequén para la temporada 2026-2027: guardavidas, salud, organismos de respuesta, forestaciones, circulación de vehículos y bajadas 4x4. No es un mapa oficial.</p>
+    <p>Los puestos de guardavidas son los que anunció el Municipio el 26 de noviembre; puede haber otros funcionando. Las postas sanitarias de verano todavía no figuran: falta una fuente de esta temporada.</p>
+    <p>El viento lo mide el anemómetro del Puerto Quequén. En otros sectores de la playa puede ser distinto.</p>
+    <p>El origen de cada dato está en el <a href="https://github.com/Observatorio-Necochea/mapa/blob/main/DATOS.md">repositorio</a>.</p>
+
+    <h2 id="observaciones">Observaciones del Observatorio</h2>
+    <p>A veces la portada muestra, aparte de las alertas, una "Observación del Observatorio": una lectura propia, por ejemplo del avance de la lluvia en el radar, cruzada con otros datos. No es una alerta oficial ni la reemplaza: lleva su hora, de dónde sale y una vigencia corta, y desaparece sola al vencer, porque una lectura de radar envejece en minutos. Ante una alerta, vale lo que diga el Servicio Meteorológico Nacional.</p>
+
+    <h2 id="pronostico">Pronóstico de la portada</h2>
+    <p>La portada muestra, debajo de las alertas, el tiempo actual en Necochea y el pronóstico de los tres días siguientes: estado del cielo, temperaturas, viento y probabilidad de lluvia. Los datos son de <a href="https://open-meteo.com/">Open-Meteo</a> (licencia CC BY 4.0, uso no comercial gratuito) y los pide el navegador de cada visitante; el proyecto no los guarda. Es un pronóstico calculado por modelos numéricos para el punto de Necochea - Quequén del IGN, no el pronóstico oficial del Servicio Meteorológico Nacional, y puede no coincidir con él. Ante una alerta, vale lo que diga el SMN: por eso el pronóstico va debajo de las alertas. Sin conexión se muestra el último pronóstico guardado en el teléfono, solo si tiene menos de 12 horas.</p>
+
+    <h2 id="alertas">Alertas del SMN que alcanzaron al partido</h2>
+    <p>El Servicio Meteorológico Nacional publica sus alertas y avisos en un canal abierto (formato CAP, licencia CC BY 4.0), pero ese canal solo muestra lo vigente: no guarda historia. Por eso el proyecto arma su propio archivo, que se actualiza solo cada hora y registra cada alerta o aviso cuya zona toca el partido. Empieza el día en que se encendió: no hay registros anteriores.</p>
+    <p>Las alertas se muestran en la portada. Cada una rige desde que el SMN la emite hasta que vence, aunque el fenómeno se espere para más tarde: al lado de cada una se lee desde cuándo se espera o hasta cuándo dura. Las alertas salen de lo que el SMN sigue publicando en su canal en la última revisión del archivo, que deja solo la versión más reciente de cada alerta: si el SMN corrige una alerta, se muestra la corrección y no la versión anterior.</p>
+    <p>El canal del SMN a veces falla: no entrega ningún mensaje, o los entrega pero ninguno nuevo durante horas. El SMN renueva sus alertas todos los días a las 6 y a las 18, así que si el mensaje más nuevo del canal, para todo el país, tiene más de 16 horas, el canal se da por quieto. En los dos casos el sitio no dice "sin alertas": avisa que no puede confirmarlo y remite a la página del SMN. Que cada renovación deje un mensaje nuevo en el canal es una inferencia del proyecto, por eso el aviso dice que el canal "puede estar atrasado".</p>
+    <p>El SMN emite una misma alerta como varios mensajes, uno por zona; acá se agrupan los que comparten evento y vigencia. El nivel se muestra con el color de alerta que usa la gente: amarilla para la severidad moderada del estándar CAP, naranja para la severa y roja para la extrema. El mensaje CAP de una alerta no trae el color, solo la severidad: la correspondencia es la convención que adopta el proyecto, y en esta tabla se deja también la severidad entre paréntesis. Que una alerta haya alcanzado al partido no significa que el fenómeno haya ocurrido ni que haya causado daños: para eso está el inventario local.</p>
+    <div id="alertas-smn"><p>Cargando…</p></div>
+
+    <h2>Exclusiones</h2>
+    <p>El mapa no incluye, en ninguna capa, la ubicación de cámaras de videovigilancia ni datos personales. En las consultas a OpenStreetMap se descartan de forma explícita los elementos etiquetados como <code>man_made=surveillance</code> o con claves de vigilancia, primero en la consulta y otra vez al procesar. De cada elemento se conservan solo las etiquetas que describen qué es (nombre y tipo), no teléfonos, correos ni otros datos de contacto. De las capas del Instituto Geográfico Nacional quedan afuera las instalaciones militares, las instituciones penitenciarias y los puestos de control; y en las estaciones de servicio se descartan los nombres, que identifican a sus titulares.</p>
+    <p>Los cuerpos que intervienen en la gestión del riesgo sí se muestran, juntos, en la capa "Organismos de respuesta": policía, Prefectura Naval, bomberos, Defensa Civil, el Centro Operativo de Monitoreo (como espacio físico; sus cámaras, no), guardavidas, guardaparques y Cruz Roja. Saber dónde están es parte de la gestión del riesgo: ante un temporal trabajan en conjunto, y la policía suele ser el primer contacto. Los lugares de refugio van en su propia capa. El único designado por Defensa Civil ante catástrofes es el Polideportivo Municipal (dato aportado por el autor; no se encontró un documento público); la Parroquia Nuestra Señora de la Medalla Milagrosa figura como refugio para personas en situación de calle, que no depende de Defensa Civil. Ante una emergencia, el lugar de evacuación lo indica Defensa Civil.</p>
+
+    <h2>Uso sin conexión</h2>
+    <p>El sitio se puede instalar como aplicación en el celular o la computadora. Una vez abierto con conexión, las páginas y las capas que ya se vieron quedan guardadas y se pueden consultar sin red. <strong>El mapa de fondo necesita conexión:</strong> la política de uso de las teselas de OpenStreetMap prohíbe guardarlas para uso sin conexión, así que sin red las capas se ven sobre un fondo liso.</p>
+
+    <h2 id="contacto">Contacto y correcciones</h2>
+    <p>Para avisar de un error, pedir que se rectifique o se suprima un dato, o consultar una fuente, escribí a <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a>. No es un canal de denuncias ni de emergencias.</p>
+    <h2>Licencias y atribución</h2>
+    <ul>
+      <li>Mapa de fondo y capas derivadas de OpenStreetMap: © colaboradores de OpenStreetMap, bajo la <a href="https://www.openstreetmap.org/copyright">Open Database License (ODbL)</a>. Los archivos derivados que publica este proyecto se distribuyen bajo la misma licencia.</li>
+      <li>Límite del partido, hidrografía oficial, curvas de nivel, ferrocarril, rutas, vegetación, energía, industria, puerto y elementos expuestos: FUENTE: Instituto Geográfico Nacional de la República Argentina. Se usan según sus <a href="https://www.ign.gob.ar/descargas/tyc1.html">términos y condiciones</a>, que permiten reutilizar la información de forma libre y gratuita citando la fuente y la fecha de los datos originales. Cuando el IGN no informa esa fecha, la ficha de la capa lo dice.</li>
+      <li>Focos de calor: NASA FIRMS. Los datos de misiones de la NASA sin otra marca se publican como CC0, según la <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy">política de uso de datos de Earthdata</a>; se citan y se enlaza el <a href="https://firms.modaps.eosdis.nasa.gov/download/Readme.txt">aviso legal de FIRMS</a>, como pide la fuente.</li>
+      <li>Código del sitio y de los scripts: licencia MIT. Los datos no se relicencian: cada uno conserva la licencia de su fuente.</li>
+    </ul>
+
+    <h2>Referencias</h2>
+    <p>La base conceptual completa del proyecto, con las citas y la bibliografía de la carrera, está en <a href="https://github.com/Observatorio-Necochea/mapa/blob/main/MARCO_CONCEPTUAL.md">MARCO_CONCEPTUAL.md</a>.</p>
+    <ul class="referencias">
+      <li>Lavell, A. (2007). <em>Apuntes para una reflexión institucional en países de la Subregión Andina sobre el enfoque de la gestión del riesgo</em>. Comunidad Andina, Proyecto PREDECAN.</li>
+      <li>Maskrey, A. (1998). El riesgo. En A. Maskrey (Ed.), <em>Navegando entre brumas: La aplicación de los sistemas de información geográfica al análisis de riesgo en América Latina</em> (pp. 4-23). Red de Estudios Sociales en Prevención de Desastres en América Latina (LA RED).</li>
+      <li>Ministerio de Seguridad de la Provincia de Buenos Aires. (2021). <em>Resolución 367/2021. Lineamientos para la elaboración del Plan de Gestión Integral del Riesgo</em> (Anexo Único IF-2021-07542884-GDEBA-SSEMMSGP). <a href="https://normas.gba.gob.ar/ar-b/resolucion/2021/367/233391">https://normas.gba.gob.ar/ar-b/resolucion/2021/367/233391</a></li>
+    </ul>
+
+    <h2 id="colectivo">Un proyecto colectivo</h2>
+    <p>El mapa no es de una persona: se construye entre quienes conocen el territorio y aportan datos, correcciones y lecturas. Se puede sumar un evento o una vulnerabilidad con el formulario del botón "Sumar una noticia", cargar lugares en OpenStreetMap o proponer cambios en el <a href="https://github.com/Observatorio-Necochea/mapa">repositorio</a>. Lo empezó Juan Sebastián Bértole, estudiante del <a href="https://iuv.edu.ar/index.html" rel="noopener">Instituto Universitario Vucetich</a>. El registro completo de fuentes, con las que se descartaron y por qué, está en <a href="https://github.com/Observatorio-Necochea/mapa/blob/main/DATOS.md">DATOS.md</a>.</p>
+  </main>
+
+  <script src="js/metodologia.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  </script>
+</body>
+</html>
