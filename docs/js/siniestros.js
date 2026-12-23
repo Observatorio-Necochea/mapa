@@ -24,7 +24,8 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const mesTexto = (m) => { const [mm, aa] = String(m).split("-"); return `${MESES[+mm - 1] || m} de ${aa}`; };
   const mesCorto = (m) => MESES[+String(m).split("-")[0] - 1]?.slice(0, 3) || m;
-  const ordenFecha = (f) => { const [d, m, a] = String(f || "").split("-"); return (a || "0000") + (m || "00") + (d || "00"); };
+  // Los registros con resguardo de identidad traen solo el mes ("MM-AAAA").
+  const ordenFecha = (f) => { const p = String(f || "").split("-"), [d, m, a] = p.length === 2 ? ["00", ...p] : p; return (a || "0000") + (m || "00") + (d || "00"); };
   const contar = (arr, fn) => { const c = new Map(); for (const x of arr) for (const k of [].concat(fn(x))) if (k) c.set(k, (c.get(k) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); };
   const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -97,6 +98,10 @@
     if (/^https?:\/\//.test(url)) window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  // Resguardo de identidad (regla de CLAUDE.md, 23/12/2026): el registro cuenta en los totales y los gráficos, pero
+  // no lleva relato, título, medio, enlace, localidad ni día (scripts/resguardo.py).
+  const RESGUARDO = "Sin relato ni enlaces, para resguardar la identidad de las personas involucradas.";
+
   function siniestroHtml(s) {
     const chips = [];
     if (s.fallecidos) chips.push([`${plural(s.fallecidos, "persona fallecida", "personas fallecidas")}`, "fatal"]);
@@ -112,13 +117,13 @@
       s.localidad && s.localidad !== s.partido ? s.localidad : null, s.zona && s.zona !== "Planta urbana" && s.zona !== "Sin dato" ? s.zona : null].filter(Boolean).join(", ");
     const vs = s.vehiculos.map((v, i) => (i ? v.toLowerCase() : v));
     const vehiculos = vs.length ? (vs.length > 1 ? `${vs.slice(0, -1).join(", ")} y ${vs[vs.length - 1]}` : vs[0]) : "Vehículos sin dato";
-    return `<li class="hecho" id="${esc(s.id)}"><div class="cuando">${fechaHtml(s)}</div><div>
+    return `<li class="hecho" id="${esc(s.id)}"><div class="cuando">${s.resguardo ? `<b>${esc(mesTexto(s.mes))}</b>` : fechaHtml(s)}</div><div>
       <p class="familia ${color(s.tipo)}"><i aria-hidden="true"></i>${esc(s.tipo === "Sin dato" ? "Tipo sin dato" : s.tipo)}</p>
       <h3>${esc(vehiculos)}</h3>
       <div class="lugar">${esc(lugar)}</div>
-      <p>${esc(s.descripcion)}</p>
+      <p>${esc(s.resguardo ? RESGUARDO : s.descripcion)}</p>
       ${chips.length ? `<ul class="chips">${chips.map(([t, c]) => `<li${c ? ` class="${c}"` : ""}>${esc(t)}</li>`).join("")}</ul>` : ""}
-      <ul class="fuentes">${s.notas.map((n) => `<li>${nota(n.enlace, n.titulo || n.medio, `Abrir la nota en ${n.medio} (otra pestaña)`)} <span class="meta">${esc(n.medio)}, ${esc(n.fecha)}${n.seguimiento ? ", seguimiento" : ""}</span></li>`).join("")}</ul>
+      ${s.notas.length ? `<ul class="fuentes">${s.notas.map((n) => `<li>${nota(n.enlace, n.titulo || n.medio, `Abrir la nota en ${n.medio} (otra pestaña)`)} <span class="meta">${esc(n.medio)}, ${esc(n.fecha)}${n.seguimiento ? ", seguimiento" : ""}</span></li>`).join("")}</ul>` : ""}
     </div></li>`;
   }
 
@@ -231,9 +236,10 @@
     informe();
     const conPenal = D.siniestros.filter((s) => s.penal);
     $("sv-m-penal").textContent = `En toda la base: ${conPenal.filter((s) => s.penal === "Homicidio culposo").length} con homicidio culposo y ${conPenal.filter((s) => s.penal === "Lesiones culposas").length} con lesiones culposas por el resultado; ${conPenal.filter((s) => s.penal_a_confirmar).length} de ellos quedan a confirmar.`;
+    const conResguardo = D.resguardo?.notas || 0;
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
     if (D.generado) $("sv-pie").textContent = `Datos: relevamiento de notas de prensa del ${D.periodo.desde || ""} al ${D.periodo.hasta || ""}; actualizados el ${D.generado}. Solo fuentes públicas. Sitio en construcción.`;
-    $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.`;
+    $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.${conResguardo ? ` Otras ${conResguardo} corresponden a registros con resguardo de identidad y no se enlazan.` : ""}`;
 
     $("sv-filtros").addEventListener("input", redibujar);
     $("sv-filtros").addEventListener("submit", (ev) => ev.preventDefault());
