@@ -20,7 +20,8 @@ siniestro también está en la base de delitos, se anota su código y no se cuen
 
 Mismas reglas que scripts/armar_seguridad.py, del que se toman la limpieza de calles y nombres y la
 codificación de los links: sin nombres de personas, sin domicilios ni esquinas, sin la dirección de la
-nota escrita en texto plano.
+nota escrita en texto plano. Los registros con resguardo de identidad (regla de CLAUDE.md, lista SINIESTROS de
+scripts/resguardo.py) cuentan en los totales, pero salen sin relato, notas, localidad ni día.
 """
 
 import collections
@@ -32,6 +33,7 @@ import sys
 from armar_seguridad import NOMBRES, link, texto
 from comun import SITIO_DATOS, aviso, escribir_json
 from leer_xlsx import fecha_excel, leer_xlsx
+from resguardo import resguardar_siniestros
 
 DESDE = datetime.date(2026, 1, 1)
 # Último día relevado en los medios. La página muestra esta fecha y no la del último siniestro publicado, que
@@ -321,6 +323,12 @@ def main():
             "notas": ns,
         })
 
+    # El último día se calcula antes del resguardo, que saca las fechas.
+    ultimo = max(datetime.datetime.strptime(s["conocimiento"], "%d-%m-%Y").date() for s in siniestros)
+    siniestros, notas_resguardo, avisos = resguardar_siniestros(siniestros)
+    for a in avisos:
+        aviso(a)
+
     # Mismos controles finales que la base de delitos: ni nombres de la lista ni direcciones en texto plano.
     publicado = json.dumps(siniestros, ensure_ascii=False)
     for p, _ in NOMBRES:
@@ -338,14 +346,13 @@ def main():
     aviso(f"Notas sin link en la planilla: {sin}")
 
     orden = sorted(meses, key=lambda m: m[3:] + m[:2])
-    ultimo = max(datetime.datetime.strptime(s["conocimiento"], "%d-%m-%Y").date() for s in siniestros)
     if ultimo > HASTA_RELEVADO:
         sys.exit(f"La planilla llega al {ultimo:%d-%m-%Y}: actualizar HASTA_RELEVADO ({HASTA_RELEVADO:%d-%m-%Y})")
     hasta = HASTA_RELEVADO
     datos = {
         "generado": datetime.date.today().strftime("%d-%m-%Y"),
         "periodo": {"desde": DESDE.strftime("%d-%m-%Y"), "hasta": hasta.strftime("%d-%m-%Y"), "meses": orden},
-        "siniestros": siniestros,
+        "siniestros": siniestros, "resguardo": {"notas": notas_resguardo},
     }
     escribir_json(SITIO_DATOS / "siniestros.json", datos, compacto=True)
     v = sum(s["verificado"] for s in siniestros)
@@ -353,7 +360,7 @@ def main():
     if faltan:
         sys.exit(f"No están en la planilla: {sorted(faltan)}")
     aviso(f"Fuera de alcance, no se publican ({len(afuera)}): {', '.join(afuera)}")
-    aviso(f"{len(siniestros)} siniestros ({v} verificados) y {sum(len(s['notas']) for s in siniestros)} notas -> docs/datos/siniestros.json")
+    aviso(f"{len(siniestros)} siniestros ({v} verificados) y {sum(len(s['notas']) for s in siniestros)} notas, más {notas_resguardo} con resguardo -> docs/datos/siniestros.json")
     for q, a, b in cambios:
         print("---", q, "\n  antes:", a, "\n  ahora:", b)
 

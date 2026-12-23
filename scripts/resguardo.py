@@ -9,6 +9,9 @@ enlace, localidad, fiscalía ni día.
 Lo usa armar_seguridad.py al final, después de calcular la marca de mayor pena. También se puede correr
 solo, sobre el archivo ya publicado (no hace falta la planilla):  python3 scripts/resguardo.py
 Al sumar una causa: agregar su código acá, con el último estado procesal escrito sin datos que identifiquen.
+
+La misma regla vale para la página de seguridad vial: armar_siniestros.py pasa sus registros por
+resguardar_siniestros(), con los códigos de SINIESTROS.
 """
 
 import collections
@@ -56,6 +59,13 @@ DESCRIPCIONES = {
 # Lo que se conserva de un hecho: solo lo que alimenta los totales y los gráficos.
 CAMPOS_HECHO = ("id", "verificado", "criterio", "mes", "partido", "categoria", "bien", "modalidad", "grado",
                 "arma", "genero", "aprehendidos", "robo_prensa", "mayor_pena")
+
+# Siniestros viales con resguardo (regla del resguardo, CLAUDE.md; aprobado por Sebastián, 23/12/2026).
+SINIESTROS = {"SV-2026-S1-100"}
+
+# Lo que se conserva de un siniestro: solo lo que alimenta los totales, los filtros y los gráficos.
+CAMPOS_SINIESTRO = ("id", "verificado", "criterio", "mes", "partido", "tipo", "vehiculos", "penal", "penal_a_confirmar",
+                    "heridos", "graves", "fallecidos", "fuga", "alcohol", "intervencion", "delitos")
 
 SEXUAL = re.compile(r"sexual|grooming|corrupción de menores", re.I)
 MENOR = re.compile(r"\b(?:[1-9]|1[0-7]) años|\bmenor(?:es)?\b|adolescente|\bniñ|\bhij[ao]|hijastr|\bniet|sobrin|alumn|guardador", re.I)
@@ -114,6 +124,20 @@ def resguardar(hechos, novedades, previo=None):
             avisos.append(f"{c}: tiene {vistas[c]} notas y el estado se escribió con {esperadas}; actualizarlo en CAUSAS")
     resumen = {"notas_hechos": notas_hechos, "medios": dict(medios.most_common())}
     return hs, ns, resumen, avisos
+
+
+def resguardar_siniestros(siniestros):
+    """Devuelve (siniestros, cantidad de notas que no se publican, avisos). Los de la lista SINIESTROS siguen
+    contando en su mes, pero sin relato, notas, localidad ni día. No se informa de qué medios son las notas:
+    con tan pocos registros, la cuenta por medio diría cuáles son."""
+    ss, notas = [], 0
+    for s in siniestros:
+        if s["id"] in SINIESTROS:
+            notas += len(s["notas"])
+            s = {**{k: s[k] for k in CAMPOS_SINIESTRO}, "resguardo": "reserva", "fecha": s["mes"], "exacta": False, "notas": []}
+        ss.append(s)
+    faltan = SINIESTROS - {s["id"] for s in siniestros}
+    return ss, notas, [f"{c}: está en SINIESTROS (resguardo.py) y no en la planilla, revisar" for c in sorted(faltan)]
 
 
 def main():
