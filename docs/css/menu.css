@@ -1,0 +1,89 @@
+/* Barra del sitio: la misma en todas las páginas (pedido de Sebastián, 23/12/2026). El HTML lo escribe
+ * scripts/armar_menu.py entre las marcas "menu:inicio" y "menu:fin"; para sumar una sección se cambia ahí. */
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/josefin-sans/josefin-sans-latin-600-normal.woff2") format("woff2");
+}
+.sitio {
+  position: relative;
+  z-index: 2000;            /* por encima de los controles del mapa */
+  box-sizing: border-box;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  background: #06222e;
+  color: #eef3f6;
+  font: 600 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.sitio * { box-sizing: border-box; }
+.sitio a { color: inherit; text-decoration: none; }
+.sitio a:hover { color: #fff; }
+.sitio :focus-visible { outline: 3px solid #19e3ff; outline-offset: 2px; }
+.sitio-marca { flex: none; font: 600 19px/1 "Josefin Sans", system-ui, sans-serif; padding: 12px 0 8px; margin-right: auto; white-space: nowrap; }
+.sitio-marca span { color: #dcc9a3; }
+.sitio-lista { display: flex; gap: 2px; }
+.sitio-lista a { padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
+.sitio-lista a:hover { background: #123847; }
+.sitio-lista a[aria-current="page"] { background: #dcc9a3; color: #06222e; }
+.sitio .boton-colaborar, .sitio #boton-capas {
+  flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: 8px; font: inherit; color: #fff; white-space: nowrap; cursor: pointer;
+}
+.sitio .boton-colaborar { background: #c2410c; }
+.sitio .boton-colaborar:hover { background: #9a3412; }
+.sitio #boton-capas { display: none; background: none; border-color: #5d7f8c; }
+.sitio .boton-colaborar .corto { display: none; }
+
+/* Celular y pantallas intermedias: un botón "Menú" con todas las secciones. */
+.sitio-menu { display: none; flex: none; }
+.sitio-menu > summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  border: 1px solid #5d7f8c; border-radius: 8px; list-style: none; cursor: pointer;
+}
+.sitio-menu > summary::-webkit-details-marker { display: none; }
+.sitio-menu .rayas { width: 16px; height: 12px; border-block: 2px solid; position: relative; }
+.sitio-menu .rayas::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid; }
+.sitio-menu[open] .rayas { border-color: transparent; }
+.sitio-menu[open] .rayas::before, .sitio-menu[open] .rayas::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid; transform: rotate(45deg); }
+.sitio-menu[open] .rayas::after { transform: rotate(-45deg); }
+.sitio-hoja {
+  position: absolute; top: 100%; left: 0; right: 0;
+  max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto;
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px));
+  background: #06222e; border-top: 1px solid #1d4a5b; box-shadow: 0 18px 30px rgb(0 0 0 / 0.35);
+}
+.sitio-hoja p { margin: 14px 0 2px; font-weight: 500; font-size: 14px; color: #a9c4cd; }
+.sitio-hoja a { display: block; padding: 10px 12px; margin-inline: -12px; border-radius: 8px; font-size: 17px; }
+.sitio-hoja a small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; line-height: 1.35; color: #a9c4cd; }
+.sitio-hoja a[aria-current="page"] { background: #dcc9a3; color: #06222e; }
+.sitio-hoja a[aria-current="page"] small { color: #3d3a2c; }
+
+@media (max-width: 1080px) {
+  .sitio-lista { display: none; }
+  .sitio-menu { display: block; }
+}
+@media (max-width: 760px) {
+  .sitio { height: 52px; gap: 8px; }
+  .sitio #boton-capas { display: inline-flex; min-height: 40px; }
+  .sitio .boton-colaborar { min-height: 40px; }
+  .sitio .boton-colaborar .largo { display: none; }
+  .sitio .boton-colaborar .corto { display: inline; }
+  /* En los mapas, donde además van "Capas" y "Sumar", la marca queda en una palabra. */
+  .sitio.con-botones .sitio-marca span { display: none; }
+}
+@media (max-width: 400px) {
+  .sitio.con-botones { gap: 6px; padding-left: 12px; padding-right: 8px; font-size: 14px; }
+  .sitio.con-botones .sitio-marca { font-size: 17px; }
+  .sitio.con-botones .sitio-menu > summary, .sitio.con-botones #boton-capas, .sitio.con-botones .boton-colaborar { padding-inline: 9px; }
+}
+@media (max-width: 345px) {
+  .sitio, .sitio.con-botones { gap: 5px; padding-inline: 8px; font-size: 13px; }
+  .sitio-marca, .sitio.con-botones .sitio-marca { font-size: 16px; }
+  .sitio-menu .rayas { display: none; }
+}

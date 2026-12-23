@@ -11,16 +11,37 @@
   <link rel="apple-touch-icon" href="iconos/icono-180.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/seguridad.css">
+  <link rel="stylesheet" href="css/menu.css">
   <!-- Página propia de seguridad vial (pedido de Sebastián, 16/12/2026: "Cada botón tiene que llevar a una
        página aparte, independiente"). Antes era una capa dentro de seguridad.html. Datos: docs/datos/siniestros.json,
        armado con scripts/armar_siniestros.py (DATOS.md, sección 39). Mismo estilo que la página de delitos.
        Reglas: sin nombres de personas, sin domicilios ni mapa de puntos, solo fuentes públicas. -->
 </head>
 <body>
-<nav class="band barra" aria-label="Secciones">
-  <a class="marca" href="./" title="Volver a la portada">Observatorio <span>Necochea</span></a>
+<!-- menu:inicio (lo escribe scripts/armar_menu.py) -->
+<nav class="sitio" aria-label="Secciones del sitio">
+  <a class="sitio-marca" href="./">Observatorio <span>Necochea</span></a>
+  <div class="sitio-lista"><a href="mapa.html">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html">Seguridad</a><a href="seguridad-vial.html" aria-current="page">Vial</a><a href="robos-vehiculos.html">Robos de vehículos</a><a href="metodologia.html">Metodología</a></div>
+  <details class="sitio-menu"><summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
+    <div class="sitio-hoja">
+      <p>Mapas</p>
+      <a href="mapa.html">Gestión del riesgo<small>Inundaciones, incendios, puerto e industria</small></a>
+      <a href="playa.html">Servicios de playa<small>Guardavidas, salud y viento</small></a>
+      <p>Datos</p>
+      <a href="seguridad.html">Seguridad<small>Hechos publicados y causas</small></a>
+      <a href="seguridad-vial.html" aria-current="page">Seguridad vial<small>Siniestros en el partido</small></a>
+      <a href="robos-vehiculos.html">Robos de vehículos<small>Denuncias en todo el país</small></a>
+      <p>El Observatorio</p>
+      <a href="metodologia.html">Metodología y fuentes<small>Cómo se arma y de dónde sale cada dato</small></a>
+      <a href="metodologia.html#contacto">Contacto y correcciones</a>
+      <a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a>
+    </div>
+  </details>
+</nav>
+<!-- menu:fin -->
+<nav class="band barra" aria-label="En esta página">
   <div class="secciones">
-    <a href="#graficos">Gráficos</a><a href="#mapa-sat">Mapa oficial</a><a href="#informe">Informe del mes</a><a href="#siniestros">Siniestros</a><a href="#metodologia">Metodología</a>
+    <a href="#graficos">Gráficos</a><a href="#mapa-sat">Mapa oficial</a><a href="#informe">Informe del mes</a><a href="#siniestros">Siniestros</a><a href="#metodologia">Qué mide y qué no</a>
   </div>
 </nav>
 
@@ -137,7 +158,7 @@
 
 <footer class="band pie">
   <p id="sv-pie">Siniestros viales publicados por la prensa local. Solo fuentes públicas. Sitio en construcción.</p>
-  <p>Contacto y correcciones: <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a></p>
+  <p>Contacto y correcciones: <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a> · <a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a></p>
   <p><a href="./">Volver a la portada del Observatorio Necochea</a></p>
 </footer>
 
@@ -147,5 +168,6 @@
 <script>
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
+<script src="js/menu.js"></script>
 </body>
 </html>

@@ -10,23 +10,31 @@
   <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="iconos/icono-180.png">
   <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-  <header class="cabecera">
-    <h1><a href="./" title="Ir al inicio: Observatorio Necochea"><span class="titulo-largo">Mapa para la gestión del riesgo del partido de Necochea</span><span class="titulo-medio">Gestión del riesgo · Necochea</span><span class="titulo-corto">Riesgos Necochea</span></a></h1>
-    <a class="obra-cabecera" href="metodologia.html#colectivo" title="Sitio en construcción: es un proyecto colectivo y abierto">
-      <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><defs><pattern id="rayas-mini" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#2b2b2b"/><rect x="2" width="2" height="4" fill="#f2b705"/></pattern></defs><rect x="3" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="13" y="7" width="1.6" height="12" fill="#6b6b6b"/><rect x="1" y="5" width="16" height="4.5" rx="0.8" fill="url(#rayas-mini)" stroke="#2b2b2b" stroke-width="0.6"/><path d="M20 6 L23.5 19 H16.5 Z" fill="#e8590c"/><path d="M19 10.5 H21 L21.7 13.2 H18.3 Z" fill="#fff"/></svg>
-      <span class="obra-texto">En construcción</span>
-    </a>
-    <nav>
-      <a class="ir-inicio" href="./">Inicio</a>
-      <a href="mapa.html">Mapa</a>
-      <a href="metodologia.html" aria-current="page">Metodología</a>
-    </nav>
-    <!-- Formulario del inventario local (KoboToolbox); el mismo enlace está en datos/fuentes.json (url_formulario). -->
-    <a class="boton-colaborar" href="https://ee.kobotoolbox.org/x/JsHKYrg5" target="_blank" rel="noopener"
-       title="Formulario para sumar un evento adverso o una vulnerabilidad que ya publicó un medio, un organismo oficial o un fallo judicial. No es un canal de denuncias ni de reclamos. Se publica después de revisarlo."><span class="largo">Sumar una noticia</span><span class="corto">Sumar</span></a>
-  </header>
+<!-- menu:inicio (lo escribe scripts/armar_menu.py) -->
+<nav class="sitio con-botones" aria-label="Secciones del sitio">
+  <a class="sitio-marca" href="./">Observatorio <span>Necochea</span></a>
+  <div class="sitio-lista"><a href="mapa.html">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html">Seguridad</a><a href="seguridad-vial.html">Vial</a><a href="robos-vehiculos.html">Robos de vehículos</a><a href="metodologia.html" aria-current="page">Metodología</a></div>
+  <a class="boton-colaborar" href="https://ee.kobotoolbox.org/x/JsHKYrg5" target="_blank" rel="noopener" title="Formulario para sumar un evento adverso o una vulnerabilidad que ya publicó un medio, un organismo oficial o un fallo judicial. No es un canal de denuncias ni de reclamos. Se publica después de revisarlo."><span class="largo">Sumar una noticia</span><span class="corto">Sumar</span></a>
+  <details class="sitio-menu"><summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
+    <div class="sitio-hoja">
+      <p>Mapas</p>
+      <a href="mapa.html">Gestión del riesgo<small>Inundaciones, incendios, puerto e industria</small></a>
+      <a href="playa.html">Servicios de playa<small>Guardavidas, salud y viento</small></a>
+      <p>Datos</p>
+      <a href="seguridad.html">Seguridad<small>Hechos publicados y causas</small></a>
+      <a href="seguridad-vial.html">Seguridad vial<small>Siniestros en el partido</small></a>
+      <a href="robos-vehiculos.html">Robos de vehículos<small>Denuncias en todo el país</small></a>
+      <p>El Observatorio</p>
+      <a href="metodologia.html" aria-current="page">Metodología y fuentes<small>Cómo se arma y de dónde sale cada dato</small></a>
+      <a href="metodologia.html#contacto">Contacto y correcciones</a>
+      <a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a>
+    </div>
+  </details>
+</nav>
+<!-- menu:fin -->
 
   <main class="documento">
     <h1>Metodología</h1>
@@ -146,6 +154,16 @@
 
     <h2 id="contacto">Contacto y correcciones</h2>
     <p>Para avisar de un error, pedir que se rectifique o se suprima un dato, o consultar una fuente, escribí a <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a>. No es un canal de denuncias ni de emergencias.</p>
+
+    <h2 id="aviso-legal">Aviso legal y responsabilidad</h2>
+    <p><strong>Quién responde por el sitio.</strong> El Observatorio Necochea es un proyecto independiente. Lo inició y lo coordina Juan Sebastián Bértole. No es un organismo público ni habla en nombre de ninguno, y sus datos no son estadística oficial.</p>
+    <p><strong>De qué nos hacemos cargo.</strong> De registrar con fidelidad lo que dice cada fuente, de explicar cómo se clasifica y de corregir los errores que se detecten. Lo que afirma cada nota corresponde al medio que la publicó.</p>
+    <p><strong>Uso de noticias.</strong> El sitio toma los hechos de noticias de interés general, los resume con palabras propias, cita el título de la nota y nombra y enlaza la fuente; no reproduce las notas completas ni sus fotos (<a href="https://www.argentina.gob.ar/normativa/nacional/ley-11723-42755/actualizacion">Ley 11.723</a>, de Propiedad Intelectual, art. 28). Las excepciones están explicadas en cada sección.</p>
+    <p><strong>Personas mencionadas en los hechos.</strong> Una detención, una imputación o una causa en trámite no son una condena: toda persona es inocente hasta que una sentencia firme diga lo contrario. La sección de seguridad no publica nombres ni domicilios y trabaja los datos con fines estadísticos, de modo que no identifiquen a nadie (<a href="https://www.argentina.gob.ar/normativa/nacional/ley-25326-2000-64790/actualizacion">Ley 25.326</a>, de Protección de los Datos Personales, art. 28).</p>
+    <p><strong>Niñas, niños y adolescentes.</strong> No se publican datos que permitan identificarlos de forma directa o indirecta (<a href="https://www.argentina.gob.ar/normativa/nacional/ley-26061-110778/actualizacion">Ley 26.061</a>, art. 22).</p>
+    <p><strong>Rectificar o suprimir un dato.</strong> Si un registro te menciona, te identifica o tiene un error, escribí a <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a> con el código o el enlace. Los pedidos sobre datos personales se responden dentro de los cinco días hábiles (<a href="https://www.argentina.gob.ar/normativa/nacional/ley-25326-2000-64790/actualizacion">Ley 25.326</a>, art. 16).</p>
+    <p><strong>Emergencias.</strong> El sitio no reemplaza los avisos de Defensa Civil, del Servicio Meteorológico Nacional ni de los servicios de emergencia.</p>
+
     <h2>Licencias y atribución</h2>
     <ul>
       <li>Mapa de fondo y capas derivadas de OpenStreetMap: © colaboradores de OpenStreetMap, bajo la <a href="https://www.openstreetmap.org/copyright">Open Database License (ODbL)</a>. Los archivos derivados que publica este proyecto se distribuyen bajo la misma licencia.</li>
@@ -170,5 +188,6 @@
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   </script>
+<script src="js/menu.js"></script>
 </body>
 </html>
