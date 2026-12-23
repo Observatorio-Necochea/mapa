@@ -48,12 +48,17 @@ CAUSAS = {
 }
 HECHOS = {"NEC-2026-0175", "NEC-2026-0466", "NEC-2026-0652", "NEC-2026-0772", "NEC-2026-0773", "NEC-2026-0994"}
 
-# Notas sueltas que dan a conocer la identidad de una persona fallecida: el hecho y sus demás notas se publican.
-NOTAS_FUERA = {("NEC-2026-0295", "Se conoció la identidad del joven que murió de un tiro en la cabeza en Quequén")}
+# Notas sueltas que dan a conocer la identidad de una persona fallecida o la edad de una persona menor: el hecho y
+# sus demás notas se publican.
+NOTAS_FUERA = {
+    ("NEC-2026-0295", "Se conoció la identidad del joven que murió de un tiro en la cabeza en Quequén"),
+    ("NEC-2026-0732", "Diario Necochea 27-03-2026"),
+}
 
 # Textos propios que reemplazan al de la planilla en hechos que no se resguardan enteros.
 DESCRIPCIONES = {
     "NEC-2026-0651": "Un vecino de Quequén fue insultado, apedreado y amenazado de muerte por varios sujetos; hubo además un disparo contra una vivienda y un presunto enfrentamiento armado.",
+    "NEC-2026-0732": "Una moto con dos ocupantes que circulaba en contramano evadió un control, fue perseguida y chocó contra un auto en el centro; el acompañante, menor de edad, sufrió lesiones leves.",
 }
 
 # Lo que se conserva de un hecho: solo lo que alimenta los totales y los gráficos.
@@ -63,8 +68,11 @@ CAMPOS_HECHO = ("id", "verificado", "criterio", "mes", "partido", "categoria", "
 # Siniestros viales con resguardo (regla del resguardo, CLAUDE.md; aprobado por Sebastián, 23/12/2026).
 SINIESTROS = {"SV-2026-S1-100"}
 
-# Notas sueltas que no se enlazan por la misma regla: (código, medio). El siniestro y sus demás notas se publican.
-NOTAS_SINIESTROS_FUERA = {("SV-2026-S1-092", "Ahora!")}
+# Notas sueltas que no se enlazan por la misma regla: (código, medio) o (código, "medio fecha"). El siniestro y sus demás notas se publican.
+NOTAS_SINIESTROS_FUERA = {
+    ("SV-2026-S1-092", "Ahora!"),
+    ("SV-2026-S1-084", "Diario Necochea 27-03-2026"),
+}
 
 # Lo que se conserva de un siniestro: solo lo que alimenta los totales, los filtros y los gráficos.
 CAMPOS_SINIESTRO = ("id", "verificado", "criterio", "mes", "partido", "tipo", "vehiculos", "penal", "penal_a_confirmar",
@@ -95,7 +103,7 @@ def resguardar(hechos, novedades, previo=None):
                 " ".join([h["descripcion"] or ""] + [f["titulo"] or "" for f in h["fuentes"]])):
             avisos.append(f"{h['id']}: posible víctima menor, revisar si va en HECHOS")
         if not h.get("resguardo"):
-            fuera = [f for f in h["fuentes"] if f["enlace"] in vedadas or (h["id"], f["titulo"]) in NOTAS_FUERA]
+            fuera = [f for f in h["fuentes"] if f["enlace"] in vedadas or {(h["id"], f["titulo"]), (h["id"], f'{f["medio"]} {f["fecha"]}')} & NOTAS_FUERA]
             if fuera:
                 notas_hechos += len(fuera)
                 medios.update(f["medio"] for f in fuera)
@@ -136,7 +144,7 @@ def resguardar_siniestros(siniestros):
     con tan pocos registros, la cuenta por medio diría cuáles son."""
     ss, notas, avisos = [], 0, []
     for s in siniestros:
-        fuera = [n for n in s["notas"] if (s["id"], n["medio"]) in NOTAS_SINIESTROS_FUERA]
+        fuera = [n for n in s["notas"] if {(s["id"], n["medio"]), (s["id"], f'{n["medio"]} {n["fecha"]}')} & NOTAS_SINIESTROS_FUERA]
         if s["id"] in SINIESTROS:
             notas += len(s["notas"])
             s = {**{k: s[k] for k in CAMPOS_SINIESTRO}, "resguardo": "reserva", "fecha": s["mes"], "exacta": False, "notas": []}
@@ -146,7 +154,7 @@ def resguardar_siniestros(siniestros):
             if len(fuera) > 1 or not s["notas"]:
                 avisos.append(f"{s['id']}: salieron {len(fuera)} notas y quedan {len(s['notas'])}, revisar NOTAS_SINIESTROS_FUERA")
         ss.append(s)
-    en_planilla = {s["id"] for s in siniestros} | {(s["id"], n["medio"]) for s in siniestros for n in s["notas"]}
+    en_planilla = {s["id"] for s in siniestros} | {(s["id"], k) for s in siniestros for n in s["notas"] for k in (n["medio"], f'{n["medio"]} {n["fecha"]}')}
     avisos += [f"{c}: está en resguardo.py y no en la planilla, revisar" for c in (*SINIESTROS, *NOTAS_SINIESTROS_FUERA) if c not in en_planilla]
     return ss, notas, avisos
 
