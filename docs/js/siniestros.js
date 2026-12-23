@@ -239,7 +239,7 @@
     const conResguardo = D.resguardo?.notas || 0;
     const medios = contar(D.siniestros.flatMap((s) => s.notas), (n) => n.medio);
     if (D.generado) $("sv-pie").textContent = `Datos: relevamiento de notas de prensa del ${D.periodo.desde || ""} al ${D.periodo.hasta || ""}; actualizados el ${D.generado}. Solo fuentes públicas. Sitio en construcción.`;
-    $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.${conResguardo ? ` Otras ${conResguardo} corresponden a registros con resguardo de identidad y no se enlazan.` : ""}`;
+    $("sv-m-fuentes").textContent = `Esta página usa ${D.siniestros.reduce((t, s) => t + s.notas.length, 0)} notas de ${medios.map(([m, n]) => `${m} (${n})`).join(", ")}.${conResguardo ? ` Otras ${conResguardo} no se enlazan, por la regla del resguardo.` : ""}`;
 
     $("sv-filtros").addEventListener("input", redibujar);
     $("sv-filtros").addEventListener("submit", (ev) => ev.preventDefault());
