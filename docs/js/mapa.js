@@ -1028,16 +1028,41 @@
       boton.dataset.grupo = b.grupo;
       boton.style.setProperty("--c", "var(--g-" + COLOR_GRUPO[b.grupo] + ")");
       boton.title = "Prende: " + capas.map(function (id) { return estado.capas[id].nombre; }).join("; ") + ". Si el grupo ya tiene algo prendido, lo apaga.";
-      boton.innerHTML = '<span class="disco">' + dibujo(b.icono) + "</span>" + esc(b.nombre);
+      boton.innerHTML = '<span class="disco">' + dibujo(b.icono) + "</span><span class=\"nombre\">" + esc(b.nombre) + "</span>";
       boton.addEventListener("click", function () {
         const prendido = casillasDelGrupo(b.grupo).some(function (c) { return c.checked; });
         if (prendido) casillasDelGrupo(b.grupo).forEach(function (c) { ponerCapa(c.id.slice(8), false); });
         else capas.forEach(function (id) { ponerCapa(id, true); });
         actualizarBotones();
+        // Con los botones replegados, el que se tocó muestra su nombre un momento.
+        boton.classList.add("recien");
+        setTimeout(function () { boton.classList.remove("recien"); }, 1800);
       });
       barra.appendChild(boton);
     });
     actualizarBotones();
+    armarRepliegue(barra);
+  }
+
+  // Los botones no tapan el mapa ni las fichas (pedido de Sebastián, 23/12/2026): en el celular se achican a su
+  // ícono al tocar el mapa y se esconden mientras hay una ficha abierta. En la computadora se achican con la ficha.
+  function armarRepliegue(barra) {
+    if (!barra.children.length) return;
+    const flecha = document.createElement("button");
+    flecha.type = "button";
+    flecha.className = "boton-nombres";
+    flecha.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    barra.appendChild(flecha);
+    function replegar(si) {
+      barra.classList.toggle("replegada", si);
+      flecha.setAttribute("aria-expanded", String(!si));
+      flecha.setAttribute("aria-label", si ? "Mostrar los nombres de los botones" : "Achicar los botones");
+    }
+    replegar(false);
+    flecha.addEventListener("click", function () { replegar(!barra.classList.contains("replegada")); });
+    mapa.getContainer().addEventListener("pointerdown", function () { replegar(true); });
+    mapa.on("popupopen", function () { barra.classList.add("con-ficha"); });
+    mapa.on("popupclose", function () { barra.classList.remove("con-ficha"); });
   }
 
   // De lejos, cada marca se achica a una seña con su forma y su color; el dibujo aparece desde el zoom 14 (escala de barrio).

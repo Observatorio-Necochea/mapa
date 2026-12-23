@@ -245,6 +245,11 @@ a { color: var(--acento); }
 .boton-grupo[aria-pressed="true"] svg { stroke: var(--c); }
 .boton-grupo:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 
+.boton-nombres { display: none; }
+/* En la computadora, con una ficha abierta quedan solo los íconos. */
+.botones-grupo.con-ficha .boton-grupo:not(.recien):not(:hover):not(:focus-visible) { padding-right: 4px; gap: 0; }
+.botones-grupo.con-ficha .boton-grupo:not(.recien):not(:hover):not(:focus-visible) .nombre { display: none; }
+
 /* Marcas: forma (círculo, rombo, cuadrado) + color de grupo + dibujo. */
 .icono-mapa { background: none; border: 0; }
 .marca {
@@ -482,14 +487,26 @@ a { color: var(--acento); }
   .panel.abierto { transform: none; }
   .aviso-flotante { left: 56px; right: 12px; top: auto; bottom: 10px; }
   .botones-grupo {
-    left: 56px;
+    top: 84px;               /* debajo del zoom, contra el borde */
+    left: 7px;
     right: auto;
     flex-direction: column;
     align-items: flex-start;
-    max-height: calc(100% - 100px);
+    max-height: calc(100% - 130px);
     overflow-y: auto;
     padding: 2px;
   }
+  .boton-grupo { min-height: 40px; }
+  .botones-grupo.replegada .boton-grupo:not(.recien) { padding-right: 4px; gap: 0; }
+  .botones-grupo.replegada .boton-grupo:not(.recien) .nombre { display: none; }
+  .botones-grupo.con-ficha { visibility: hidden; }
+  .boton-nombres {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--texto);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); pointer-events: auto; cursor: pointer;
+  }
+  .boton-nombres:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+  .boton-nombres[aria-expanded="true"] svg { transform: rotate(180deg); }
   .ficha-capa .nota { font-size: 13px; color: var(--texto-suave); }
 
 .ficha-capa dl { grid-template-columns: 1fr; }
