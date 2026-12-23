@@ -223,3 +223,24 @@ button.suave { background: transparent; color: var(--ink); }
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
 .boton:hover { text-decoration: underline; }
 .boton:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* Botón flotante y panel "Datos oficiales abiertos" (seguridad-vial.html, pedido de Sebastián, 23/12/2026) */
+.cifra-media { font-size: clamp(40px, 7vw, 60px); font-weight: 700; letter-spacing: -0.02em; }
+.of-boton { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: auto; min-height: 48px; padding: 12px 20px; border: 2px solid var(--bg); border-radius: 999px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); }
+.of-boton:focus-visible, .of-cerrar:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.of-boton[hidden] { display: none; }
+.of-panel { box-sizing: border-box; width: min(680px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--panel); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.of-panel::backdrop { background: rgb(0 0 0 / 0.5); }
+.of-cabeza { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.of-cabeza h2 { font-size: 22px; }
+.of-cerrar { flex: none; width: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.of-cuerpo { padding: 16px 20px 40px; }
+.of-cuerpo section { padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
+.of-cuerpo h3 { font-size: 20px; }
+.of-cuerpo p { margin: 12px 0 0; }
+.of-cuerpo .barras { margin: 12px 0; }
+.of-cuerpo ul { margin: 12px 0 0; padding-left: 20px; }
+.of-cuerpo li { margin-bottom: 8px; overflow-wrap: anywhere; }
+body:has(.of-boton) .pie { padding-bottom: 92px; }
+html:has(.of-panel[open]) { overflow: hidden; }
+@media print { .of-boton { display: none; } }

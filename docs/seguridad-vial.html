@@ -21,7 +21,7 @@
 <!-- menu:inicio (lo escribe scripts/armar_menu.py) -->
 <nav class="sitio" aria-label="Secciones del sitio">
   <a class="sitio-marca" href="./">Observatorio <span>Necochea</span></a>
-  <div class="sitio-lista"><a href="mapa.html">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html">Seguridad</a><a href="seguridad-vial.html" aria-current="page">Vial</a><a href="robos-vehiculos.html">Robos de vehículos</a><a href="metodologia.html">Metodología</a></div>
+  <div class="sitio-lista"><a href="mapa.html">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html">Seguridad</a><a href="seguridad-vial.html" aria-current="page">Vial</a><a href="metodologia.html">Metodología</a></div>
   <details class="sitio-menu"><summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
     <div class="sitio-hoja">
       <p>Mapas</p>
@@ -30,7 +30,6 @@
       <p>Datos</p>
       <a href="seguridad.html">Seguridad<small>Hechos publicados y causas</small></a>
       <a href="seguridad-vial.html" aria-current="page">Seguridad vial<small>Siniestros en el partido</small></a>
-      <a href="robos-vehiculos.html">Robos de vehículos<small>Denuncias en todo el país</small></a>
       <p>El Observatorio</p>
       <a href="metodologia.html">Metodología y fuentes<small>Cómo se arma y de dónde sale cada dato</small></a>
       <a href="metodologia.html#contacto">Contacto y correcciones</a>
@@ -137,11 +136,6 @@
     <button type="button" id="sv-mas" class="mas" hidden>Ver más siniestros</button>
   </section>
 
-  <section id="robos" class="band">
-    <h2>Robo de vehículos</h2>
-    <p class="nota">Denuncias de robo o hurto de vehículos registradas en el Registro de la Propiedad del Automotor, de todo el país, de enero de 2018 a noviembre de 2026. Se ven por año, mes, tipo, marca y modelo. Ningún tipo de vehículo del archivo es moto.</p>
-    <p><a class="boton" href="robos-vehiculos.html">Ver robos de vehículos</a></p>
-  </section>
   <section id="metodologia" class="band claro">
     <h2>Qué mide esta base y qué no</h2>
     <div class="metodo">
@@ -156,6 +150,55 @@
   </section>
 </main>
 
+<button type="button" id="of-abrir" class="of-boton" aria-haspopup="dialog" aria-controls="of-panel">Datos oficiales abiertos</button>
+<dialog id="of-panel" class="of-panel" aria-labelledby="of-titulo">
+  <div class="of-cabeza">
+    <h2 id="of-titulo">Datos oficiales abiertos de Necochea</h2>
+    <button type="button" id="of-cerrar" class="of-cerrar">Cerrar</button>
+  </div>
+  <div class="of-cuerpo">
+    <p>Son los números que publica el Estado nacional sobre el partido o la ciudad de Necochea. Van aparte del relevamiento de prensa de esta página y no se suman a él.</p>
+    <p id="of-error" role="alert" hidden>No se pudieron cargar los datos. Probá de nuevo con conexión.</p>
+
+    <section>
+      <h3>Personas heridas en siniestros viales</h3>
+      <p class="cifra"><span id="of-les-n" class="cifra-media"></span><span id="of-les-t"></span></p>
+      <div id="of-les" class="barras"></div>
+      <p>El Sistema Nacional de Información Criminal las registra como "lesiones culposas en accidentes viales". Cada barra es la cantidad de personas heridas en el partido. Son los casos que se registraron: un choque que nadie denunció no está.</p>
+    </section>
+
+    <section>
+      <h3>Personas fallecidas en siniestros viales</h3>
+      <p class="cifra"><span id="of-mue-n" class="cifra-media"></span><span id="of-mue-t"></span></p>
+      <div id="of-mue" class="barras"></div>
+      <p>Misma fuente y mismo partido. Los lugares de 41 siniestros fatales de 2017 a 2024 están en el <a href="#mapa-sat" data-of-cierra>mapa oficial</a>, que usa otra base del mismo ministerio, así que las cantidades por año pueden no coincidir.</p>
+    </section>
+
+    <section>
+      <h3>Robo o hurto de vehículos</h3>
+      <p class="cifra"><span id="of-rob-n" class="cifra-media"></span><span id="of-rob-t"></span></p>
+      <div id="of-rob" class="barras"></div>
+      <p>Son las denuncias inscriptas en los tres registros del automotor de la ciudad. Cada una es un trámite, no un vehículo distinto. La fecha es la del trámite, que puede ser posterior al robo, y el archivo no dice que el hecho haya ocurrido en Necochea.</p>
+      <p>No están los robos sin denuncia ni se descuentan los vehículos que después aparecieron. Tampoco hay motos identificadas como tales, y eso no quiere decir que no se roben. Desde 2020 el nombre del trámite incluye la "retención indebida", que es otra figura: los años anteriores no son del todo comparables.</p>
+    </section>
+
+    <section>
+      <h3>Por qué relevamos también la prensa</h3>
+      <p>Estos registros cuentan solo lo que alguien denunció o una autoridad anotó. La prensa local a veces publica siniestros que quizás no llegaron a un expediente, y por eso esta página los reúne. <span id="of-prensa"></span></p>
+      <p>Que la nota no mencione una fiscalía no prueba que no haya causa. La prensa tampoco publica todo, así que la diferencia entre las dos cuentas no mide cuántos hechos quedan sin denunciar.</p>
+    </section>
+
+    <section>
+      <h3>De dónde salen</h3>
+      <ul>
+        <li>Heridos y fallecidos: Ministerio de Seguridad de la Nación, Sistema Nacional de Información Criminal (SNIC), <a href="https://datos.gob.ar/dataset/snic-departamental-estadisticas-criminales-en-la-republica-argentina-por-departamentos" target="_blank" rel="noopener">estadísticas por departamento</a>. Consultado el 18-12-2026.</li>
+        <li>Vehículos: Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios (DNRPA), <a href="https://datos.gob.ar/dataset/justicia-robos-recuperos-autos" target="_blank" rel="noopener">Robos y recuperos de autos</a>, licencia CC BY 4.0. Descargado el 19-12-2026.</li>
+      </ul>
+      <p>No se publican nombres, titulares ni patentes.</p>
+    </section>
+  </div>
+</dialog>
+
 <footer class="band pie">
   <p id="sv-pie">Siniestros viales publicados por la prensa local. Solo fuentes públicas. Sitio en construcción.</p>
   <p>Contacto y correcciones: <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a> · <a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a></p>
@@ -164,6 +207,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/siniestros.js"></script>
+<script src="js/datos_oficiales.js"></script>
 <script src="js/sat-viales.js"></script>
 <script>
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

@@ -18,7 +18,6 @@ SECCIONES = [
     ("Mapas", "playa.html", "Playa", "Servicios de playa", "Guardavidas, salud y viento"),
     ("Datos", "seguridad.html", "Seguridad", "Seguridad", "Hechos publicados y causas"),
     ("Datos", "seguridad-vial.html", "Vial", "Seguridad vial", "Siniestros en el partido"),
-    ("Datos", "robos-vehiculos.html", "Robos de vehículos", "Robos de vehículos", "Denuncias en todo el país"),
     ("El Observatorio", "metodologia.html", "Metodología", "Metodología y fuentes", "Cómo se arma y de dónde sale cada dato"),
     ("El Observatorio", "metodologia.html#contacto", None, "Contacto y correcciones", None),
     ("El Observatorio", "metodologia.html#aviso-legal", None, "Aviso legal y responsabilidad", None),
