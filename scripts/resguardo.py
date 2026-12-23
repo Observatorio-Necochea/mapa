@@ -63,6 +63,9 @@ CAMPOS_HECHO = ("id", "verificado", "criterio", "mes", "partido", "categoria", "
 # Siniestros viales con resguardo (regla del resguardo, CLAUDE.md; aprobado por Sebastián, 23/12/2026).
 SINIESTROS = {"SV-2026-S1-100"}
 
+# Notas sueltas que no se enlazan por la misma regla: (código, medio). El siniestro y sus demás notas se publican.
+NOTAS_SINIESTROS_FUERA = {("SV-2026-S1-092", "Ahora!")}
+
 # Lo que se conserva de un siniestro: solo lo que alimenta los totales, los filtros y los gráficos.
 CAMPOS_SINIESTRO = ("id", "verificado", "criterio", "mes", "partido", "tipo", "vehiculos", "penal", "penal_a_confirmar",
                     "heridos", "graves", "fallecidos", "fuga", "alcohol", "intervencion", "delitos")
@@ -128,16 +131,24 @@ def resguardar(hechos, novedades, previo=None):
 
 def resguardar_siniestros(siniestros):
     """Devuelve (siniestros, cantidad de notas que no se publican, avisos). Los de la lista SINIESTROS siguen
-    contando en su mes, pero sin relato, notas, localidad ni día. No se informa de qué medios son las notas:
+    contando en su mes, pero sin relato, notas, localidad ni día; de los de NOTAS_SINIESTROS_FUERA solo se
+    saca esa nota. No se informa de qué medios son las notas:
     con tan pocos registros, la cuenta por medio diría cuáles son."""
-    ss, notas = [], 0
+    ss, notas, avisos = [], 0, []
     for s in siniestros:
+        fuera = [n for n in s["notas"] if (s["id"], n["medio"]) in NOTAS_SINIESTROS_FUERA]
         if s["id"] in SINIESTROS:
             notas += len(s["notas"])
             s = {**{k: s[k] for k in CAMPOS_SINIESTRO}, "resguardo": "reserva", "fecha": s["mes"], "exacta": False, "notas": []}
+        elif fuera:
+            notas += len(fuera)
+            s = {**s, "notas": [n for n in s["notas"] if n not in fuera]}
+            if len(fuera) > 1 or not s["notas"]:
+                avisos.append(f"{s['id']}: salieron {len(fuera)} notas y quedan {len(s['notas'])}, revisar NOTAS_SINIESTROS_FUERA")
         ss.append(s)
-    faltan = SINIESTROS - {s["id"] for s in siniestros}
-    return ss, notas, [f"{c}: está en SINIESTROS (resguardo.py) y no en la planilla, revisar" for c in sorted(faltan)]
+    en_planilla = {s["id"] for s in siniestros} | {(s["id"], n["medio"]) for s in siniestros for n in s["notas"]}
+    avisos += [f"{c}: está en resguardo.py y no en la planilla, revisar" for c in (*SINIESTROS, *NOTAS_SINIESTROS_FUERA) if c not in en_planilla]
+    return ss, notas, avisos
 
 
 def main():
