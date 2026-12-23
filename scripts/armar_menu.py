@@ -21,6 +21,7 @@ SECCIONES = [
     ("Datos", "robos-vehiculos.html", "Robos de vehículos", "Robos de vehículos", "Denuncias en todo el país"),
     ("El Observatorio", "metodologia.html", "Metodología", "Metodología y fuentes", "Cómo se arma y de dónde sale cada dato"),
     ("El Observatorio", "metodologia.html#contacto", None, "Contacto y correcciones", None),
+    ("El Observatorio", "metodologia.html#aviso-legal", None, "Aviso legal y responsabilidad", None),
 ]
 
 CAPAS = '<button id="boton-capas" type="button" aria-controls="panel" aria-expanded="false">Capas</button>'
