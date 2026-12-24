@@ -7,6 +7,7 @@
   document.querySelectorAll(".aviso-temporal").forEach(function (el) {
     const desde = el.dataset.desde, hasta = el.dataset.hasta;
     el.hidden = !(desde && hoy >= desde && (!hasta || hoy <= hasta));
+    if (el.id === "aviso-estacionamiento" && window.matchMedia("(max-width: 760px)").matches) el.open = false;
     const b = el.querySelector(".cerrar");
     if (b) b.addEventListener("click", function () { el.hidden = true; });
   });

@@ -597,9 +597,26 @@ a { color: var(--acento); }
 .aviso-temporal a { color: #4a3500; font-weight: 600; }
 .aviso-temporal .at-icono { flex: none; color: #d97706; }
 .aviso-temporal .cerrar { position: absolute; top: 2px; right: 2px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: #6b5a2a; padding: 4px 8px; }
+.aviso-estacionamiento { position: absolute; z-index: 1050; right: 12px; bottom: 38px; display: block; width: min(360px, calc(100% - var(--panel) - 72px)); max-width: 360px; padding: 6px 42px 6px 8px; border: 1px solid #b7dbe3; background: #e8f5f7; color: #173d46; font-size: 12px; line-height: 1.3; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.aviso-estacionamiento[hidden] { display: none; }
+.aviso-estacionamiento summary { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; font-weight: 600; }
+.aviso-estacionamiento summary::-webkit-details-marker { display: none; }
+.aviso-estacionamiento summary:focus-visible { outline: 2px solid #07566a; outline-offset: 2px; }
+.aviso-estacionamiento > .estacionamiento-detalle { margin: 4px 0 0 34px; }
+.aviso-estacionamiento p { margin: 0; }
+.aviso-estacionamiento .estacionamiento-e { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border: 2px solid #0e7490; border-radius: 50%; background: #0e7490; color: #fff; font-size: 16px; font-weight: 700; line-height: 1; }
+.aviso-estacionamiento .estacionamiento-fuentes { margin-top: 3px; font-size: 11px; line-height: 1.3; }
+.aviso-estacionamiento a { color: #07566a; font-weight: 600; }
+.aviso-estacionamiento .cerrar { display: grid; width: 44px; min-width: 44px; height: 44px; min-height: 44px; place-items: center; padding: 0; color: #174b58; }
+.aviso-estacionamiento[open] summary { padding-right: 4px; }
 @media (max-width: 760px) {
   .modo-playa .aviso-flotante { right: 12px; top: 10px; bottom: auto; }   /* sin "bottom: auto" los avisos se estiraban y tapaban el mapa */
   .aviso-temporal { font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
   .aviso-temporal .at-icono { width: 22px; height: 22px; }
+  .aviso-estacionamiento { right: 12px; bottom: 38px; width: calc(100% - 68px); padding: 4px 42px 4px 6px; font-size: 12px; }
+  .aviso-estacionamiento summary { min-height: 34px; gap: 7px; }
+  .aviso-estacionamiento .estacionamiento-e { flex-basis: 24px; width: 24px; height: 24px; }
+  .aviso-estacionamiento[open] .estacionamiento-detalle { max-height: 30vh; overflow-y: auto; }
+  .aviso-estacionamiento .estacionamiento-fuentes { font-size: 11px; }
   .pronostico-playa { font-size: 13px; max-height: 45vh; overflow-y: auto; }
 }

@@ -1227,3 +1227,14 @@ El nombre del trámite cambió: en 2018 todas las denuncias dicen "DENUNCIA DE R
 ### Limitaciones
 
 Son denuncias registradas, no robos: lo que no se denuncia no está. Cada fila es un trámite y no un vehículo distinto, porque el archivo no trae patentes. La fecha es la del trámite, que puede ser posterior al robo, y el registro es el de la inscripción: el conjunto no dice que el hecho haya ocurrido en la ciudad. Ningún tipo de vehículo del archivo nombra una moto (comprobado el 19/12/2026); falta confirmar con la DNRPA si el conjunto las excluye. El recurso de 2026 figura modificado el 21/07/2026, pero contiene trámites hasta el 30/11/2026: se usa el contenido.
+
+## 43. Aviso temporal de estacionamiento por las fiestas 2026-2027 · **Identificada, no verificada** · mapa de playa, del 24/12/2026 al 01/01/2027
+
+Pedido de Sebastián (24/12/2026): agregar al mapa de playa un aviso con el texto "Fiestas: en la playa el estacionamiento medido se cobra igual, todos los días de 11 a 23, incluidos el 25-12 y el 01-01. En el centro no se cobra el 24-12 ni el 25-12.", cerrar manualmente, usar el símbolo circular de estacionamiento con una "E" y mostrar hasta el 01/01/2027 inclusive.
+
+| Organismo / medio | URL exacta | Fecha de los datos | Licencia | Formato | Cobertura | Limitaciones |
+|---|---|---|---|---|---|---|
+| Municipalidad de Necochea | https://necochea.gov.ar/el-estacionamiento-medido-del-centro-no-estara-activo-este-jueves-24-ni-viernes-25/ | Fecha de publicación no verificada; el aviso del proyecto refiere a las fiestas 2026-2027 | No verificada | Artículo web; formato no verificado | Estacionamiento medido del centro de Necochea, según el título de la URL | El entorno no pudo resolver el dominio al intentar consultar la página. Sebastián debe revisar manualmente el artículo y la licencia antes de marcar la fuente como verificada. |
+| Necochea Digital | https://necocheadigital.com/nota/120444/el-estacionamiento-medido-de-la-zona-de-playa-comenzara-a-regir-este-martes-y-se-extendera-durante-todo-el-verano/ | Fecha de publicación no verificada; el aviso del proyecto refiere a las fiestas 2026-2027 | No verificada | Artículo web; formato no verificado | Estacionamiento medido de la zona de playa de Necochea, según el título de la URL | El entorno no pudo resolver el dominio al intentar consultar la página. Sebastián debe revisar manualmente el artículo y la licencia antes de marcar la fuente como verificada. |
+
+El aviso no suma datos: reproduce el texto solicitado por Sebastián y enlaza las dos fuentes identificadas. Está vigente del 24/12/2026 al 01/01/2027 inclusive según la fecha local de Necochea (`docs/js/aviso_temporal.js`); desde el 02/01/2027 se oculta automáticamente.
