@@ -1,6 +1,6 @@
-# Mapa para la gestión del riesgo del partido de Necochea
+# Observatorio Necochea
 
-Mapa para la gestión del riesgo del partido de Necochea (provincia de Buenos Aires, Argentina; nombre decidido por Sebastián el 28/09/2026, porque según Lavell, 2007, p. 37, un "mapa de riesgos" marca probabilidades y este no lo hace), hecho solo con datos abiertos y publicado como sitio estático en GitHub Pages. Es una pieza de divulgación, en construcción y colectiva (decisión de Sebastián, 27/09/2026: el mapa no es de una persona, se arma entre quienes aportan datos). Lo empezó Juan Sebastián Bértole, estudiante de la Licenciatura en Gestión de Riesgos y Siniestralidad (Instituto Universitario Vucetich). Importa más el rigor de las fuentes que la cantidad de capas.
+Observatorio de datos abiertos del partido de Necochea (provincia de Buenos Aires, Argentina; nombre paraguas decidido por Sebastián el 16/10/2026), publicado como sitio estático en GitHub Pages. Reúne cuatro herramientas: el mapa para la gestión del riesgo (`docs/mapa.html`, nombre decidido el 28/09/2026, porque según Lavell, 2007, p. 37, un "mapa de riesgos" marca probabilidades y este no lo hace), el mapa de servicios de playa (`docs/playa.html`), datos públicos sobre la seguridad (`docs/seguridad.html`) y datos sobre seguridad vial (`docs/seguridad-vial.html`). Es una pieza de divulgación, en construcción y colectiva (decisión de Sebastián, 27/09/2026: el proyecto no es de una persona, se arma entre quienes aportan datos). Lo empezó Juan Sebastián Bértole, estudiante de la Licenciatura en Gestión de Riesgos y Siniestralidad (Instituto Universitario Vucetich). Importa más el rigor de las fuentes que la cantidad de capas.
 
 ## Reglas que no se negocian
 
