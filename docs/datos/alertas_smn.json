@@ -11302,13 +11302,37 @@
       ],
       "referencias": "smn@smn.gob.ar,urn:oid:2.49.0.1.32.0.2026.12.25.09.21.24,2026-12-25T09:21:24-03:00",
       "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261225151107_Tormenta_Llanura_alertas_alertas_43.xml"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.32.0.2026.12.25.16.39.00",
+      "tipo": "aviso a corto plazo",
+      "mensaje": "Emisión",
+      "enviado": "2026-12-25T13:39:00-03:00",
+      "enviado_canal": "2026-12-25T16:39:00-03:00",
+      "evento": "TORMENTAS FUERTES",
+      "titular": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+      "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+      "severidad": "Severa",
+      "certeza": "Observado",
+      "urgencia": "Inmediata",
+      "inicio": "2026-12-25T13:39:00-03:00",
+      "fin": "2026-12-25T14:39:00-03:00",
+      "alcance": "todo el partido",
+      "localidades": [
+        "Necochea - Quequén",
+        "Nicanor Olivera",
+        "Ramón Santamarina"
+      ],
+      "referencias": null,
+      "url": "https://ssl.smn.gob.ar/feeds/CAP/avisocortoplazo/2026_12_25_1639_cap_es.xml"
     }
   ],
   "en_canal": [
     "urn:oid:2.49.0.1.32.0.2026.12.25.15.11.00.35",
     "urn:oid:2.49.0.1.32.0.2026.12.25.15.11.00.40",
     "urn:oid:2.49.0.1.32.0.2026.12.25.15.11.00.42",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.15.11.00.43"
+    "urn:oid:2.49.0.1.32.0.2026.12.25.15.11.00.43",
+    "urn:oid:2.49.0.1.32.0.2026.12.25.16.39.00"
   ],
   "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado.",
   "sin_alertas_manual": {
