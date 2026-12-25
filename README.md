@@ -1,6 +1,17 @@
-# Mapa para la gestión del riesgo del partido de Necochea
+# Observatorio Necochea
 
-Mapa interactivo para la gestión del riesgo en el partido de Necochea (provincia de Buenos Aires, Argentina), hecho solo con datos abiertos. Reúne amenazas, elementos expuestos, capacidades de respuesta e historia de eventos (por qué no se llama "mapa de riesgos": ver la sección 0 de `MARCO_CONCEPTUAL.md`). Amenazas relevadas: inundaciones y anegamientos, incendios de pastizal y rurales, y actividad portuaria e industrial. Es un sitio estático, sin servidor propio, pensado para publicarse en GitHub Pages y para instalarse como aplicación en el celular.
+Observatorio de datos abiertos del partido de Necochea (provincia de Buenos Aires, Argentina), pensado como aporte para conocer mejor el territorio y colaborar con la gestión local. Es un sitio estático, sin servidor propio, publicado en GitHub Pages e instalable como aplicación web (PWA) en el celular.
+
+La portada (`docs/index.html`) reúne las alertas vigentes del Servicio Meteorológico Nacional (SMN), observaciones propias del Observatorio, el pronóstico para Necochea (Open-Meteo) y accesos externos a monitoreo de incendios y lluvia en tiempo real.
+
+Herramientas del sitio:
+
+- **Mapa para la gestión del riesgo** (`docs/mapa.html`): reúne amenazas (inundaciones y anegamientos, incendios de pastizal y rurales, y actividad portuaria e industrial), elementos expuestos, capacidades de respuesta e historia de eventos (por qué no se llama "mapa de riesgos": ver la sección 0 de `MARCO_CONCEPTUAL.md`).
+- **Mapa de servicios de playa** (`docs/playa.html`): guardavidas, salud, organismos de respuesta, forestaciones, circulación costera, bajadas 4x4 y viento del Puerto Quequén (temporada 2026-2027).
+- **Datos públicos sobre la seguridad** (`docs/seguridad.html`): hechos delictivos publicados por la prensa y novedades de causas judiciales del departamento judicial Necochea (Necochea, Lobería y San Cayetano), con las categorías del Ministerio Público Fiscal de la provincia de Buenos Aires (`DATOS.md`, sección 38).
+- **Datos sobre seguridad vial** (`docs/seguridad-vial.html`): siniestros viales publicados por la prensa local en el partido de Necochea en 2026 y acceso a datos oficiales abiertos (`DATOS.md`, sección 39).
+
+El sitio no es un canal de denuncias ni de reclamos, y no reemplaza los avisos de Defensa Civil, del SMN ni de los servicios de emergencia.
 
 Proyecto de Juan Sebastián Bértole, estudiante del [Instituto Universitario Vucetich](https://iuv.edu.ar/index.html).
 
@@ -12,12 +23,12 @@ Contacto y correcciones: observatorionecochea@proton.me
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `docs/` | El sitio completo: `index.html` (portada "Observatorio Necochea"), `mapa.html` (mapa), `metodologia.html`, `playa.html` (mapa de servicios de playa), `seguridad.html` (datos públicos sobre la seguridad, DATOS.md sección 38), `seguridad-vial.html` (datos sobre seguridad vial, sección 39), estilos, código, íconos, manifiesto y service worker. |
-| `docs/datos/` | Las capas ya procesadas (GeoJSON) y `capas.json`, el registro que lee el sitio con fuente, fecha, licencia y estado de cada capa. |
+| `docs/` | El sitio completo: `index.html` (portada "Observatorio Necochea"), `mapa.html` (mapa para la gestión del riesgo), `playa.html` (mapa de servicios de playa), `seguridad.html` (datos públicos sobre la seguridad, DATOS.md sección 38), `seguridad-vial.html` (datos sobre seguridad vial, sección 39), `metodologia.html` (metodología, fuentes, contacto y aviso legal), estilos, código, íconos, manifiesto y service worker. |
+| `docs/datos/` | Las capas ya procesadas (GeoJSON), archivos de datos de las distintas secciones y `capas.json`, el registro que lee el sitio con fuente, fecha, licencia y estado de cada capa. |
 | `docs/vendor/leaflet/` | Leaflet 1.9.4 (licencia BSD de 2 cláusulas), copiado desde npm. |
 | `docs/vendor/lucide/` | Íconos de las marcas y los botones del mapa, de Lucide (`lucide-static` 1.59.0, licencia ISC; algunos íconos, MIT), armados con `scripts/armar_iconos.py`. |
 | `docs/vendor/josefin-sans/` | Tipografía del título, Josefin Sans SemiBold y Bold (The Josefin Sans Project Authors, licencia SIL OFL 1.1), copiada del paquete npm `@fontsource/josefin-sans` (la Bold, de la versión 5.3.0). |
-| `scripts/` | Scripts en Python para descargar, recortar y verificar los datos. Solo usan la biblioteca estándar. |
+| `scripts/` | Scripts en Python para descargar, recortar, armar la barra del sitio y verificar los datos. Usan casi solo la biblioteca estándar (ver `scripts/requirements.txt`). |
 | `datos/inventario/` | Formulario del inventario local: `formulario.json` (listas de tipos de evento, efectos, localidades y servicios) y `formulario_inventario.xlsx`, generado a partir de él para subir a KoboToolbox. |
 | `datos/fuentes.json` | Datos fijos de cada capa: organismo, URL, licencia, qué representa y qué no. |
 | `datos/*.json` | Constancias de la última actualización: descargas con huella SHA-256, resultados del procesamiento y lecturas de las páginas de licencia. |
@@ -53,7 +64,7 @@ La carpeta `docs` incluye un archivo vacío `.nojekyll` para que GitHub publique
 
 ## Actualizar los datos
 
-Hace falta Python 3.9 o posterior. No hay que instalar nada más.
+Hace falta Python 3.9 o posterior. Casi todos los scripts usan solo la biblioteca estándar; para `armar_anegamiento.py` hace falta `zstandard` (`pip install -r scripts/requirements.txt`).
 
 ```
 python3 scripts/actualizar.py

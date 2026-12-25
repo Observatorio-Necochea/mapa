@@ -1,4 +1,4 @@
-/* Service worker del mapa para la gestión del riesgo.
+/* Service worker del Observatorio Necochea.
  * Guarda solo archivos del propio sitio (páginas, estilos, código y capas).
  * Estrategia: primero la red (revalidando siempre con el servidor), y si no
  * hay conexión, la copia guardada; así una actualización se ve apenas hay red.
@@ -6,7 +6,7 @@
  * ni se guardan: la política de uso de OpenStreetMap prohíbe el uso sin
  * conexión y la descarga anticipada.
  */
-const CACHE = "mapa-riesgos-v199";
+const CACHE = "mapa-riesgos-v200";
 const BASE = [
   "./",
   "index.html",
@@ -78,6 +78,6 @@ self.addEventListener("fetch", (evento) => {
         }
         return respuesta;
       })
-      .catch(() => caches.match(evento.request).then((r) => r || caches.match("mapa.html")))
+      .catch(() => caches.match(evento.request).then((r) => r || caches.match("index.html")))
   );
 });
