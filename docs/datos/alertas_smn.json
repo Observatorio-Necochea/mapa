@@ -11831,20 +11831,7 @@
       "url": "https://ssl.smn.gob.ar/feeds/CAP/xml_generados/CAP_20261225225249_Tormenta_Patagonia_alertas_alertas_64.xml"
     }
   ],
-  "en_canal": [
-    "urn:oid:2.49.0.1.32.0.2026.12.25.21.48.54.55",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.21.48.54.59",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.21.48.54.61",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.21.48.54.62",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.06.56",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.06.60",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.06.62",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.06.64",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.09.56",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.09.60",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.09.62",
-    "urn:oid:2.49.0.1.32.0.2026.12.25.22.52.09.64"
-  ],
+  "en_canal": [],
   "en_canal_nota": "Identificadores de los mensajes de este archivo que el canal del SMN publicaba en su última lectura: las alertas vigentes, también las emitidas para más adelante. El SMN deja en el canal solo la última versión de cada alerta, así que una versión reemplazada sale de esta lista aunque su vigencia no haya terminado.",
   "sin_alertas_manual": {
     "emision": "2026-12-15T06:09:00-03:00",
