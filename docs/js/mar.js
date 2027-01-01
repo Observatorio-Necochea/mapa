@@ -61,6 +61,9 @@ uniform float punto;                        // lado de un punto del lienzo, en l
 uniform vec3 cOrilla, cBaja, cHonda, cEspuma, cArena, cMojada;
 uniform float noche, haciaTierra;    // haciaTierra: 1 si el viento va del mar al campo, -1 al revés
 uniform vec3 cVelo;
+uniform float lento;                 // camino que ya hizo el mar de fondo, en segundos; con viento del mar corre más rápido
+uniform vec4 oveja;                  // cuántas ovejitas (0 a 1), desde qué distancia de la costa, borreguitos fijos y picado
+uniform vec4 corre;                  // cuánto se corrieron las ovejitas y hacia dónde van, a lo largo de la costa y mar adentro
 ${AZAR}
 float fbm(vec2 p) { return 0.55 * ruido(p) + 0.3 * ruido(p * 2.1 + 9.0) + 0.15 * ruido(p * 4.3 + 21.0); }
 // En qué momento del ciclo pasa la cresta por la distancia d (px mar adentro).
@@ -76,6 +79,31 @@ float lengua(float f, float n, float s, float playa) {
 }
 // Desde dónde rompe cada ola: un poco antes o después, distinto en cada lugar.
 float rompe(float d, float s, float ola) { return smoothstep(112.0, 80.0, d + 26.0 * (ruido(vec2(s * 0.011, ola + 5.0)) - 0.5)); }
+#ifdef AGUA
+// Ovejitas: crestas cortas que rompen mar adentro, cada una en su lugar y a su tiempo. El mar se reparte en casilleros que
+// viajan con el viento; en cada uno nace una, corre, deja su espuma atrás y se deshace, y la siguiente sale en otro punto.
+float ovejitas(vec2 p, vec2 caja, float otra, float trama) {
+  p -= corre.xy;
+  float fila = floor(p.y / caja.y);
+  p.x += caja.x * hash(vec2(fila, 31.0 + otra));
+  vec2 c = vec2(floor(p.x / caja.x), fila), l = p - (c + 0.5) * caja;
+  float vida = lento * 0.375 + 8.0 * hash(c + vec2(otra, 90.0)), n = floor(vida), e = vida - n;
+  vec2 m = c + vec2(n * 17.0 + otra, n * 5.0);
+  // Con más viento salen en más casilleros, y por manchones: las olas vienen en grupos.
+  float grupo = ruido(c * caja * vec2(0.008, 0.013) + vec2(lento * 0.05 + otra, 60.0));
+  float hay = smoothstep(0.0, 0.16, oveja.x * (0.60 + 1.3 * grupo) - 0.9 * hash(m));
+  l -= (vec2(hash(m + 3.0), hash(m + 11.0)) - 0.5) * caja * vec2(0.34, 0.50);
+  float az = hash(m + 23.0), tam = 0.42 + 0.58 * az * az, largo = caja.x * 0.37 * tam * (0.55 + 0.45 * smoothstep(0.0, 0.4, e));
+  float a = dot(l, corre.zw) - caja.y * 0.08, b = dot(l, vec2(-corre.w, corre.z)), q2 = (b / largo) * (b / largo);
+  a += 1.5 * q2 + 9.0 * (ruido(p * 0.075 + otra) - 0.5) + 3.0 * (trama - 0.5);       // cresta apenas arqueada y despareja
+  float cola = caja.y * (0.15 + 0.30 * e) * (0.55 + 0.6 * tam) * (0.75 + 0.5 * oveja.x) * max(1.0 - 0.75 * q2, 0.15);      // más fina en las puntas
+  float k = smoothstep(0.9, -0.6, a) * smoothstep(-cola, -0.15 * cola, a) * smoothstep(1.0, 0.7, abs(b) / largo);
+  k *= smoothstep(0.0, 0.10, e) * (1.0 - smoothstep(0.38, 0.95, e));
+  k *= smoothstep(0.06 + 0.52 * e, 0.28 + 0.52 * e, trama + 0.45 * smoothstep(-0.5 * cola, 0.0, a));   // la espuma se abre en encaje
+  vec2 filo = caja * 0.5 - abs(p - (c + 0.5) * caja);                                // nada llega al borde del casillero
+  return k * hay * smoothstep(0.0, 4.0, min(filo.x, filo.y));
+}
+#endif
 void main() {
   float alBorde = (q.y - c.y) * inclina / u, s = q.x / u;             // distancia a la línea exacta del partido
   float lisa = (q.y - c.x) * inclina / u, d = mix(alBorde, lisa, smoothstep(0.0, 14.0, lisa));
@@ -112,20 +140,24 @@ void main() {
   float cuerpo = 0.0;
 #ifdef AGUA
   col = mix(col, cHonda, smoothstep(0.10, 1.0, z));
-  float lento = t * 9.0;
   // Mar de fondo: lomos anchos y paralelos a la costa, con picado chico encima.
   float curva = 26.0 * (ruido(vec2(s * 0.004, lento * 0.03)) - 0.5);
   float dd = d + curva;
   float lomo = sin(dd * 0.052 + lento * 0.95 + 1.6 * ruido(vec2(s * 0.006, 2.0)));
   float lomo2 = sin(dd * 0.091 + s * 0.012 + lento * 1.25);
   float pic = fbm(vec2(s * 0.045, dd * 0.11 + lento * 0.55)) - 0.5;
-  float altura = 0.5 * lomo + 0.24 * lomo2 + 1.1 * pic;
+  float altura = 0.5 * lomo + 0.24 * lomo2 + 1.1 * oveja.w * pic;
   float afuera = smoothstep(20.0, 120.0, d);
   col *= 1.0 + 0.085 * altura * afuera;
   col += (0.05 + 0.04 * noche) * smoothstep(0.62, 1.15, altura) * afuera * cEspuma;
-  // Borreguitos mar adentro, pocos.
+  // Sin lectura reciente del viento: borreguitos mar adentro, pocos y fijos.
   float borrego = smoothstep(0.80, 0.90, fbm(vec2(s * 0.018 + 4.0, dd * 0.07 + lento * 0.22))) * smoothstep(0.45, 0.8, lomo);
-  col = mix(col, cEspuma, 0.55 * borrego * afuera);
+  col = mix(col, cEspuma, 0.55 * borrego * afuera * oveja.z);
+  // Con lectura: ovejitas según el viento medido (las cuentas están en portada.js y DATOS.md, sección 41).
+  vec2 o = vec2(s, d) - corre.xy;
+  float trama = 0.65 * ruido(o * vec2(0.26, 0.30)) + 0.35 * ruido(o * vec2(0.61, 0.70) + 9.0);
+  float ov = oveja.x < 0.004 ? 0.0 : max(ovejitas(vec2(s, d + 0.5 * curva), vec2(64.0, 32.0), 0.0, trama), ovejitas(vec2(s + 20.0, d + 0.5 * curva + 9.0), vec2(48.0, 24.0), 130.0, trama));
+  col = mix(col, cEspuma, 0.92 * ov * smoothstep(oveja.y, oveja.y + 70.0, d));
 
   // La ola: tau es cuánto hace que pasó la cresta por este punto (en ciclos).
   float fc = paso(d), tau = fract(tt - fc);
@@ -239,7 +271,7 @@ void main() {
     }
     try { progG = armar(VG, FG); } catch (e) { console.warn("Sin granos sueltos.", e); }
     const uniformes = (p, nombres) => Object.fromEntries(nombres.map((n) => [n, gl.getUniformLocation(p, n)]));
-    partes.forEach((q) => { q.U = uniformes(q.prog, ["res", "tramo", "t", "u", "punto", "inclina", "prof", "apar", "cOrilla", "cBaja", "cHonda", "cEspuma", "cArena", "cMojada", "cVelo", "noche", "haciaTierra", "aire", "soplo", "rafaga"]); });
+    partes.forEach((q) => { q.U = uniformes(q.prog, ["res", "tramo", "t", "u", "punto", "inclina", "prof", "apar", "cOrilla", "cBaja", "cHonda", "cEspuma", "cArena", "cMojada", "cVelo", "noche", "haciaTierra", "aire", "soplo", "rafaga", "lento", "oveja", "corre"]); });
     const G = progG && uniformes(progG, ["res", "partido", "haciaTierra", "u", "k", "inclina", "pend", "apar", "aire", "soplo", "rafaga", "cClaro", "cOscuro"]);
     const buf = gl.createBuffer(), bufG = gl.createBuffer(), L = (p, n) => gl.getAttribLocation(p, n);
     let vertices = 0, granos = 0, normal = [0, -1], alivio = 1;      // alivio: baja en los equipos lentos
@@ -297,7 +329,7 @@ void main() {
         });
         if (progG) { gl.useProgram(progG); gl.uniform3fv(G.cClaro, rgb(c.granoClaro)); gl.uniform3fv(G.cOscuro, rgb(c.granoOscuro)); }
       },
-      // viento: { x, y } hacia dónde va en pantalla, soplo (camino hecho) y rafaga (0 a 1).
+      // viento: { x, y } hacia dónde va en pantalla, soplo (camino hecho) y rafaga (0 a 1); mar: lo que ese viento hace en el agua.
       dibujar(segundos, aparicion, viento) {
         const soplar = (V) => { gl.uniform2f(V.aire, viento.x, viento.y); gl.uniform1f(V.soplo, viento.soplo); gl.uniform1f(V.rafaga, viento.rafaga); gl.uniform1f(V.apar, aparicion); };
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -309,6 +341,8 @@ void main() {
           gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 20, 0);
           gl.enableVertexAttribArray(y); gl.vertexAttribPointer(y, 3, gl.FLOAT, false, 20, 8);
           gl.uniform1f(U.t, (segundos / CICLO) % 512); gl.uniform1f(U.haciaTierra, viento.x * normal[0] + viento.y * normal[1]);
+          const m = viento.mar || { lento: segundos, cuantas: 0, desde: 200, medido: 0, picado: 1, corre: [0, 0], va: [0, -1] };
+          gl.uniform1f(U.lento, m.lento); gl.uniform4f(U.oveja, m.cuantas, m.desde, 1 - m.medido, m.picado); gl.uniform4f(U.corre, m.corre[0], m.corre[1], m.va[0], m.va[1]);
           soplar(U);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, vertices);
         });
@@ -469,9 +503,10 @@ void main() {
     }
 
     // Una ola que rompe en el instante T: crece, cae, corre por la arena y se retira.
-    function ola(T, ahora) {
+    // ritmo: cuánto más rápido va el mar (1, lo de siempre); la ola que se oye se acorta igual que la que se ve.
+    function ola(T, ahora, ritmo) {
       const fuerza = 0.85 + Math.random() * 0.3, lado = Math.random() < 0.5 ? -1 : 1;
-      const en = (s) => Math.max(ahora + 0.01, T + s);
+      const en = (s) => Math.max(ahora + 0.01, T + s / ritmo);
       const paneo = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
       const sale = paneo || ctx.createGain();
       if (paneo) { paneo.pan.setValueAtTime(-0.45 * lado, en(-2)); paneo.pan.linearRampToValueAtTime(0.4 * lado, en(3.2)); }
