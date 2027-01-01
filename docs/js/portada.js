@@ -64,17 +64,42 @@
   // ---------- Viento: la veleta y la arena siguen la última lectura del anemómetro del puerto (js/viento.js) ----------
   // Sin lectura, o si tiene más de 30 minutos, la arena queda con BRISA, que es solo un dibujo y así lo dice el cartel.
   // desde: grados de donde viene el viento (0 norte, 90 este; el mapa tiene el norte arriba). fuerza: de 0 (calma) a 1 (temporal).
-  const BRISA = { desde: 112, fuerza: 0.3 };
+  const BRISA = { desde: 112, fuerza: 0.3, kmh: 0, medido: 0 };
   // Hasta unos 20 km/h la arena casi no se levanta; con 35 vuela y con 50 o más corre en velos.
   const fuerzaDe = (kmh) => 1 - Math.exp(-Math.pow(kmh / 28, 1.5));
   const VIENTO = { ...BRISA };                      // lo que se dibuja: va de una lectura a la otra de a poco
   let meta = BRISA, hayViento = false;
+  let pendiente = -0.25;                            // la de la costa en pantalla; se mide en medir()
   const aire = { x: 0, y: 0, soplo: 0, rafaga: 0 };
+  // Lo que ese viento hace en el mar: ovejitas y olas más rápidas cuando sopla del mar (el Observatorio, 1/1/2027). Es una
+  // deducción a partir del viento medido, no una medición del mar; los cortes y sus fuentes están en DATOS.md, sección 41.
+  // Sin lectura reciente, el mar queda como siempre: medido 0, ritmo 1, borreguitos fijos.
+  aire.mar = { medido: 0, cuantas: 0, desde: 200, picado: 1, ritmo: 1, lento: CICLO * 0.12, corre: [0, 0], va: [0, -1] };
+  // Por debajo de 12 km/h ninguna cresta rompe; de 12 a 19 alguna; desde 20, muchas; con 50, todo el mar.
+  const ovejitasDe = (kmh) => Math.pow(lerp01(kmh, 12, 50), 0.8);
+  function mover(dt, apurado) {
+    const m = aire.mar, h = Math.hypot(1, pendiente), mixto = 1 - Math.exp(-dt / 20);
+    const haciaTierra = (aire.x * pendiente - aire.y) / h, alLargo = (aire.x + aire.y * pendiente) / h;   // 1: viene derecho del mar
+    const delMar = suave(lerp01(haciaTierra, -0.05, 0.6)), sopla = ovejitasDe(VIENTO.kmh);
+    m.medido = VIENTO.medido;
+    // De tierra el mar recién empieza a picarse lejos de la costa: pocas y al fondo.
+    m.cuantas = VIENTO.medido * sopla * (0.14 + 0.86 * delMar);
+    m.desde = 200 - 170 * delMar;
+    m.picado = 1 + VIENTO.medido * (0.9 * sopla * delMar - 0.25 * (1 - sopla * delMar));
+    // El ritmo cambia despacio, así la ola que ya está por romper se oye a tiempo.
+    const ritmo = 1 + 0.6 * VIENTO.medido * sopla * delMar;
+    m.ritmo += (ritmo - m.ritmo) * (dt > 0 ? mixto : 1);
+    const fuerte = (m.ritmo - 1) / 0.6, paso = dt * (1 + apurado);
+    m.lento = (m.lento + paso * (1 + 1.1 * fuerte)) % 6144;
+    const x = 0.55 * alLargo, y = -haciaTierra, n = Math.hypot(x, y) || 1, v = 11 + 15 * fuerte;
+    m.va = [x / n, y / n];
+    m.corre = [(m.corre[0] + m.va[0] * v * dt) % 49152, (m.corre[1] + m.va[1] * v * dt) % 24576];      // múltiplos del tablero: no se nota la vuelta
+  }
   let tiempoAire = 3.4;
   const giro = (de, a) => ((a - de + 540) % 360 + 360) % 360 - 180;     // el camino más corto entre dos rumbos
   function soplar(dt) {
     const paso = 1 - Math.exp(-dt / 5);
-    VIENTO.desde += giro(VIENTO.desde, meta.desde) * paso; VIENTO.fuerza += (meta.fuerza - VIENTO.fuerza) * paso;
+    VIENTO.desde += giro(VIENTO.desde, meta.desde) * paso; for (const q of ["fuerza", "kmh", "medido"]) VIENTO[q] += (meta[q] - VIENTO[q]) * paso;
     const g = VIENTO.desde * Math.PI / 180;
     aire.x = -Math.sin(g); aire.y = Math.cos(g);    // la arena corre hacia el lado contrario
     tiempoAire += dt;
@@ -83,6 +108,7 @@
     aire.rafaga = VIENTO.fuerza * (0.38 + 0.87 * Math.max(0, Math.min(1, v)));
     aire.soplo += dt * (25 + 365 * aire.rafaga);
     if (aire.soplo > 40000 && aire.rafaga < 0.35) aire.soplo = 0;      // con números enormes el dibujo pierde precisión
+    mover(dt, apuro);
   }
 
   soplar(0);
@@ -99,7 +125,7 @@
         meta = BRISA;
       } else {
         texto.innerHTML = `<p class="viento-titulo">Viento ${calma ? "en CALMA" : V.rumbo(u.d)} <span>${V.kmh(u.v)}</span></p><p>Medido a las ${V.hora(u.ms)}.</p>${fuente}`;
-        meta = { desde: calma ? VIENTO.desde : u.d, fuerza: fuerzaDe(u.v) };
+        meta = { desde: calma ? VIENTO.desde : u.d, fuerza: fuerzaDe(u.v), kmh: u.v, medido: 1 };
         if (!calma) { rumbo = rumbo === null ? u.d : rumbo + giro(rumbo, u.d); aguja.style.transform = `rotate(${rumbo}deg)`; }    // señala de dónde viene
       }
       if (!hayViento) { Object.assign(VIENTO, meta); hayViento = true; soplar(0); }      // la primera lectura entra directo
@@ -121,7 +147,7 @@
 
   // ---------- Medidas ----------
   const LAT0 = -38.2, K = Math.cos(LAT0 * Math.PI / 180);
-  let D = null, limites = null, ancho = 0, alto = 0, escala = 1, ox = 0, oy = 0, costaPx = [], bordePx = [], pendiente = -0.25, chico = false;
+  let D = null, limites = null, ancho = 0, alto = 0, escala = 1, ox = 0, oy = 0, costaPx = [], bordePx = [], chico = false;
   const px = (p) => [ox + (p[0] * K - limites.x0) * escala, oy + (-p[1] - limites.y0) * escala];
   function preparar(datos) {
     const pts = datos.limite.flat(), xs = pts.map((p) => p[0] * K), ys = pts.map((p) => -p[1]);
@@ -558,7 +584,7 @@
     if (!D || !aLaVista) return;
     if (desde === null) desde = ahora;
     const ms = ahora - desde;
-    reloj += dt * (1 + apuro);
+    reloj += dt * (1 + apuro) * aire.mar.ritmo;       // con viento del mar las olas llegan más seguido
     sonidoAlDia();
     if (quieto) return;
     soplar(dt); cuidarEquipo(real);
@@ -570,7 +596,7 @@
   }
   function todoYa() {                               // cuadro final, sin animación
     dibujarMapa(1e6); mapaListo = true;
-    if (mar && quieto) mar.dibujar(CICLO * 1.56, 1, { ...aire, rafaga: 0 });
+    if (mar && quieto) mar.dibujar(CICLO * 1.56, 1, { ...aire, rafaga: 0, mar: { ...aire.mar, lento: CICLO * 1.56 } });
   }
   let medidas = "";
   function rehacer() {
@@ -597,14 +623,14 @@
   const nivel = () => (!prendido || !aLaVista || document.hidden ? 0 : voz.paused ? 1 : 0.16);
   function sonidoAlDia() {
     if (!prendido || !audio || audio.state !== "running") return;
-    const n = Math.ceil(reloj / CICLO - MarPortada.ROMPE - 0.085), falta = instante(n) - reloj;
+    const ritmo = aire.mar.ritmo, n = Math.ceil(reloj / CICLO - MarPortada.ROMPE - 0.085), falta = (instante(n) - reloj) / ritmo;   // en segundos de verdad
     if (apuro > 0) {
-      if (falta > 2.1 && falta < CICLO - 0.5) return;
+      if (falta > 2.1 && falta < CICLO / ritmo - 0.5) return;
       apuro = 0;
     }
     if (n > agendada && falta < 3) {
       agendada = n;
-      sonido.ola(audio.currentTime + falta - (audio.outputLatency || 0), audio.currentTime);
+      sonido.ola(audio.currentTime + falta - (audio.outputLatency || 0), audio.currentTime, ritmo);
     }
   }
   function prender() {
@@ -619,7 +645,7 @@
     audio.resume();
     prendido = true;
     // Si falta mucho para la próxima ola, el mar se apura un instante: se oye romper a los dos segundos de tocar.
-    const falta = instante(Math.ceil(reloj / CICLO - MarPortada.ROMPE - 0.085)) - reloj;
+    const falta = (instante(Math.ceil(reloj / CICLO - MarPortada.ROMPE - 0.085)) - reloj) / aire.mar.ritmo;
     if (!quieto && falta > 2.4) apuro = (falta - 2.1) / 0.9;
     volumen(nivel(), 0.8);
     return true;
