@@ -1,0 +1,7 @@
+# Los scripts usan solo la biblioteca estándar de Python (3.9 o posterior).
+# Casi no hace falta instalar nada; ver la excepción de abajo.
+# Excepción: scripts/armar_anegamiento.py lee GeoTIFF comprimidos con ZSTD y necesita
+# zstandard (pip install zstandard). Sin ella, ese script avisa y no toca la capa publicada.
+zstandard
+# Excepción: scripts/medir_playa.py lee imágenes satelitales y necesita numpy, scipy y rasterio
+# (python3 -m pip install numpy scipy rasterio). No forma parte de la actualización habitual.

@@ -1,0 +1,917 @@
+{
+  "datos/crudos/departamentos.geojson": {
+    "url": "https://apis.datos.gob.ar/georef/api/departamentos.geojson",
+    "descargado": "2026-09-26T17:29:03+00:00",
+    "last_modified": "Wed, 19 Aug 2026 15:02:17 GMT",
+    "bytes": 1193417,
+    "sha256": "31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92"
+  },
+  "datos/crudos/firms/modis_2000_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2000/modis_2000_Argentina.csv",
+    "descargado": "2026-09-26T18:51:09+00:00",
+    "bytes_archivo_nacional": 583111,
+    "sha256_archivo_nacional": "46e8a305afc510c74ba061c283db731bbfa0cb2d5cb169035618c290e4cd3718",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2001_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2001/modis_2001_Argentina.csv",
+    "descargado": "2026-09-26T18:51:09+00:00",
+    "bytes_archivo_nacional": 2551003,
+    "sha256_archivo_nacional": "2047af87f695fed3c318e9155a0755aa2fe443357dca4e47940a779d6912fa77",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2002_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2002/modis_2002_Argentina.csv",
+    "descargado": "2026-09-26T18:51:10+00:00",
+    "bytes_archivo_nacional": 4797680,
+    "sha256_archivo_nacional": "d5369096f3dc0f3114dfa251a0690db3104244b30e5def56db44becda68e4b23",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2003_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2003/modis_2003_Argentina.csv",
+    "descargado": "2026-09-26T18:51:11+00:00",
+    "bytes_archivo_nacional": 9275846,
+    "sha256_archivo_nacional": "98ef63553ccbab41cfd093654267dd66a00345c18a497c8c5ec0f8394fa361f1",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2004_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2004/modis_2004_Argentina.csv",
+    "descargado": "2026-09-26T18:51:12+00:00",
+    "bytes_archivo_nacional": 7924650,
+    "sha256_archivo_nacional": "aca0e9343579ccb152dbb9bd01625ec6414324f8c78bddeec0508067ac565862",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2005_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2005/modis_2005_Argentina.csv",
+    "descargado": "2026-09-26T18:51:13+00:00",
+    "bytes_archivo_nacional": 5649257,
+    "sha256_archivo_nacional": "2805b62fad32df221877704098633863c6e82a28830adaa279352ed91c4f1bf8",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2006_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2006/modis_2006_Argentina.csv",
+    "descargado": "2026-09-26T18:51:13+00:00",
+    "bytes_archivo_nacional": 6705606,
+    "sha256_archivo_nacional": "eca42247cd7ef2d0fde65605693e378722dac8274d46bf70c01e9bffccc13218",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2007_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2007/modis_2007_Argentina.csv",
+    "descargado": "2026-09-26T18:51:14+00:00",
+    "bytes_archivo_nacional": 6192110,
+    "sha256_archivo_nacional": "abdeb916b85147e82148ea8e3db76546c61e6d28f29079f0725f15bd850f8c88",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2008_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2008/modis_2008_Argentina.csv",
+    "descargado": "2026-09-26T18:51:15+00:00",
+    "bytes_archivo_nacional": 8303607,
+    "sha256_archivo_nacional": "a8ab1f53ddebafe7b792da3411ff0ebf29abbb9bf7946927c5f1dfccab358051",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2009_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2009/modis_2009_Argentina.csv",
+    "descargado": "2026-09-26T18:51:15+00:00",
+    "bytes_archivo_nacional": 6514805,
+    "sha256_archivo_nacional": "e1ecc9e75a1b110923eac84a3c7b454a1c4213cf5e840cf0d657b45057190819",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2010_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2010/modis_2010_Argentina.csv",
+    "descargado": "2026-09-26T18:51:16+00:00",
+    "bytes_archivo_nacional": 4970212,
+    "sha256_archivo_nacional": "57dcc45ca47f899d1773ad1b89a49effddb4da08de0811e043202ac720f3423b",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2011_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2011/modis_2011_Argentina.csv",
+    "descargado": "2026-09-26T18:51:17+00:00",
+    "bytes_archivo_nacional": 6064259,
+    "sha256_archivo_nacional": "f900a5efefd2b1ea9680cc2eb4fdcf728ff841ceedae2308a832f0960bbe83d8",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2012_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2012/modis_2012_Argentina.csv",
+    "descargado": "2026-09-26T18:51:17+00:00",
+    "bytes_archivo_nacional": 4903703,
+    "sha256_archivo_nacional": "d2d0c9a8af8aedebfc6dddbd813072be81e879291ba70990d931e91c1195a5f3",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2013_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2013/modis_2013_Argentina.csv",
+    "descargado": "2026-09-26T18:51:18+00:00",
+    "bytes_archivo_nacional": 5280563,
+    "sha256_archivo_nacional": "ce5650fc3939a750ea5c4ce1a00a0b8f76878743bc0fe6818154a3805b90df0c",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2014_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2014/modis_2014_Argentina.csv",
+    "descargado": "2026-09-26T18:51:18+00:00",
+    "bytes_archivo_nacional": 2921271,
+    "sha256_archivo_nacional": "2ae44f8ccee2d7206a32b4088d4fc5b799c7896b30226939d8405e64655d16cf",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2015_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2015/modis_2015_Argentina.csv",
+    "descargado": "2026-09-26T18:51:19+00:00",
+    "bytes_archivo_nacional": 3572980,
+    "sha256_archivo_nacional": "cc3f70d1834553afa533ada41dbda6b5c94c2827fd00b78b150c52140171f320",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2016_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2016/modis_2016_Argentina.csv",
+    "descargado": "2026-09-26T18:51:20+00:00",
+    "bytes_archivo_nacional": 4397743,
+    "sha256_archivo_nacional": "3fffbd2eeb8a1888d8770ea6fac05a608bb3a51cf128126659797d256cf9a580",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2017_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2017/modis_2017_Argentina.csv",
+    "descargado": "2026-09-26T18:51:20+00:00",
+    "bytes_archivo_nacional": 4788746,
+    "sha256_archivo_nacional": "5240365806bb8161b9afa5421c5020f492c8602973ff1db3d84726f8341375d0",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2018_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2018/modis_2018_Argentina.csv",
+    "descargado": "2026-09-26T18:51:21+00:00",
+    "bytes_archivo_nacional": 4443653,
+    "sha256_archivo_nacional": "d0dd7be6b8b323854d7540499c6089937d086e113d98407b4901967a52ab45ff",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2019_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2019/modis_2019_Argentina.csv",
+    "descargado": "2026-09-26T18:51:21+00:00",
+    "bytes_archivo_nacional": 4043829,
+    "sha256_archivo_nacional": "bcb2bf07943e312f6d61ccd69008a40a09e22216ede34867d59ce88dc56d11d2",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2020_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2020/modis_2020_Argentina.csv",
+    "descargado": "2026-09-26T18:51:22+00:00",
+    "bytes_archivo_nacional": 9972297,
+    "sha256_archivo_nacional": "59d485a2c6a4acc088d90c481d71d34901d1e2b3a5a16d57689865c76aa3a1cf",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2021_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2021/modis_2021_Argentina.csv",
+    "descargado": "2026-09-26T18:51:23+00:00",
+    "bytes_archivo_nacional": 4566299,
+    "sha256_archivo_nacional": "04cc5b10dfacea4775c1b8bc0a9d1fa7721a21a84c3d396dfca0ac0608d1d857",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2022_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2022/modis_2022_Argentina.csv",
+    "descargado": "2026-09-26T18:51:23+00:00",
+    "bytes_archivo_nacional": 6231134,
+    "sha256_archivo_nacional": "6c5ad252fda14943060fd37f04358bd482b6f107940981cdb1d6bd9be63c4627",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2023_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2023/modis_2023_Argentina.csv",
+    "descargado": "2026-09-26T18:51:24+00:00",
+    "bytes_archivo_nacional": 3898226,
+    "sha256_archivo_nacional": "45152ac1c0569bfd4e0d77127b4a489ea96c1f49a2137536992118dc4440f47f",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/modis_2024_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2024/modis_2024_Argentina.csv",
+    "descargado": "2026-09-26T18:51:24+00:00",
+    "bytes_archivo_nacional": 4043604,
+    "sha256_archivo_nacional": "3bdedb8b223b7e3cf472108101ab64e4cefd4a2e41d11d9895d237c1c330c360",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2012_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2012/viirs-snpp_2012_Argentina.csv",
+    "descargado": "2026-09-26T18:51:26+00:00",
+    "bytes_archivo_nacional": 15235582,
+    "sha256_archivo_nacional": "d685afc4b16b4fd654d504c1ce103be4494e64a07e522ca0d0ece68671e0707d",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2013_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2013/viirs-snpp_2013_Argentina.csv",
+    "descargado": "2026-09-26T18:51:27+00:00",
+    "bytes_archivo_nacional": 19061532,
+    "sha256_archivo_nacional": "a45be3200412b4bbd7e6f78db57a1f4c2f81b7c55a2d0db1aeefd797a93dad68",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2014_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2014/viirs-snpp_2014_Argentina.csv",
+    "descargado": "2026-09-26T18:51:28+00:00",
+    "bytes_archivo_nacional": 10138373,
+    "sha256_archivo_nacional": "9caaa6cf0e690cad118511dfef83b50e2c73ddeeb1c3294960968f14488fdba3",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2015_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2015/viirs-snpp_2015_Argentina.csv",
+    "descargado": "2026-09-26T18:51:29+00:00",
+    "bytes_archivo_nacional": 12124867,
+    "sha256_archivo_nacional": "ba4514b7188785c6fb805a3263115ae6e704a0edaaa2f7960c2427dd94902a68",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2016_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2016/viirs-snpp_2016_Argentina.csv",
+    "descargado": "2026-09-26T18:51:30+00:00",
+    "bytes_archivo_nacional": 14556663,
+    "sha256_archivo_nacional": "85c3d5f233762ba3f6b26d956d3b48590292e619fe0bce57cc514ff62a417515",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2017_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2017/viirs-snpp_2017_Argentina.csv",
+    "descargado": "2026-09-26T18:51:31+00:00",
+    "bytes_archivo_nacional": 16182697,
+    "sha256_archivo_nacional": "192ce79b159d9c0110ea97916ea339571301b3f12108ec7784ff70a599b03cfc",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2018_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2018/viirs-snpp_2018_Argentina.csv",
+    "descargado": "2026-09-26T18:51:32+00:00",
+    "bytes_archivo_nacional": 14836152,
+    "sha256_archivo_nacional": "9c236f96a58d65f11c7364d89e3c705a6812649aaf9f73080078ab0b76294e9e",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2019_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2019/viirs-snpp_2019_Argentina.csv",
+    "descargado": "2026-09-26T18:51:33+00:00",
+    "bytes_archivo_nacional": 12976401,
+    "sha256_archivo_nacional": "b32417ae0437c0de9d5cca73c1214921fcd03e0575869bea6466d8056de9b26a",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2020_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_Argentina.csv",
+    "descargado": "2026-09-26T18:51:35+00:00",
+    "bytes_archivo_nacional": 35993088,
+    "sha256_archivo_nacional": "48ca3db0721d41aa6f0457fc649ef5bf69141b13da964dac73ee1b708cf466f4",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2021_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2021/viirs-snpp_2021_Argentina.csv",
+    "descargado": "2026-09-26T18:51:36+00:00",
+    "bytes_archivo_nacional": 15895377,
+    "sha256_archivo_nacional": "915bcb6794ab0c11663d9a3c71f4d9ff53bd5700d00ed4deda05ee101938a37c",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2022_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2022/viirs-snpp_2022_Argentina.csv",
+    "descargado": "2026-09-26T18:51:38+00:00",
+    "bytes_archivo_nacional": 25114506,
+    "sha256_archivo_nacional": "c441a07213b84debd04623dde97cc38ac7ebc7286c864f236a0140a6ede7911c",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2023_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2023/viirs-snpp_2023_Argentina.csv",
+    "descargado": "2026-09-26T18:51:39+00:00",
+    "bytes_archivo_nacional": 13782846,
+    "sha256_archivo_nacional": "ca895e71b8e5d878e0c971e643dacb8a018893c237d0ff567c41c921081c1eac",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2024_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2024/viirs-snpp_2024_Argentina.csv",
+    "descargado": "2026-09-26T18:51:40+00:00",
+    "bytes_archivo_nacional": 12276220,
+    "sha256_archivo_nacional": "27d3c8e6d27b448e101b127decd4c721a20f664298a9475d1698104aa3dd8683",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/osm/hidrografia.json": {
+    "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3B%0A%28%0A%0A++way%5B%22waterway%22~%22%5E%28river%7Cstream%7Ccanal%7Cdrain%7Cditch%29%24%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22natural%22%3D%22water%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++way%5B%22natural%22%3D%22coastline%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A%29+-%3E+.todo%3B%0A%28%0A%0A++nwr%5B%22man_made%22%3D%22surveillance%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22amenity%22%3D%22police%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22surveillance%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22surveillance%3Atype%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A%29+-%3E+.excluido%3B%0A%28.todo%3B+-+.excluido%3B%29%3B%0Aout+body+geom%3B%0A",
+    "descargado": "2026-09-26T17:24:16+00:00",
+    "bytes": 11293881,
+    "sha256": "b41f3669bac79d533bcc2f0b509650877300642a873d952c5101bf5d7fd9491b"
+  },
+  "datos/crudos/osm/portuaria.json": {
+    "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3B%0A%28%0A%0A++nwr%5B%22landuse%22~%22%5E%28industrial%7Cport%29%24%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22industrial%22%3D%22port%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22harbour%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22man_made%22~%22%5E%28silo%7Cstorage_tank%7Cpier%7Cbreakwater%29%24%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++way%5B%22railway%22%3D%22rail%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++way%5B%22highway%22~%22%5E%28trunk%7Cprimary%29%24%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++way%5B%22hgv%22%3D%22designated%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A%29+-%3E+.todo%3B%0A%28%0A%0A++nwr%5B%22man_made%22%3D%22surveillance%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22amenity%22%3D%22police%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22surveillance%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A++nwr%5B%22surveillance%3Atype%22%5D%28-38.736675%2C-59.67703%2C-37.616925%2C-58.619452%29%3B%0A%29+-%3E+.excluido%3B%0A%28.todo%3B+-+.excluido%3B%29%3B%0Aout+body+geom%3B%0A",
+    "descargado": "2026-09-26T17:26:03+00:00",
+    "bytes": 860953,
+    "sha256": "8f6f209ea217d76708a4ba1740f8e37698f8bc69ca53bc9f384792bc6f9ccac0"
+  },
+  "datos/crudos/ign/lineas_de_transporte_ferroviario_AN010.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_transporte_ferroviario_AN010&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:39+00:00",
+    "last_modified": null,
+    "bytes": 27479,
+    "sha256": "842ca3bb89a6c278c1256e9c595d94d75388877dc72467d9cb571c1fc3903e9a"
+  },
+  "datos/crudos/ign/vial_nacional.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Avial_nacional&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:41+00:00",
+    "last_modified": null,
+    "bytes": 13009,
+    "sha256": "c7e2b9987f811a33142cf7189799b7a9d9c89661842dc47996142a3aa3927e7a"
+  },
+  "datos/crudos/ign/vial_provincial.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Avial_provincial&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:43+00:00",
+    "last_modified": null,
+    "bytes": 81930,
+    "sha256": "d0ed2949f85e297416dfcec165747eb267a3be98b2cdc428b51ad08e2a7af597"
+  },
+  "datos/crudos/ign/lineas_de_aguas_continentales_perenne.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_aguas_continentales_perenne&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:50+00:00",
+    "last_modified": null,
+    "bytes": 278146,
+    "sha256": "600b1a7d0087ab90678b6a5af2d6fd50f1b5a249d13fdc764d264509dcfe60eb"
+  },
+  "datos/crudos/ign/lineas_de_aguas_continentales_intermitentes.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_aguas_continentales_intermitentes&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:52+00:00",
+    "last_modified": null,
+    "bytes": 309694,
+    "sha256": "843a0e1d87c6f457eb36665cb7f4ffbf290c0a7caf0373caf3ae285194692035"
+  },
+  "datos/crudos/ign/lineas_de_aguas_continentales_BH020.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_aguas_continentales_BH020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:06+00:00",
+    "last_modified": null,
+    "bytes": 147,
+    "sha256": "167793ed1dc6dd5bbded9b68466724febf096ddc0da3038b6082ceeca0798a4d"
+  },
+  "datos/crudos/ign/lineas_de_aguas_continentales_BH030.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_aguas_continentales_BH030&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:07+00:00",
+    "last_modified": null,
+    "bytes": 15399,
+    "sha256": "54fc6cc0afe9c8ee04e2c05df584afc43eab231c6b89a626ad31b2e9b091832b"
+  },
+  "datos/crudos/ign/areas_de_aguas_continentales_perenne.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_aguas_continentales_perenne&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:09+00:00",
+    "last_modified": null,
+    "bytes": 270522,
+    "sha256": "feb21766695ed6edcea2150f86eef50a70a17c565924366b995e4895ee61b72d"
+  },
+  "datos/crudos/ign/areas_de_aguas_continentales_intermitente.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_aguas_continentales_intermitente&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:10+00:00",
+    "last_modified": null,
+    "bytes": 147,
+    "sha256": "a2caf16c04842462a8ce68714722deb8abb1015486159c0c08194d729b97eee0"
+  },
+  "datos/crudos/ign/areas_de_aguas_continentales_BH020.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_aguas_continentales_BH020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:11+00:00",
+    "last_modified": null,
+    "bytes": 147,
+    "sha256": "6fd7b7ac07bb9359531bac87733578d9b3b8fc07849014127faaca925c5cd9dc"
+  },
+  "datos/crudos/ign/areas_de_aguas_continentales_BH140.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_aguas_continentales_BH140&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:26+00:00",
+    "last_modified": null,
+    "bytes": 286043,
+    "sha256": "025f4434b850c7acb8b66b607ea945dff3b254519948cdeee37a36d7e03002ae"
+  },
+  "datos/crudos/ign/areas_de_aguas_continentales_BH130.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_aguas_continentales_BH130&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:50:26+00:00",
+    "last_modified": null,
+    "bytes": 147,
+    "sha256": "76865864b8923e7596953e4b7c4170814157c0e7b5f46530a2d8ede33a518362"
+  },
+  "datos/crudos/ign/lineas_de_geomorfologia_CA010.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_geomorfologia_CA010&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:47+00:00",
+    "last_modified": null,
+    "bytes": 2369481,
+    "sha256": "ff7c8a508d96b6ddfb4c6f37fd5796762fadd841cee29e203ba39066f4daba62"
+  },
+  "datos/crudos/ign/departamento_06581.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Adepartamento&outputFormat=application%2Fjson&srsName=EPSG%3A4326&CQL_FILTER=in1%3D%2706581%27",
+    "descargado": "2026-09-28T03:43:25+00:00",
+    "last_modified": null,
+    "bytes": 875884,
+    "sha256": "5130bc4d75279703f516a6a9b5491cfead0f4b4ed4308c7d3846173f3fb2f729"
+  },
+  "datos/crudos/ign/localidad_bahra.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alocalidad_bahra&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:11+00:00",
+    "last_modified": null,
+    "bytes": 9102,
+    "sha256": "7ea09e5f6e6436e79a462dda8b8881ea2ad02c9e67c474796b60e6916d092e44"
+  },
+  "datos/crudos/ign/areas_de_asentamientos_y_edificios_020105.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_asentamientos_y_edificios_020105&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:12+00:00",
+    "last_modified": null,
+    "bytes": 166500,
+    "sha256": "2fc46d4eb2d61eca5c271314e588a784641e07aec737d57e585dddcf37ab5706"
+  },
+  "datos/crudos/ign/vegetacion_hidrofila_ED020.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Avegetacion_hidrofila_ED020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:15+00:00",
+    "last_modified": null,
+    "bytes": 1421347,
+    "sha256": "f22b24ae5e56ca2835adc8c47bb46497f708cc0e2b0260159c8f8552c5e05061"
+  },
+  "datos/crudos/ign/puntos_de_cruces_y_enlaces_AQ040.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_cruces_y_enlaces_AQ040&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:17+00:00",
+    "last_modified": null,
+    "bytes": 14607,
+    "sha256": "be2be54a2fb7b6fff30e637d076923695207c4c6493bd02dd4b639c3be0636b7"
+  },
+  "datos/crudos/ign/puntos_de_cruces_y_enlaces_BH070.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_cruces_y_enlaces_BH070&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:18+00:00",
+    "last_modified": null,
+    "bytes": 1199,
+    "sha256": "04c3d37cd1cec174a7a9757c0cdf3130dcdd416ba543313e60564a912d6f7d86"
+  },
+  "datos/crudos/ign/vegetacion_arborea_060301.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Avegetacion_arborea_060301&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:19+00:00",
+    "last_modified": null,
+    "bytes": 95492,
+    "sha256": "bcc83b764520ef3a8b1f7cdc1077fb3ddebe391c9900b23046e1188a805ad6cd"
+  },
+  "datos/crudos/ign/vegetacion_arborea_EC015.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Avegetacion_arborea_EC015&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:20+00:00",
+    "last_modified": null,
+    "bytes": 7363,
+    "sha256": "bf693d85ed37e20419456f27d79de241d940b674a4ad5b90cf72fa99b2bf73e3"
+  },
+  "datos/crudos/ign/plantacion_permanente_KB025.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aplantacion_permanente_KB025&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:21+00:00",
+    "last_modified": null,
+    "bytes": 9699,
+    "sha256": "c0a9a855f6ebba262de1eb3021e7af5d580720369e4fcc8b2d1311b350439d5b"
+  },
+  "datos/crudos/ign/lineas_de_estructura_asociada_ducto_subterraneo.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_estructura_asociada_ducto_subterraneo&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:22+00:00",
+    "last_modified": null,
+    "bytes": 10927,
+    "sha256": "6186a09a68201e052a0688807f38e8d36906365dbf2be66a9c6674515f1d9c0a"
+  },
+  "datos/crudos/ign/lineas_de_energia_AT030.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_energia_AT030&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:22+00:00",
+    "last_modified": null,
+    "bytes": 10788,
+    "sha256": "3d3cbdc83bb29542b8638be3ac3bce2b90e0dcc8024ca4c076d6a64ce3d3408f"
+  },
+  "datos/crudos/ign/puntos_de_energia_AD010.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_energia_AD010&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:23+00:00",
+    "last_modified": null,
+    "bytes": 1115,
+    "sha256": "3b15f93890872bfc8adc1155e04f15366a06006f459786db28dede5e8b36fa9d"
+  },
+  "datos/crudos/ign/puntos_de_energia_AD030.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_energia_AD030&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:25+00:00",
+    "last_modified": null,
+    "bytes": 1585,
+    "sha256": "7ba240b4b84504c8f6c031fd5a32d2cf302ca6f978d0952d6659c42675bd8b47"
+  },
+  "datos/crudos/ign/areas_de_fabricacion_y_procesamiento_AC070.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_fabricacion_y_procesamiento_AC070&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:25+00:00",
+    "last_modified": null,
+    "bytes": 2115,
+    "sha256": "90b5416af718bb1a770954fad4484019ab2bab59fc7cb3ce06267fece345fce0"
+  },
+  "datos/crudos/ign/puntos_de_fabricacion_y_procesamiento_AC000.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_fabricacion_y_procesamiento_AC000&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:26+00:00",
+    "last_modified": null,
+    "bytes": 1998,
+    "sha256": "14e5d6a472095af1b3932767c8f3d196db4e117288bf25e5f937d9ecf5e6c83f"
+  },
+  "datos/crudos/ign/infraestructura_de_transporte_AQ170.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Ainfraestructura_de_transporte_AQ170&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:27+00:00",
+    "last_modified": null,
+    "bytes": 15999,
+    "sha256": "c5fcebd51b1b0775fd9abd14a21c34b67296f57fe5e7f3a163537bb468777d46"
+  },
+  "datos/crudos/ign/areas_de_gestion_de_residuos_AB000.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_gestion_de_residuos_AB000&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:28+00:00",
+    "last_modified": null,
+    "bytes": 2257,
+    "sha256": "e5f88ed69830cbc5886de6b60e997bb7f1b8f4ee246c350f8988282c6c5dadf0"
+  },
+  "datos/crudos/ign/areas_de_fabricacion_y_procesamiento_AC507.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aareas_de_fabricacion_y_procesamiento_AC507&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:29+00:00",
+    "last_modified": null,
+    "bytes": 2082,
+    "sha256": "d9ca0d5c1562c832840a7f46c4138fc33b77c25a476be7848df55f2498b1494a"
+  },
+  "datos/crudos/ign/puntos_de_fabricacion_y_procesamiento_AC507.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_fabricacion_y_procesamiento_AC507&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:30+00:00",
+    "last_modified": null,
+    "bytes": 1533,
+    "sha256": "57e0a8b2f3e8d905d258c9edb6ec2883a77e75da572073709a21826273b71031"
+  },
+  "datos/crudos/ign/puntos_de_puertos_y_muelles_BB005.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_puertos_y_muelles_BB005&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:30+00:00",
+    "last_modified": null,
+    "bytes": 649,
+    "sha256": "9d348e69de1e11dbf8fac613f6cdba9a6730a78ff40ed56b8f4b63fbc812972a"
+  },
+  "datos/crudos/ign/lineas_de_puertos_y_muelles_BB041.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Alineas_de_puertos_y_muelles_BB041&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:31+00:00",
+    "last_modified": null,
+    "bytes": 1119,
+    "sha256": "b19c8b07d74ffadeca448027c127cb90c200f69905357ab5bd7de4cc2d29bcf9"
+  },
+  "datos/crudos/ign/puntos_de_puertos_y_muelles_BB041.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_puertos_y_muelles_BB041&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:32+00:00",
+    "last_modified": null,
+    "bytes": 947,
+    "sha256": "ecc2643e4f7120735bf4d6378aa770b1691e05eb27cbd693fb7cca39fb730d9e"
+  },
+  "datos/crudos/ign/ayuda_a_la_navegacion_BC050.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aayuda_a_la_navegacion_BC050&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:33+00:00",
+    "last_modified": null,
+    "bytes": 622,
+    "sha256": "7ca4cbfb75f41dbc9488320f0808bb4676565fbb4986bd85985918c4c27a0abf"
+  },
+  "datos/crudos/ign/ayuda_a_la_navegacion_BC101.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aayuda_a_la_navegacion_BC101&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:34+00:00",
+    "last_modified": null,
+    "bytes": 991,
+    "sha256": "3d43193578d0120e4905080cd5357534034117baebe4c9b55ede89bb5b268f4e"
+  },
+  "datos/crudos/ign/mareas_y_corrientes_BG020.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Amareas_y_corrientes_BG020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:35+00:00",
+    "last_modified": null,
+    "bytes": 627,
+    "sha256": "9333602d5fe177dea073e37fd4f6bfecdf4c265b1b6592ef5f68c068e72e9df1"
+  },
+  "datos/crudos/ign/puntos_de_ciencia_y_educacion_020601.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_ciencia_y_educacion_020601&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:37+00:00",
+    "last_modified": null,
+    "bytes": 94381,
+    "sha256": "8e9df90081173a0f8a0ae82daa2a5ae90a8b8b3fb349438004c8e85ca1066dca"
+  },
+  "datos/crudos/ign/puntos_de_ciencia_y_educacion_020602.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_ciencia_y_educacion_020602&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:37+00:00",
+    "last_modified": null,
+    "bytes": 1681,
+    "sha256": "8fcddc6fe85523e03beaa866fcbaf5bcb53e9efe91a2b72cfb1c6f8cc84ae861"
+  },
+  "datos/crudos/ign/salud_020801.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Asalud_020801&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:38+00:00",
+    "last_modified": null,
+    "bytes": 11887,
+    "sha256": "1fd68fe64de2dd0281276e43355a506a877fa1a45b9848baf5de6c5cbdb7cbe6"
+  },
+  "datos/crudos/ign/puntos_de_transporte_ferroviario_AN070.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Apuntos_de_transporte_ferroviario_AN070&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-09-26T18:49:40+00:00",
+    "last_modified": null,
+    "bytes": 8254,
+    "sha256": "28294434773f3ef307af25f527f7a2c4490e7b4bb736e2ccae9ef58ede72da7f"
+  },
+  "datos/crudos/osm/respuesta.json": {
+    "url": "https://overpass-api.de/api/interpreter?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-09-26T23:46:50+00:00",
+    "last_modified": null,
+    "bytes": 2489,
+    "sha256": "c956e875550d03f759b1c9d06ca60069e2a141c527f46ceb2ae5e8dadb4e36a6"
+  },
+  "datos/crudos/ign/estructuras_operativas_y_defensivas_FA517.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aestructuras_operativas_y_defensivas_FA517&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-10-05T03:26:13+00:00",
+    "last_modified": null,
+    "bytes": 4778,
+    "sha256": "9c05e15c4c740bea1b81a01d4f7a14064c31553c8a1f016457c9f204e824d57e"
+  },
+  "datos/crudos/ign/estructuras_operativas_y_defensivas_090102.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign%3Aestructuras_operativas_y_defensivas_090102&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.73667%2C-59.67703%2C-37.61675%2C-58.61945%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "descargado": "2026-10-05T03:26:14+00:00",
+    "last_modified": null,
+    "bytes": 2014,
+    "sha256": "d053462a73c82cd7919d89cadac0b0967273b7f8166810a39e6ecd0c05dffecf"
+  },
+  "datos/crudos/osm/refugios/way_326255242.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/326255242/full.json",
+    "descargado": "2026-10-05T03:26:22+00:00",
+    "last_modified": null,
+    "bytes": 1419,
+    "sha256": "9990f39050d9a51940e91dead55b791164699f106d8c04561f63728a569c244c"
+  },
+  "datos/crudos/osm/refugios/way_1272959264.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1272959264/full.json",
+    "descargado": "2026-10-05T03:26:22+00:00",
+    "last_modified": null,
+    "bytes": 5140,
+    "sha256": "9eae0b67db76a2ebd8cd258fd050d3b94a535511a653ac3292c6a1c2b8e25914"
+  },
+  "datos/crudos/pba/comisarias-pba-2026.csv": {
+    "url": "https://catalogo.datos.gba.gob.ar/dataset/bf79faeb-cb8a-4444-bbbe-5dc39479aa4a/resource/8d31bb16-3489-4ede-9e63-072f7f17383d/download/comisarias-pba-2026.csv",
+    "descargado": "2026-10-05T03:26:20+00:00",
+    "last_modified": "Tue, 02 Jun 2026 17:22:33 GMT",
+    "bytes": 54713,
+    "sha256": "e1ca926e4ade907a5433c1025778103adea2d924ff060617d8dcc58375b79728"
+  },
+  "datos/crudos/osm/organismos/way_698430678.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/698430678/full.json",
+    "descargado": "2026-10-05T03:26:15+00:00",
+    "last_modified": null,
+    "bytes": 2201,
+    "sha256": "758e0e36676f67334c891be7decda9aab34395322b90d5fc9b1e2700b57d2dfa"
+  },
+  "datos/crudos/osm/organismos/node_14222511472.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/14222511472.json",
+    "descargado": "2026-10-05T03:26:15+00:00",
+    "last_modified": null,
+    "bytes": 670,
+    "sha256": "f1b5414679aed987bae06db603f82e91e4cbe5490e29f9cdceecb9243cafa2b3"
+  },
+  "datos/crudos/renabap/20231205_info_publica.geojson": {
+    "url": "https://archivo.infraestructura.gob.ar/dataset/ssisu/20231205_info_publica.geojson",
+    "descargado": "2026-09-27T16:12:42+00:00",
+    "last_modified": "Wed, 22 Oct 2025 14:24:00 GMT",
+    "bytes": 9435792,
+    "sha256": "69e2f325dd042d0bde50b007a4a2cd7194f8d63a93f81c5845737c294643e27a"
+  },
+  "datos/crudos/cuencas/cuencas-hdricas-cohife.zip": {
+    "url": "http://datos.energia.gob.ar/dataset/2c8b870a-7d6b-4ad0-ace0-86c4a9c9e3c0/resource/ace98ef1-e7a8-4d5d-8f44-2e85a2d824a4/download/cuencas-hdricas-cohife.zip",
+    "descargado": "2026-09-27T19:23:01+00:00",
+    "last_modified": "Thu, 13 Jul 2023 17:43:02 GMT",
+    "bytes": 29726559,
+    "sha256": "17ba455b3403c4dd9a8788c582968b593be6c6ac0a190c72ac8699aa90220c0f"
+  },
+  "datos/crudos/ign_cuenca/lineas_de_aguas_continentales_perenne.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-09-27T19:23:05+00:00",
+    "last_modified": null,
+    "bytes": 473677,
+    "sha256": "0941e60cbae91c3fcc27bf69534b52c77b5b6243dce2dec434d52e17ba71f645"
+  },
+  "datos/crudos/ign_cuenca/lineas_de_aguas_continentales_intermitentes.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-09-27T19:23:07+00:00",
+    "last_modified": null,
+    "bytes": 599431,
+    "sha256": "520d485b42f4a876cc7daf400d6cd43b1dc2b0239fd4f7c2d4e40cd42337b123"
+  },
+  "datos/crudos/ign_cuenca/lineas_de_aguas_continentales_BH030.geojson": {
+    "url": "https://wms.ign.gob.ar/geoserver/wfs?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-09-27T19:23:09+00:00",
+    "last_modified": null,
+    "bytes": 45374,
+    "sha256": "0dfed9e8246d0f8ee62e98ad086615011ae41ecc549e484c9c8b321fbd13c5ba"
+  },
+  "datos/crudos/pba/comisarias-mujer.csv": {
+    "url": "https://catalogo.datos.gba.gob.ar/dataset/41f3695c-02bf-4bee-9e70-346edbb8236c/resource/03f20b6c-e645-4c08-ba3b-4f0e9b555a65/download/comisarias-mujer.csv",
+    "descargado": "2026-10-05T03:26:21+00:00",
+    "last_modified": "Tue, 02 Jun 2026 17:20:30 GMT",
+    "bytes": 32483,
+    "sha256": "6a9ef1b58b000ed50fdbb8da60967346b0b04904c9e7e862bb1b45fef8879a55"
+  },
+  "datos/crudos/osm/torres.json": {
+    "url": "https://overpass-api.de/api/interpreter?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-09-27T22:26:35+00:00",
+    "last_modified": null,
+    "bytes": 966096,
+    "sha256": "93d58602011c51bf62699afc60f32d270e31433c795e0f7336873655cb157c21"
+  },
+  "datos/crudos/osm/antenas.json": {
+    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter?… (consulta abreviada; la completa la arma el script)",
+    "descargado": "2026-10-21T13:28:01+00:00",
+    "last_modified": null,
+    "bytes": 9374,
+    "sha256": "e197b69be007f5435bded9c44e8d91da0294042c558e736f8848f6589a13de1b"
+  },
+  "datos/crudos/envases/centros-almacenamiento-transitorio-envases-fitosanitarios.csv": {
+    "url": "https://datos.magyp.gob.ar/dataset/8d83f150-d079-4cfb-bb3e-d4200bf2b011/resource/d4a9cf05-3520-4f98-a4b8-32653ebbeaa6/download/centros-almacenamiento-transitorio-envases-fitosanitarios.csv",
+    "descargado": "2026-09-28T03:42:36+00:00",
+    "last_modified": "Tue, 24 Sep 2019 17:39:01 GMT",
+    "bytes": 7561,
+    "sha256": "ffea33162663a730df9896db1601da8efe53a5be9923b6cbbedc41cb7fa709e6"
+  },
+  "datos/crudos/sustancias/res1102-padronoperadores-publico.xls.zip": {
+    "url": "http://sgda.energia.gob.ar/sgdaint/publico/res1102-padronoperadores-publico.xls.zip",
+    "descargado": "2026-09-28T06:02:09+00:00",
+    "last_modified": "Mon, 28 Sep 2026 05:59:42 GMT",
+    "bytes": 1175980,
+    "sha256": "830b0b8b16949aa33cb29998d5b98c3f76a8786f262c1c27ef10d6fb81faa12b"
+  },
+  "datos/crudos/sustancias/distribuidoras-de-glp.csv": {
+    "url": "http://datos.energia.gob.ar/dataset/075c393d-5ad1-4cb0-a653-e953c313796d/resource/7f0464ef-9067-4f00-91b3-00b46fde1c39/download/distribuidoras-de-glp.csv",
+    "descargado": "2026-09-28T06:02:10+00:00",
+    "last_modified": "Wed, 29 Apr 2026 16:41:39 GMT",
+    "bytes": 96117,
+    "sha256": "f9cbe0921e8839a1cbc49f7b15f40ede7dc48e564620d589c42d213c9abf120f"
+  },
+  "datos/crudos/sustancias/plantas-productoras-y-refinadoras-de-aceite-vegetal.csv": {
+    "url": "http://datos.energia.gob.ar/dataset/a9115f5b-084c-4169-92a5-ea85f4a166eb/resource/3f177450-8d92-48e9-a846-91537db5322e/download/plantas-productoras-y-refinadoras-de-aceite-vegetal.csv",
+    "descargado": "2026-09-28T06:02:11+00:00",
+    "last_modified": "Wed, 07 Jun 2023 17:38:04 GMT",
+    "bytes": 9949,
+    "sha256": "c1bfe94c10e61d513fe94ee89d56d1972bd6713e5483f4fb006367b418aba522"
+  },
+  "datos/crudos/osm/organismos/node_14073727496.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/14073727496.json",
+    "descargado": "2026-10-05T03:26:16+00:00",
+    "last_modified": null,
+    "bytes": 488,
+    "sha256": "329b50e7ff8aa3c744602f06d2c058e0fd43efc9eb0b3e06549e2adcb431f5bd"
+  },
+  "datos/crudos/osm/organismos/node_14061966263.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/14061966263.json",
+    "descargado": "2026-10-05T03:26:16+00:00",
+    "last_modified": null,
+    "bytes": 578,
+    "sha256": "d0192e6416a3c5e9183ee3f558b1ee65173534604446a94750e7e7de9cb9b666"
+  },
+  "datos/crudos/gas/gasoductos-de-distribucin.csv": {
+    "url": "http://datos.energia.gob.ar/dataset/8758101a-1e0d-413f-8cc5-83e21ece6391/resource/3f7f87ab-bdcf-4a21-b361-f59732754330/download/gasoductos-de-distribucin.csv",
+    "descargado": "2026-10-01T03:27:36+00:00",
+    "last_modified": "Wed, 02 Sep 2026 13:00:08 GMT",
+    "bytes": 31031895,
+    "sha256": "c4209c42c1e3b1e65f23d936caf9af1ae290ee2d5e11242d918119cc51567599"
+  },
+  "datos/crudos/osm/organismos/node_14239945055.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/14239945055.json",
+    "descargado": "2026-10-05T03:26:17+00:00",
+    "last_modified": null,
+    "bytes": 593,
+    "sha256": "a3ad56e60662b9a052981cb37ff9175d312f6ba8793ef1edca9d7b6eb8907193"
+  },
+  "datos/crudos/osm/organismos/node_6222248533.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/6222248533.json",
+    "descargado": "2026-10-05T03:26:18+00:00",
+    "last_modified": null,
+    "bytes": 595,
+    "sha256": "a7285ddf6f8f7cd5e92973251983946d06726e7a5bc6b8f05450651a9d773227"
+  },
+  "datos/crudos/osm/organismos/node_5438304772.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/5438304772.json",
+    "descargado": "2026-10-05T03:26:18+00:00",
+    "last_modified": null,
+    "bytes": 733,
+    "sha256": "05e46d9760ad21fbf0038bf3e5cdfefd153ec9dc0f99c05e76a169fae25a7720"
+  },
+  "datos/crudos/osm/organismos/node_14239988066.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/14239988066.json",
+    "descargado": "2026-10-05T03:26:18+00:00",
+    "last_modified": null,
+    "bytes": 642,
+    "sha256": "c9a75ceee898cab96c515e6afebd9b9c5cafb96330559f98382ba2abbc7c1b96"
+  },
+  "datos/crudos/municipio/info_zona_playa.kml": {
+    "url": "https://www.google.com/maps/d/kml?mid=14s6GBczqEDmkVCyO3y27SkUbBibg_dM&forcekml=1",
+    "descargado": "2026-10-05T02:38:12+00:00",
+    "last_modified": null,
+    "bytes": 74924,
+    "sha256": "6f1c58a45c0915ae8f3026fd5c4e1acf21cfcfd9ca01a50f25bee75905656a1b"
+  },
+  "datos/crudos/osm/playa/node_1271626899.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/1271626899.json",
+    "descargado": "2026-10-05T02:38:12+00:00",
+    "last_modified": null,
+    "bytes": 432,
+    "sha256": "81be1397422cc1c30b7d5f27491aa5af1f75befb337075b7cc3588340efa5953"
+  },
+  "datos/crudos/osm/playa/way_1547343582.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1547343582/full.json",
+    "descargado": "2026-10-05T02:38:13+00:00",
+    "last_modified": null,
+    "bytes": 1379,
+    "sha256": "45303e77e6e701f36248b25a12d4cccd827e759e85aa7228ba73d482ec0eda43"
+  },
+  "datos/crudos/osm/playa/way_183802537.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/183802537/full.json",
+    "descargado": "2026-10-05T02:38:13+00:00",
+    "last_modified": null,
+    "bytes": 2713,
+    "sha256": "82ada39a679803b4a347578b7037e0eac7c252046fb78e7cbd702402b70c292e"
+  },
+  "datos/crudos/osm/playa/way_111662520.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/111662520/full.json",
+    "descargado": "2026-10-05T02:38:13+00:00",
+    "last_modified": null,
+    "bytes": 959,
+    "sha256": "53c29e6ecaab1e4be3eb2a22c6e486ea36eb5dcfe3bf2b8a4bd16d92ddb81e06"
+  },
+  "datos/crudos/osm/playa/node_1764401041.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/1764401041.json",
+    "descargado": "2026-10-05T02:38:14+00:00",
+    "last_modified": null,
+    "bytes": 429,
+    "sha256": "07a08ece812252808974973458db6f5033c19eed75a1304fc4151e35a1194c7e"
+  },
+  "datos/crudos/osm/playa/node_1764401015.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/node/1764401015.json",
+    "descargado": "2026-10-05T02:38:14+00:00",
+    "last_modified": null,
+    "bytes": 493,
+    "sha256": "e5bfb7845fc9f715cce4cc6b231ead6bd8db42c88d4104e83f65671838fd9fe4"
+  },
+  "datos/crudos/municipio/ZONIFICACIONWEB_2.js": {
+    "url": "https://necochea.gov.ar/descargas/planeamiento/qgis/data/ZONIFICACIONWEB_2.js",
+    "descargado": "2026-10-05T03:02:37+00:00",
+    "last_modified": "Tue, 04 Aug 2026 16:07:25 GMT",
+    "bytes": 846899,
+    "sha256": "333d82bf1c4587f9303e4fc085b4c4d71df6a9e62d961963a7fea056135389d8"
+  },
+  "datos/crudos/municipio/pozos_obras_sanitarias.kml": {
+    "url": "https://www.google.com/maps/d/kml?mid=1MgtytVAe0iBcq8nbGEWAVSQfK1k-laSO&forcekml=1",
+    "descargado": "2026-10-05T03:02:37+00:00",
+    "last_modified": null,
+    "bytes": 75504,
+    "sha256": "d7707030e16b5d5b6f672ef9b8e3f1b50dd5f088e7edb1f73fb0765862585d39"
+  },
+  "datos/crudos/osm/organismos/way_1234875706.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1234875706/full.json",
+    "descargado": "2026-10-05T03:26:17+00:00",
+    "last_modified": null,
+    "bytes": 1267,
+    "sha256": "eb60c781a0921681358c23071f5abf989fd588ac9da0ce7477e2bce5c07d8a00"
+  },
+  "datos/crudos/osm/playa/way_1547343590.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1547343590/full.json",
+    "descargado": "2026-12-15T03:37:55+00:00",
+    "last_modified": null,
+    "bytes": 1914,
+    "sha256": "bec6ae007b01747572d7878cc404521a664ce09a0d934b7ee9a2765de247db26"
+  },
+  "datos/crudos/osm/playa/way_1547343591.json": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/1547343591/full.json",
+    "descargado": "2026-12-15T03:37:56+00:00",
+    "last_modified": null,
+    "bytes": 2099,
+    "sha256": "7c7759fa83ce7984781d680a67d021f270a7c468d0d3ca8b0ccdd416668bda86"
+  },
+  "datos/crudos/dnrpa/robos-2018.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/e6898e12-3236-4c11-be63-17bbfc3e594d/download/dnrpa-robos-recuperos-autos-2018.zip",
+    "descargado": "2026-12-19T11:52:57+00:00",
+    "last_modified": "Tue, 04 Jun 2019 18:02:32 GMT",
+    "bytes": 1408467,
+    "sha256": "c9fd863cba9c6bef4c118eb43d91e13dfc57af4ea54dc510c02aa2719310b573"
+  },
+  "datos/crudos/dnrpa/robos-2019.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1ea38e25-d111-4829-8ba0-b82f5fde138c/download/dnrpa-robos-recuperos-autos-2019.zip",
+    "descargado": "2026-12-19T11:53:03+00:00",
+    "last_modified": "Tue, 11 Feb 2020 17:18:30 GMT",
+    "bytes": 1418265,
+    "sha256": "427036915f01dfb3b860f41dcaab077e7be2ac2fdb78123d68c433360544a8b7"
+  },
+  "datos/crudos/dnrpa/robos-2020.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/1adf676e-d6cc-4787-a700-4289b7c07ef0/download/dnrpa-robos-recuperos-autos-2020.zip",
+    "descargado": "2026-12-19T11:53:06+00:00",
+    "last_modified": "Thu, 18 Feb 2021 17:11:56 GMT",
+    "bytes": 968562,
+    "sha256": "a84f101a37d645be3b03613034583080e750e4eb557fda36489ffcf574f429ba"
+  },
+  "datos/crudos/dnrpa/robos-2021.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/707d3749-fbdc-4b7c-a015-60e7c2912ecc/download/dnrpa-robos-recuperos-autos-2021.zip",
+    "descargado": "2026-12-19T11:53:08+00:00",
+    "last_modified": "Fri, 19 Aug 2022 14:56:23 GMT",
+    "bytes": 1223128,
+    "sha256": "b018f1cbd287059e9413bf5f077d823846767cccb36d7c3bc17e7cf764121997"
+  },
+  "datos/crudos/dnrpa/robos-2022.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/b406069b-baa7-4718-8301-8a9b360a2fb6/download/dnrpa-robos-recuperos-autos-2022.zip",
+    "descargado": "2026-12-19T11:53:12+00:00",
+    "last_modified": "Thu, 09 Feb 2023 12:23:31 GMT",
+    "bytes": 1491919,
+    "sha256": "3fbbf4803fab771766c0265efc687ab383cb1e9894f416a9762c15f8ef7cc8fd"
+  },
+  "datos/crudos/dnrpa/robos-2023.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c05092d8-8915-4e2a-8392-1c7b78f1ceeb/download/dnrpa-robos-recuperos-autos-2023.zip",
+    "descargado": "2026-12-19T11:53:18+00:00",
+    "last_modified": "Thu, 15 Feb 2024 14:25:15 GMT",
+    "bytes": 1772846,
+    "sha256": "583bbaa10861aa6a80b4a8578658a5e60cdc8705aefa741115d81b1bf4b8a5e3"
+  },
+  "datos/crudos/dnrpa/robos-2024.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/21eca588-a453-4481-8438-f95b8e4b94cb/download/dnrpa-robos-recuperos-autos-2024.zip",
+    "descargado": "2026-12-19T11:53:20+00:00",
+    "last_modified": "Thu, 20 Mar 2025 17:44:49 GMT",
+    "bytes": 1946169,
+    "sha256": "5b2ba87613b82597a522be22a2849e6e237929f86224a3eeab842bfddcb26f78"
+  },
+  "datos/crudos/dnrpa/robos-2025.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/c5eb0b07-c6e6-49f1-8ea0-165c957f5f94/download/dnrpa-robos-recuperos-autos-2025.zip",
+    "descargado": "2026-12-19T11:53:23+00:00",
+    "last_modified": "Wed, 07 Oct 2026 14:17:27 GMT",
+    "bytes": 1602170,
+    "sha256": "acbeabfb8d7cb6748130a8417b22206a872e769b7e6e909c9ea3911ce1d91ccd"
+  },
+  "datos/crudos/dnrpa/robos-2026.zip": {
+    "url": "https://datos.jus.gob.ar/dataset/a9bdfec2-0af4-433a-b810-38c91275a251/resource/ef496f48-2bd7-4635-959d-73038de03329/download/dnrpa-robos-recuperos-autos-2026.zip",
+    "descargado": "2026-12-19T11:53:26+00:00",
+    "last_modified": "Fri, 11 Dec 2026 17:23:53 GMT",
+    "bytes": 1138197,
+    "sha256": "ff6a572b7a143611dbed7d230a70496b631a79c7a87be56456604533d12fdbc4"
+  }
+}

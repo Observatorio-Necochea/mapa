@@ -1,0 +1,5010 @@
+{
+  "organismo": "Ministerio de Seguridad de la Nación (SNIC)",
+  "url_fuente": "https://datos.gob.ar/dataset/snic-departamental-estadisticas-criminales-en-la-republica-argentina-por-departamentos",
+  "url_datos": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-departamentos-anual.csv",
+  "partido": "Necochea",
+  "departamento_id": "06581",
+  "periodo": {
+    "desde": 2000,
+    "hasta": 2025
+  },
+  "serie": [
+    {
+      "anio": 2000,
+      "total_hechos": 2356,
+      "total_victimas": 228,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 836,
+          "victimas": 0,
+          "tasa_hechos": 926.08
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 647,
+          "victimas": 0,
+          "tasa_hechos": 716.71
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 197,
+          "victimas": 0,
+          "tasa_hechos": 218.23
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 167,
+          "victimas": 0,
+          "tasa_hechos": 184.99
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 167,
+          "victimas": 168,
+          "tasa_hechos": 184.99,
+          "tasa_victimas": 186.1
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 153,
+          "victimas": 0,
+          "tasa_hechos": 169.49
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 55,
+          "victimas": 0,
+          "tasa_hechos": 60.93
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 20,
+          "victimas": 21,
+          "tasa_hechos": 22.16,
+          "tasa_victimas": 23.26
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 19,
+          "victimas": 0,
+          "tasa_hechos": 21.05
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 18,
+          "victimas": 0,
+          "tasa_hechos": 19.94
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 14,
+          "victimas": 0,
+          "tasa_hechos": 15.51
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 12,
+          "victimas": 14,
+          "tasa_hechos": 13.29,
+          "tasa_victimas": 15.51
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 11,
+          "victimas": 0,
+          "tasa_hechos": 12.19
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 11,
+          "victimas": 0,
+          "tasa_hechos": 12.19
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.97,
+          "tasa_victimas": 9.97
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.75,
+          "tasa_victimas": 7.75
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.32
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.32
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 2,
+          "victimas": 3,
+          "tasa_hechos": 2.22,
+          "tasa_victimas": 3.32
+        },
+        {
+          "codigo": "12",
+          "delito": "Delitos contra el estado civil",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.11
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.11,
+          "tasa_victimas": 1.11
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.11,
+          "tasa_victimas": 1.11
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.11,
+          "tasa_victimas": 1.11
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.11
+        }
+      ]
+    },
+    {
+      "anio": 2001,
+      "total_hechos": 2048,
+      "total_victimas": 195,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 633,
+          "victimas": 0,
+          "tasa_hechos": 696.57
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 604,
+          "victimas": 0,
+          "tasa_hechos": 664.66
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 256,
+          "victimas": 0,
+          "tasa_hechos": 281.71
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 121,
+          "victimas": 0,
+          "tasa_hechos": 133.15
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 96,
+          "victimas": 0,
+          "tasa_hechos": 105.64
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 75,
+          "victimas": 76,
+          "tasa_hechos": 82.53,
+          "tasa_victimas": 83.63
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 44,
+          "victimas": 0,
+          "tasa_hechos": 48.42
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 39,
+          "victimas": 49,
+          "tasa_hechos": 42.92,
+          "tasa_victimas": 53.92
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 36,
+          "victimas": 0,
+          "tasa_hechos": 39.62
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 32,
+          "victimas": 33,
+          "tasa_hechos": 35.21,
+          "tasa_victimas": 36.31
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 22,
+          "victimas": 0,
+          "tasa_hechos": 24.21
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 19,
+          "victimas": 0,
+          "tasa_hechos": 20.91
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 14,
+          "victimas": 0,
+          "tasa_hechos": 15.41
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 12,
+          "victimas": 0,
+          "tasa_hechos": 13.21
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.9,
+          "tasa_victimas": 9.9
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.7,
+          "tasa_victimas": 7.7
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.6,
+          "tasa_victimas": 6.6
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.4
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.4
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.4
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.3,
+          "tasa_victimas": 3.3
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.3,
+          "tasa_victimas": 3.3
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.2,
+          "tasa_victimas": 2.2
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.2,
+          "tasa_victimas": 2.2
+        },
+        {
+          "codigo": "9",
+          "delito": "Delitos contra el honor",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.1,
+          "tasa_victimas": 1.1
+        }
+      ]
+    },
+    {
+      "anio": 2002,
+      "total_hechos": 2280,
+      "total_victimas": 319,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 759,
+          "victimas": 0,
+          "tasa_hechos": 832.36
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 586,
+          "victimas": 0,
+          "tasa_hechos": 642.64
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 311,
+          "victimas": 0,
+          "tasa_hechos": 341.06
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 147,
+          "victimas": 157,
+          "tasa_hechos": 161.21,
+          "tasa_victimas": 172.17
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 119,
+          "victimas": 0,
+          "tasa_hechos": 130.5
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 107,
+          "victimas": 115,
+          "tasa_hechos": 117.34,
+          "tasa_victimas": 126.11
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 89,
+          "victimas": 0,
+          "tasa_hechos": 97.6
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 61,
+          "victimas": 0,
+          "tasa_hechos": 66.9
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 22,
+          "victimas": 0,
+          "tasa_hechos": 24.13
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 17,
+          "victimas": 17,
+          "tasa_hechos": 18.64,
+          "tasa_victimas": 18.64
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 10.97
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.87
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.77
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.77,
+          "tasa_victimas": 8.77
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 6.58
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 5.48
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.29,
+          "tasa_victimas": 3.29
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.19,
+          "tasa_victimas": 2.19
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.19
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.19,
+          "tasa_victimas": 2.19
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.19,
+          "tasa_victimas": 2.19
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.19,
+          "tasa_victimas": 2.19
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.1,
+          "tasa_victimas": 1.1
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.1,
+          "tasa_victimas": 1.1
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.1
+        }
+      ]
+    },
+    {
+      "anio": 2003,
+      "total_hechos": 2643,
+      "total_victimas": 395,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 790,
+          "victimas": 0,
+          "tasa_hechos": 863.38
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 629,
+          "victimas": 0,
+          "tasa_hechos": 687.42
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 536,
+          "victimas": 0,
+          "tasa_hechos": 585.79
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 194,
+          "victimas": 209,
+          "tasa_hechos": 212.02,
+          "tasa_victimas": 228.41
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 143,
+          "victimas": 0,
+          "tasa_hechos": 156.28
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 93,
+          "victimas": 120,
+          "tasa_hechos": 101.64,
+          "tasa_victimas": 131.15
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 67,
+          "victimas": 0,
+          "tasa_hechos": 73.22
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 43,
+          "victimas": 0,
+          "tasa_hechos": 46.99
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 24,
+          "victimas": 24,
+          "tasa_hechos": 26.23,
+          "tasa_victimas": 26.23
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 23,
+          "victimas": 0,
+          "tasa_hechos": 25.14
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 19,
+          "victimas": 0,
+          "tasa_hechos": 20.76
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 12,
+          "victimas": 12,
+          "tasa_hechos": 13.11,
+          "tasa_victimas": 13.11
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 11,
+          "victimas": 0,
+          "tasa_hechos": 12.02
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 10.93
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 10,
+          "victimas": 10,
+          "tasa_hechos": 10.93
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 9.84
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 8,
+          "victimas": 9,
+          "tasa_hechos": 8.74,
+          "tasa_victimas": 9.84
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.56,
+          "tasa_victimas": 6.56
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.37
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.37
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.28,
+          "tasa_victimas": 3.28
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.19
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 1.09
+        },
+        {
+          "codigo": "24",
+          "delito": "Delitos contra la seguridad de la nación",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.09
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 1.09
+        }
+      ]
+    },
+    {
+      "anio": 2004,
+      "total_hechos": 2342,
+      "total_victimas": 537,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 689,
+          "victimas": 0,
+          "tasa_hechos": 750.41
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 520,
+          "victimas": 0,
+          "tasa_hechos": 566.35
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 352,
+          "victimas": 0,
+          "tasa_hechos": 383.38
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 231,
+          "victimas": 270,
+          "tasa_hechos": 251.59,
+          "tasa_victimas": 294.07
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 135,
+          "victimas": 193,
+          "tasa_hechos": 147.03,
+          "tasa_victimas": 210.2
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 126,
+          "victimas": 0,
+          "tasa_hechos": 137.23
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 100,
+          "victimas": 0,
+          "tasa_hechos": 108.91
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 48,
+          "victimas": 0,
+          "tasa_hechos": 52.28
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 36,
+          "victimas": 0,
+          "tasa_hechos": 39.21
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 23,
+          "victimas": 27,
+          "tasa_hechos": 25.05,
+          "tasa_victimas": 29.41
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 17,
+          "victimas": 0,
+          "tasa_hechos": 18.52
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 17.43
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 10,
+          "victimas": 10,
+          "tasa_hechos": 10.89,
+          "tasa_victimas": 10.89
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 9.8
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.71,
+          "tasa_victimas": 8.71
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.36,
+          "tasa_victimas": 4.36
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.36,
+          "tasa_victimas": 4.36
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.27
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 3,
+          "victimas": 4,
+          "tasa_hechos": 3.27,
+          "tasa_victimas": 4.36
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.18
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.18
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.18
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 1.09
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.09
+        }
+      ]
+    },
+    {
+      "anio": 2005,
+      "total_hechos": 2127,
+      "total_victimas": 519,
+      "delitos": [
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 575,
+          "victimas": 0,
+          "tasa_hechos": 624.1
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 464,
+          "victimas": 0,
+          "tasa_hechos": 503.63
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 332,
+          "victimas": 0,
+          "tasa_hechos": 360.35
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 244,
+          "victimas": 308,
+          "tasa_hechos": 264.84,
+          "tasa_victimas": 334.3
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 145,
+          "victimas": 0,
+          "tasa_hechos": 157.38
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 97,
+          "victimas": 155,
+          "tasa_hechos": 105.28,
+          "tasa_victimas": 168.24
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 41,
+          "victimas": 0,
+          "tasa_hechos": 44.5
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 39,
+          "victimas": 0,
+          "tasa_hechos": 42.33
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 36,
+          "victimas": 0,
+          "tasa_hechos": 39.07
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 32,
+          "victimas": 0,
+          "tasa_hechos": 34.73
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 30,
+          "victimas": 0,
+          "tasa_hechos": 32.56
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 17,
+          "victimas": 17,
+          "tasa_hechos": 18.45
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 14,
+          "victimas": 0,
+          "tasa_hechos": 15.2
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 13,
+          "victimas": 0,
+          "tasa_hechos": 14.11
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 10,
+          "victimas": 11,
+          "tasa_hechos": 10.85,
+          "tasa_victimas": 11.94
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 8,
+          "victimas": 9,
+          "tasa_hechos": 8.68,
+          "tasa_victimas": 9.77
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 6.51
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.43,
+          "tasa_victimas": 5.43
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.26,
+          "tasa_victimas": 3.26
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.26
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.26,
+          "tasa_victimas": 3.26
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.26,
+          "tasa_victimas": 3.26
+        },
+        {
+          "codigo": "12",
+          "delito": "Delitos contra el estado civil",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.17
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.17
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 1,
+          "victimas": 2,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 2.17
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 1.09
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 1,
+          "victimas": 2,
+          "tasa_hechos": 1.09,
+          "tasa_victimas": 2.17
+        }
+      ]
+    },
+    {
+      "anio": 2006,
+      "total_hechos": 1798,
+      "total_victimas": 484,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 478,
+          "victimas": 0,
+          "tasa_hechos": 517.04
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 342,
+          "victimas": 0,
+          "tasa_hechos": 369.93
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 258,
+          "victimas": 0,
+          "tasa_hechos": 279.07
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 189,
+          "victimas": 257,
+          "tasa_hechos": 204.43,
+          "tasa_victimas": 277.99
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 109,
+          "victimas": 0,
+          "tasa_hechos": 117.9
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 88,
+          "victimas": 144,
+          "tasa_hechos": 95.19,
+          "tasa_victimas": 155.76
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 72,
+          "victimas": 0,
+          "tasa_hechos": 77.88
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 54,
+          "victimas": 0,
+          "tasa_hechos": 58.41
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 49,
+          "victimas": 53,
+          "tasa_hechos": 53.0,
+          "tasa_victimas": 57.33
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 35,
+          "victimas": 0,
+          "tasa_hechos": 37.86
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 29,
+          "victimas": 0,
+          "tasa_hechos": 31.37
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 29,
+          "victimas": 0,
+          "tasa_hechos": 31.37
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 12,
+          "victimas": 0,
+          "tasa_hechos": 12.98
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 10,
+          "victimas": 10,
+          "tasa_hechos": 10.82,
+          "tasa_victimas": 10.82
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 9.73
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.65
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 5.41
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.33,
+          "tasa_victimas": 4.33
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.33,
+          "tasa_victimas": 4.33
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.33,
+          "tasa_victimas": 4.33
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.33
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.24,
+          "tasa_victimas": 3.24
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.16
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.08,
+          "tasa_victimas": 1.08
+        }
+      ]
+    },
+    {
+      "anio": 2007,
+      "total_hechos": 2347,
+      "total_victimas": 734,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 647,
+          "victimas": 0,
+          "tasa_hechos": 697.44
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 341,
+          "victimas": 0,
+          "tasa_hechos": 367.58
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 254,
+          "victimas": 0,
+          "tasa_hechos": 273.8
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 234,
+          "victimas": 264,
+          "tasa_hechos": 252.24,
+          "tasa_victimas": 284.58
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 200,
+          "victimas": 244,
+          "tasa_hechos": 215.59,
+          "tasa_victimas": 263.02
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 169,
+          "victimas": 0,
+          "tasa_hechos": 182.17
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 144,
+          "victimas": 0,
+          "tasa_hechos": 155.23
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 122,
+          "victimas": 183,
+          "tasa_hechos": 131.51,
+          "tasa_victimas": 197.27
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 86,
+          "victimas": 0,
+          "tasa_hechos": 92.7
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 26,
+          "victimas": 0,
+          "tasa_hechos": 28.03
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 23,
+          "victimas": 0,
+          "tasa_hechos": 24.79
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 22,
+          "victimas": 0,
+          "tasa_hechos": 23.72
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 18,
+          "victimas": 0,
+          "tasa_hechos": 19.4
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 14,
+          "victimas": 0,
+          "tasa_hechos": 15.09
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 11.86
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.55,
+          "tasa_victimas": 7.55
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.47,
+          "tasa_victimas": 6.47
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.39,
+          "tasa_victimas": 5.39
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.31,
+          "tasa_victimas": 4.31
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 4,
+          "victimas": 5,
+          "tasa_hechos": 4.31,
+          "tasa_victimas": 5.39
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.23
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.16,
+          "tasa_victimas": 2.16
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.16,
+          "tasa_victimas": 2.16
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.08,
+          "tasa_victimas": 1.08
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.08
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.08
+        }
+      ]
+    },
+    {
+      "anio": 2008,
+      "total_hechos": 2623,
+      "total_victimas": 877,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 605,
+          "victimas": 0,
+          "tasa_hechos": 649.92
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 572,
+          "victimas": 0,
+          "tasa_hechos": 614.47
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 326,
+          "victimas": 361,
+          "tasa_hechos": 350.21,
+          "tasa_victimas": 387.81
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 220,
+          "victimas": 0,
+          "tasa_hechos": 236.34
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 201,
+          "victimas": 218,
+          "tasa_hechos": 215.92,
+          "tasa_victimas": 234.19
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 183,
+          "victimas": 266,
+          "tasa_hechos": 196.59,
+          "tasa_victimas": 285.75
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 163,
+          "victimas": 0,
+          "tasa_hechos": 175.1
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 140,
+          "victimas": 0,
+          "tasa_hechos": 150.4
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 43,
+          "victimas": 0,
+          "tasa_hechos": 46.19
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 38,
+          "victimas": 0,
+          "tasa_hechos": 40.82
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 37,
+          "victimas": 0,
+          "tasa_hechos": 39.75
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 35,
+          "victimas": 0,
+          "tasa_hechos": 37.6
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 19,
+          "victimas": 0,
+          "tasa_hechos": 20.41
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 12,
+          "victimas": 12,
+          "tasa_hechos": 12.89
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.59,
+          "tasa_victimas": 8.59
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 7,
+          "victimas": 0,
+          "tasa_hechos": 7.52
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.45,
+          "tasa_victimas": 6.45
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.22,
+          "tasa_victimas": 3.22
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.15,
+          "tasa_victimas": 2.15
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.07,
+          "tasa_victimas": 1.07
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.07
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.07
+        }
+      ]
+    },
+    {
+      "anio": 2009,
+      "total_hechos": 1289,
+      "total_victimas": 261,
+      "delitos": [
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 240,
+          "victimas": 240,
+          "tasa_hechos": 256.94,
+          "tasa_victimas": 256.94
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 198,
+          "victimas": 0,
+          "tasa_hechos": 211.97
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 186,
+          "victimas": 0,
+          "tasa_hechos": 199.13
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 159,
+          "victimas": 0,
+          "tasa_hechos": 170.22
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 151,
+          "victimas": 0,
+          "tasa_hechos": 161.66
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 148,
+          "victimas": 0,
+          "tasa_hechos": 158.44
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 145,
+          "victimas": 0,
+          "tasa_hechos": 155.23
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 34,
+          "victimas": 0,
+          "tasa_hechos": 36.4
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.64,
+          "tasa_victimas": 9.64
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.42,
+          "tasa_victimas": 6.42
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.28
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.21,
+          "tasa_victimas": 3.21
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.14
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.14,
+          "tasa_victimas": 2.14
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.07,
+          "tasa_victimas": 1.07
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.07
+        }
+      ]
+    },
+    {
+      "anio": 2010,
+      "total_hechos": 2913,
+      "total_victimas": 416,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 741,
+          "victimas": 0,
+          "tasa_hechos": 790.57
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 591,
+          "victimas": 0,
+          "tasa_hechos": 630.53
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 391,
+          "victimas": 391,
+          "tasa_hechos": 417.16,
+          "tasa_victimas": 417.16
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 290,
+          "victimas": 0,
+          "tasa_hechos": 309.4
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 281,
+          "victimas": 0,
+          "tasa_hechos": 299.8
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 262,
+          "victimas": 0,
+          "tasa_hechos": 279.53
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 204,
+          "victimas": 0,
+          "tasa_hechos": 217.65
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 119,
+          "victimas": 0,
+          "tasa_hechos": 126.96
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 10,
+          "victimas": 10,
+          "tasa_hechos": 10.67,
+          "tasa_victimas": 10.67
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.54
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.4,
+          "tasa_victimas": 6.4
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.27,
+          "tasa_victimas": 4.27
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.2,
+          "tasa_victimas": 3.2
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.13,
+          "tasa_victimas": 2.13
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.07
+        }
+      ]
+    },
+    {
+      "anio": 2011,
+      "total_hechos": 3305,
+      "total_victimas": 405,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 1074,
+          "victimas": 0,
+          "tasa_hechos": 1142.92
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 697,
+          "victimas": 0,
+          "tasa_hechos": 741.73
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 378,
+          "victimas": 378,
+          "tasa_hechos": 402.26,
+          "tasa_victimas": 402.26
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 299,
+          "victimas": 0,
+          "tasa_hechos": 318.19
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 252,
+          "victimas": 0,
+          "tasa_hechos": 268.17
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 230,
+          "victimas": 0,
+          "tasa_hechos": 244.76
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 227,
+          "victimas": 0,
+          "tasa_hechos": 241.57
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 112,
+          "victimas": 0,
+          "tasa_hechos": 119.19
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 17.03,
+          "tasa_victimas": 17.03
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.51
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.26,
+          "tasa_victimas": 4.26
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.26,
+          "tasa_victimas": 4.26
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.19,
+          "tasa_victimas": 3.19
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.06
+        }
+      ]
+    },
+    {
+      "anio": 2012,
+      "total_hechos": 3203,
+      "total_victimas": 394,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 1017,
+          "victimas": 0,
+          "tasa_hechos": 1079.54
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 597,
+          "victimas": 0,
+          "tasa_hechos": 633.71
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 365,
+          "victimas": 365,
+          "tasa_hechos": 387.44,
+          "tasa_victimas": 387.44
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 248,
+          "victimas": 0,
+          "tasa_hechos": 263.25
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 242,
+          "victimas": 0,
+          "tasa_hechos": 256.88
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 233,
+          "victimas": 0,
+          "tasa_hechos": 247.33
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 221,
+          "victimas": 0,
+          "tasa_hechos": 234.59
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 155,
+          "victimas": 0,
+          "tasa_hechos": 164.53
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 83,
+          "victimas": 0,
+          "tasa_hechos": 88.1
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 13,
+          "victimas": 0,
+          "tasa_hechos": 13.8
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.55,
+          "tasa_victimas": 9.55
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.49,
+          "tasa_victimas": 8.49
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.31,
+          "tasa_victimas": 5.31
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.31,
+          "tasa_victimas": 5.31
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.12,
+          "tasa_victimas": 2.12
+        }
+      ]
+    },
+    {
+      "anio": 2013,
+      "total_hechos": 2624,
+      "total_victimas": 423,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 848,
+          "victimas": 0,
+          "tasa_hechos": 897.91
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 546,
+          "victimas": 0,
+          "tasa_hechos": 578.13
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 396,
+          "victimas": 396,
+          "tasa_hechos": 419.3,
+          "tasa_victimas": 419.3
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 212,
+          "victimas": 0,
+          "tasa_hechos": 224.48
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 188,
+          "victimas": 0,
+          "tasa_hechos": 199.06
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 187,
+          "victimas": 0,
+          "tasa_hechos": 198.01
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 115,
+          "victimas": 0,
+          "tasa_hechos": 121.77
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 58,
+          "victimas": 0,
+          "tasa_hechos": 61.41
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 41,
+          "victimas": 0,
+          "tasa_hechos": 43.41
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 11.65,
+          "tasa_victimas": 11.65
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 6.35
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.35,
+          "tasa_victimas": 6.35
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.29,
+          "tasa_victimas": 5.29
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.24,
+          "tasa_victimas": 4.24
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.06,
+          "tasa_victimas": 1.06
+        }
+      ]
+    },
+    {
+      "anio": 2014,
+      "total_hechos": 4465,
+      "total_victimas": 763,
+      "delitos": [
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 1027,
+          "victimas": 0,
+          "tasa_hechos": 1084.79
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 1003,
+          "victimas": 0,
+          "tasa_hechos": 1059.44
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 613,
+          "victimas": 0,
+          "tasa_hechos": 647.49
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 432,
+          "victimas": 495,
+          "tasa_hechos": 456.31,
+          "tasa_victimas": 522.85
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 340,
+          "victimas": 0,
+          "tasa_hechos": 359.13
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 262,
+          "victimas": 0,
+          "tasa_hechos": 276.74
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 178,
+          "victimas": 212,
+          "tasa_hechos": 188.02,
+          "tasa_victimas": 223.93
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 163,
+          "victimas": 0,
+          "tasa_hechos": 172.17
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 88,
+          "victimas": 0,
+          "tasa_hechos": 92.95
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 76,
+          "victimas": 0,
+          "tasa_hechos": 80.28
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 55,
+          "victimas": 0,
+          "tasa_hechos": 58.09
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 55,
+          "victimas": 0,
+          "tasa_hechos": 58.09
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 45,
+          "victimas": 0,
+          "tasa_hechos": 47.53
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 27,
+          "victimas": 0,
+          "tasa_hechos": 28.52
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 21,
+          "victimas": 0,
+          "tasa_hechos": 22.18
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 13,
+          "victimas": 0,
+          "tasa_hechos": 13.73
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 12,
+          "victimas": 12,
+          "tasa_hechos": 12.68,
+          "tasa_victimas": 12.68
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 12,
+          "victimas": 0,
+          "tasa_hechos": 12.68
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 11.62
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.45,
+          "tasa_victimas": 8.45
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.39,
+          "tasa_victimas": 7.39
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.34,
+          "tasa_victimas": 6.34
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.23,
+          "tasa_victimas": 4.23
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.17,
+          "tasa_victimas": 3.17
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 3,
+          "victimas": 4,
+          "tasa_hechos": 3.17,
+          "tasa_victimas": 4.23
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.06,
+          "tasa_victimas": 1.06
+        }
+      ]
+    },
+    {
+      "anio": 2015,
+      "total_hechos": 4398,
+      "total_victimas": 670,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 938,
+          "victimas": 0,
+          "tasa_hechos": 988.39
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 854,
+          "victimas": 0,
+          "tasa_hechos": 899.88
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 506,
+          "victimas": 0,
+          "tasa_hechos": 533.18
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 380,
+          "victimas": 401,
+          "tasa_hechos": 400.41,
+          "tasa_victimas": 422.54
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 320,
+          "victimas": 0,
+          "tasa_hechos": 337.19
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 262,
+          "victimas": 0,
+          "tasa_hechos": 276.07
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 218,
+          "victimas": 0,
+          "tasa_hechos": 229.71
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 186,
+          "victimas": 200,
+          "tasa_hechos": 195.99,
+          "tasa_victimas": 210.74
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 157,
+          "victimas": 0,
+          "tasa_hechos": 165.43
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 156,
+          "victimas": 0,
+          "tasa_hechos": 164.38
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 114,
+          "victimas": 0,
+          "tasa_hechos": 120.12
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 114,
+          "victimas": 0,
+          "tasa_hechos": 120.12
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 62,
+          "victimas": 0,
+          "tasa_hechos": 65.33
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 47,
+          "victimas": 0,
+          "tasa_hechos": 49.52
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 15,
+          "victimas": 15,
+          "tasa_hechos": 15.81,
+          "tasa_victimas": 15.81
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 13,
+          "victimas": 13,
+          "tasa_hechos": 13.7,
+          "tasa_victimas": 13.7
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 12,
+          "victimas": 15,
+          "tasa_hechos": 12.64,
+          "tasa_victimas": 15.81
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 9.48
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.43
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.38,
+          "tasa_victimas": 7.38
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.27
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.21,
+          "tasa_victimas": 4.21
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 3,
+          "victimas": 4,
+          "tasa_hechos": 3.16,
+          "tasa_victimas": 4.21
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.16,
+          "tasa_victimas": 3.16
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.11,
+          "tasa_victimas": 2.11
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.11
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.05,
+          "tasa_victimas": 1.05
+        }
+      ]
+    },
+    {
+      "anio": 2016,
+      "total_hechos": 3425,
+      "total_victimas": 559,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 875,
+          "victimas": 0,
+          "tasa_hechos": 919.83
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 523,
+          "victimas": 0,
+          "tasa_hechos": 549.8
+        },
+        {
+          "codigo": "28",
+          "delito": "Ley 23.737 (estupefacientes)",
+          "hechos": 333,
+          "victimas": 0,
+          "tasa_hechos": 350.06
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 305,
+          "victimas": 0,
+          "tasa_hechos": 320.63
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 211,
+          "victimas": 0,
+          "tasa_hechos": 221.81
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 209,
+          "victimas": 0,
+          "tasa_hechos": 219.71
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 208,
+          "victimas": 222,
+          "tasa_hechos": 218.66,
+          "tasa_victimas": 233.37
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 192,
+          "victimas": 212,
+          "tasa_hechos": 201.84,
+          "tasa_victimas": 222.86
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 138,
+          "victimas": 0,
+          "tasa_hechos": 145.07
+        },
+        {
+          "codigo": "22",
+          "delito": "Delitos contra la seguridad pública",
+          "hechos": 100,
+          "victimas": 0,
+          "tasa_hechos": 105.12
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 57,
+          "victimas": 59,
+          "tasa_hechos": 59.92,
+          "tasa_victimas": 62.02
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 57,
+          "victimas": 0,
+          "tasa_hechos": 59.92
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 55,
+          "victimas": 0,
+          "tasa_hechos": 57.82
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 45,
+          "victimas": 0,
+          "tasa_hechos": 47.31
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 33,
+          "victimas": 0,
+          "tasa_hechos": 34.69
+        },
+        {
+          "codigo": "14",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 19,
+          "victimas": 19,
+          "tasa_hechos": 19.97,
+          "tasa_victimas": 19.97
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 16.82,
+          "tasa_victimas": 16.82
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 11.56,
+          "tasa_victimas": 11.56
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 11.56,
+          "tasa_victimas": 11.56
+        },
+        {
+          "codigo": "29",
+          "delito": "Delitos previstos en otras leyes",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 10.51
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 5.26
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.15,
+          "tasa_victimas": 3.15
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.15
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.15
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.1,
+          "tasa_victimas": 2.1
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.05,
+          "tasa_victimas": 1.05
+        }
+      ]
+    },
+    {
+      "anio": 2017,
+      "total_hechos": 3176,
+      "total_victimas": 506,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 719,
+          "victimas": 0,
+          "tasa_hechos": 754.08
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 561,
+          "victimas": 0,
+          "tasa_hechos": 588.37
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 244,
+          "victimas": 0,
+          "tasa_hechos": 255.9
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 219,
+          "victimas": 0,
+          "tasa_hechos": 229.68
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 215,
+          "victimas": 0,
+          "tasa_hechos": 225.49
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 213,
+          "victimas": 0,
+          "tasa_hechos": 223.39
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 207,
+          "victimas": 0,
+          "tasa_hechos": 217.1
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 198,
+          "victimas": 236,
+          "tasa_hechos": 207.66,
+          "tasa_victimas": 247.51
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 175,
+          "victimas": 203,
+          "tasa_hechos": 183.54,
+          "tasa_victimas": 212.9
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 117,
+          "victimas": 0,
+          "tasa_hechos": 122.71
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 76,
+          "victimas": 0,
+          "tasa_hechos": 79.71
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 65,
+          "victimas": 0,
+          "tasa_hechos": 68.17
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 43,
+          "victimas": 0,
+          "tasa_hechos": 45.1
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 22,
+          "victimas": 22,
+          "tasa_hechos": 23.07,
+          "tasa_victimas": 23.07
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 21,
+          "victimas": 0,
+          "tasa_hechos": 22.02
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 20,
+          "victimas": 0,
+          "tasa_hechos": 20.98
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 14,
+          "victimas": 14,
+          "tasa_hechos": 14.68,
+          "tasa_victimas": 14.68
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 12,
+          "victimas": 12,
+          "tasa_hechos": 12.59,
+          "tasa_victimas": 12.59
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 9.44
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 9.17,
+          "tasa_victimas": 9.17
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.2,
+          "tasa_victimas": 4.2
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.2
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 3.15,
+          "tasa_victimas": 3.15
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.1,
+          "tasa_victimas": 2.1
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.1
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.05,
+          "tasa_victimas": 1.05
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.05,
+          "tasa_victimas": 1.05
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 1.05
+        }
+      ]
+    },
+    {
+      "anio": 2018,
+      "total_hechos": 3363,
+      "total_victimas": 654,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 654,
+          "victimas": 0,
+          "tasa_hechos": 684.33
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 542,
+          "victimas": 0,
+          "tasa_hechos": 567.14
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 275,
+          "victimas": 339,
+          "tasa_hechos": 287.75,
+          "tasa_victimas": 354.72
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 252,
+          "victimas": 0,
+          "tasa_hechos": 263.69
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 243,
+          "victimas": 0,
+          "tasa_hechos": 254.27
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 241,
+          "victimas": 0,
+          "tasa_hechos": 252.18
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 236,
+          "victimas": 0,
+          "tasa_hechos": 246.94
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 211,
+          "victimas": 244,
+          "tasa_hechos": 220.79,
+          "tasa_victimas": 255.32
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 201,
+          "victimas": 0,
+          "tasa_hechos": 210.32
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 152,
+          "victimas": 0,
+          "tasa_hechos": 159.05
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 86,
+          "victimas": 0,
+          "tasa_hechos": 89.99
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 58,
+          "victimas": 0,
+          "tasa_hechos": 60.69
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 48,
+          "victimas": 0,
+          "tasa_hechos": 50.23
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 48,
+          "victimas": 0,
+          "tasa_hechos": 50.23
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 16,
+          "victimas": 17,
+          "tasa_hechos": 16.74,
+          "tasa_victimas": 17.79
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 15,
+          "victimas": 0,
+          "tasa_hechos": 15.7
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 13,
+          "victimas": 13,
+          "tasa_hechos": 13.6,
+          "tasa_victimas": 13.6
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 11,
+          "victimas": 0,
+          "tasa_hechos": 11.51
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 11,
+          "victimas": 11,
+          "tasa_hechos": 12.56,
+          "tasa_victimas": 12.56
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 10.46
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.42,
+          "tasa_victimas": 9.42
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 7.32,
+          "tasa_victimas": 7.32
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 7,
+          "victimas": 8,
+          "tasa_hechos": 7.32,
+          "tasa_victimas": 8.37
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 6.28
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 5.23
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.23,
+          "tasa_victimas": 5.23
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.05,
+          "tasa_victimas": 1.05
+        }
+      ]
+    },
+    {
+      "anio": 2019,
+      "total_hechos": 4147,
+      "total_victimas": 639,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 915,
+          "victimas": 0,
+          "tasa_hechos": 955.28
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 750,
+          "victimas": 0,
+          "tasa_hechos": 783.02
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 337,
+          "victimas": 0,
+          "tasa_hechos": 351.84
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 298,
+          "victimas": 0,
+          "tasa_hechos": 311.12
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 294,
+          "victimas": 0,
+          "tasa_hechos": 306.94
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 288,
+          "victimas": 0,
+          "tasa_hechos": 300.68
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 264,
+          "victimas": 0,
+          "tasa_hechos": 275.62
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 239,
+          "victimas": 301,
+          "tasa_hechos": 249.52,
+          "tasa_victimas": 314.25
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 229,
+          "victimas": 265,
+          "tasa_hechos": 239.08,
+          "tasa_victimas": 276.67
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 189,
+          "victimas": 0,
+          "tasa_hechos": 197.32
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 82,
+          "victimas": 0,
+          "tasa_hechos": 85.61
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 76,
+          "victimas": 0,
+          "tasa_hechos": 79.35
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 36,
+          "victimas": 0,
+          "tasa_hechos": 37.58
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 23,
+          "victimas": 0,
+          "tasa_hechos": 24.01
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 21,
+          "victimas": 21,
+          "tasa_hechos": 21.92,
+          "tasa_victimas": 21.92
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 19,
+          "victimas": 0,
+          "tasa_hechos": 19.84
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 19,
+          "victimas": 22,
+          "tasa_hechos": 19.84,
+          "tasa_victimas": 22.97
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 17,
+          "victimas": 0,
+          "tasa_hechos": 17.75
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 12,
+          "victimas": 0,
+          "tasa_hechos": 12.53
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 10.24,
+          "tasa_victimas": 10.24
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 7,
+          "victimas": 0,
+          "tasa_hechos": 7.31
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 6,
+          "victimas": 7,
+          "tasa_hechos": 6.26,
+          "tasa_victimas": 7.31
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.22,
+          "tasa_victimas": 5.22
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.22,
+          "tasa_victimas": 5.22
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.18,
+          "tasa_victimas": 4.18
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 3.13
+        }
+      ]
+    },
+    {
+      "anio": 2020,
+      "total_hechos": 4163,
+      "total_victimas": 764,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 705,
+          "victimas": 0,
+          "tasa_hechos": 734.41
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 662,
+          "victimas": 0,
+          "tasa_hechos": 689.62
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 445,
+          "victimas": 0,
+          "tasa_hechos": 463.57
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 418,
+          "victimas": 0,
+          "tasa_hechos": 435.44
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 395,
+          "victimas": 0,
+          "tasa_hechos": 411.48
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 334,
+          "victimas": 374,
+          "tasa_hechos": 347.93,
+          "tasa_victimas": 389.6
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 285,
+          "victimas": 0,
+          "tasa_hechos": 296.89
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 231,
+          "victimas": 0,
+          "tasa_hechos": 240.64
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 160,
+          "victimas": 207,
+          "tasa_hechos": 166.68,
+          "tasa_victimas": 215.64
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 89,
+          "victimas": 0,
+          "tasa_hechos": 92.71
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 76,
+          "victimas": 0,
+          "tasa_hechos": 79.17
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 72,
+          "victimas": 0,
+          "tasa_hechos": 75.0
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 54,
+          "victimas": 90,
+          "tasa_hechos": 56.25,
+          "tasa_victimas": 93.75
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 44,
+          "victimas": 0,
+          "tasa_hechos": 45.84
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 43,
+          "victimas": 0,
+          "tasa_hechos": 44.79
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 25,
+          "victimas": 32,
+          "tasa_hechos": 26.04,
+          "tasa_victimas": 33.34
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 23,
+          "victimas": 0,
+          "tasa_hechos": 23.96
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 23,
+          "victimas": 0,
+          "tasa_hechos": 23.96
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 20,
+          "victimas": 20,
+          "tasa_hechos": 20.83,
+          "tasa_victimas": 20.83
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 18.13,
+          "tasa_victimas": 18.13
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 15,
+          "victimas": 0,
+          "tasa_hechos": 15.63
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 8,
+          "victimas": 8,
+          "tasa_hechos": 8.33,
+          "tasa_victimas": 8.33
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.21,
+          "tasa_victimas": 5.21
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 4.17,
+          "tasa_victimas": 4.17
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 4.17
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 3,
+          "victimas": 4,
+          "tasa_hechos": 3.13,
+          "tasa_victimas": 4.17
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 2.08
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 2,
+          "tasa_hechos": 1.04,
+          "tasa_victimas": 2.08
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 1,
+          "victimas": 2,
+          "tasa_hechos": 1.04,
+          "tasa_victimas": 2.08
+        }
+      ]
+    },
+    {
+      "anio": 2021,
+      "total_hechos": 4666,
+      "total_victimas": 897,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 750,
+          "victimas": 0,
+          "tasa_hechos": 779.59
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 578,
+          "victimas": 0,
+          "tasa_hechos": 600.81
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 540,
+          "victimas": 0,
+          "tasa_hechos": 561.31
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 508,
+          "victimas": 0,
+          "tasa_hechos": 528.04
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 440,
+          "victimas": 489,
+          "tasa_hechos": 457.36,
+          "tasa_victimas": 508.29
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 440,
+          "victimas": 0,
+          "tasa_hechos": 457.36
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 267,
+          "victimas": 0,
+          "tasa_hechos": 277.54
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 258,
+          "victimas": 0,
+          "tasa_hechos": 268.18
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 200,
+          "victimas": 241,
+          "tasa_hechos": 207.89,
+          "tasa_victimas": 250.51
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 183,
+          "victimas": 0,
+          "tasa_hechos": 190.22
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 129,
+          "victimas": 0,
+          "tasa_hechos": 134.09
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 88,
+          "victimas": 0,
+          "tasa_hechos": 91.47
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 67,
+          "victimas": 99,
+          "tasa_hechos": 69.64,
+          "tasa_victimas": 102.91
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 39,
+          "victimas": 0,
+          "tasa_hechos": 40.54
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 32,
+          "victimas": 0,
+          "tasa_hechos": 33.26
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 31,
+          "victimas": 0,
+          "tasa_hechos": 32.22
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 28,
+          "victimas": 0,
+          "tasa_hechos": 29.1
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 20,
+          "victimas": 20,
+          "tasa_hechos": 20.79,
+          "tasa_victimas": 20.79
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 19,
+          "victimas": 23,
+          "tasa_hechos": 19.75,
+          "tasa_victimas": 23.91
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 10.39
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 10,
+          "victimas": 10,
+          "tasa_hechos": 11.29,
+          "tasa_victimas": 11.29
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 8.32
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 6.24
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.24,
+          "tasa_victimas": 6.24
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 6.24,
+          "tasa_victimas": 6.24
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 2.08,
+          "tasa_victimas": 2.08
+        },
+        {
+          "codigo": "4",
+          "delito": "Homicidios culposos por otros hechos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 1.04,
+          "tasa_victimas": 1.04
+        }
+      ]
+    },
+    {
+      "anio": 2022,
+      "total_hechos": 4685,
+      "total_victimas": 1020,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 733,
+          "victimas": 0,
+          "tasa_hechos": 721.18
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 619,
+          "victimas": 0,
+          "tasa_hechos": 609.02
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 548,
+          "victimas": 0,
+          "tasa_hechos": 539.16
+        },
+        {
+          "codigo": "21",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 532,
+          "victimas": 0,
+          "tasa_hechos": 523.42
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 434,
+          "victimas": 507,
+          "tasa_hechos": 427.0,
+          "tasa_victimas": 498.82
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 420,
+          "victimas": 0,
+          "tasa_hechos": 413.23
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 357,
+          "victimas": 0,
+          "tasa_hechos": 351.24
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 204,
+          "victimas": 259,
+          "tasa_hechos": 200.71,
+          "tasa_victimas": 254.82
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 183,
+          "victimas": 0,
+          "tasa_hechos": 180.05
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 164,
+          "victimas": 0,
+          "tasa_hechos": 161.36
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 84,
+          "victimas": 0,
+          "tasa_hechos": 82.65
+        },
+        {
+          "codigo": "11",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 82,
+          "victimas": 145,
+          "tasa_hechos": 80.68,
+          "tasa_victimas": 142.66
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 64,
+          "victimas": 0,
+          "tasa_hechos": 62.97
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 43,
+          "victimas": 0,
+          "tasa_hechos": 42.31
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 37,
+          "victimas": 0,
+          "tasa_hechos": 36.4
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 35,
+          "victimas": 43,
+          "tasa_hechos": 34.44,
+          "tasa_victimas": 42.31
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 34,
+          "victimas": 0,
+          "tasa_hechos": 33.45
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 26,
+          "victimas": 0,
+          "tasa_hechos": 25.58
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 17,
+          "victimas": 0,
+          "tasa_hechos": 16.73
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 15.74,
+          "tasa_victimas": 15.74
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 14,
+          "victimas": 14,
+          "tasa_hechos": 14.68,
+          "tasa_victimas": 14.68
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 11,
+          "victimas": 12,
+          "tasa_hechos": 10.82,
+          "tasa_victimas": 11.81
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 10,
+          "victimas": 12,
+          "tasa_hechos": 9.84,
+          "tasa_victimas": 11.81
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 8,
+          "victimas": 0,
+          "tasa_hechos": 7.87
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 4,
+          "victimas": 8,
+          "tasa_hechos": 3.94,
+          "tasa_victimas": 7.87
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 3.94,
+          "tasa_victimas": 3.94
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 1.97
+        }
+      ]
+    },
+    {
+      "anio": 2023,
+      "total_hechos": 4922,
+      "total_victimas": 992,
+      "delitos": [
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 733,
+          "victimas": 0,
+          "tasa_hechos": 720.88
+        },
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 699,
+          "victimas": 0,
+          "tasa_hechos": 687.44
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 638,
+          "victimas": 0,
+          "tasa_hechos": 627.45
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 413,
+          "victimas": 474,
+          "tasa_hechos": 406.17,
+          "tasa_victimas": 466.16
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 382,
+          "victimas": 0,
+          "tasa_hechos": 375.68
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 286,
+          "victimas": 0,
+          "tasa_hechos": 281.27
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 264,
+          "victimas": 0,
+          "tasa_hechos": 259.64
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 230,
+          "victimas": 286,
+          "tasa_hechos": 226.2,
+          "tasa_victimas": 281.27
+        },
+        {
+          "codigo": "21_5",
+          "delito": "Daños (no incluye informáticos)",
+          "hechos": 229,
+          "victimas": 0,
+          "tasa_hechos": 225.21
+        },
+        {
+          "codigo": "21_3",
+          "delito": "Estafas y defraudaciones (no incluye virtuales) y usura",
+          "hechos": 212,
+          "victimas": 0,
+          "tasa_hechos": 208.5
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 179,
+          "victimas": 0,
+          "tasa_hechos": 176.04
+        },
+        {
+          "codigo": "21_7",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 149,
+          "victimas": 0,
+          "tasa_hechos": 146.54
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 78,
+          "victimas": 0,
+          "tasa_hechos": 76.71
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 57,
+          "victimas": 0,
+          "tasa_hechos": 56.06
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 48,
+          "victimas": 52,
+          "tasa_hechos": 47.21,
+          "tasa_victimas": 51.14
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 48,
+          "victimas": 0,
+          "tasa_hechos": 47.21
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 46,
+          "victimas": 0,
+          "tasa_hechos": 45.24
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 43,
+          "victimas": 43,
+          "tasa_hechos": 42.29,
+          "tasa_victimas": 42.29
+        },
+        {
+          "codigo": "11_5",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 43,
+          "victimas": 70,
+          "tasa_hechos": 42.29,
+          "tasa_victimas": 68.84
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 37,
+          "victimas": 0,
+          "tasa_hechos": 36.39
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 25,
+          "victimas": 0,
+          "tasa_hechos": 24.59
+        },
+        {
+          "codigo": "11_2",
+          "delito": "Abuso sexual simple",
+          "hechos": 18,
+          "victimas": 33,
+          "tasa_hechos": 17.7,
+          "tasa_victimas": 32.45
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 11,
+          "victimas": 12,
+          "tasa_hechos": 10.82,
+          "tasa_victimas": 11.8
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 8.85
+        },
+        {
+          "codigo": "21_4",
+          "delito": "Estafas y defraudaciones asistidas virtualmente",
+          "hechos": 9,
+          "victimas": 0,
+          "tasa_hechos": 8.85
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 9,
+          "victimas": 9,
+          "tasa_hechos": 9.38,
+          "tasa_victimas": 9.38
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 7,
+          "victimas": 0,
+          "tasa_hechos": 6.88
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 6,
+          "victimas": 0,
+          "tasa_hechos": 5.9
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 3.93,
+          "tasa_victimas": 3.93
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 3.93,
+          "tasa_victimas": 3.93
+        },
+        {
+          "codigo": "11_3",
+          "delito": "Abuso sexual agravado",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 1.97,
+          "tasa_victimas": 1.97
+        },
+        {
+          "codigo": "21_1",
+          "delito": "Extorsiones",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 1.97
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 0.98,
+          "tasa_victimas": 0.98
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 1,
+          "victimas": 2,
+          "tasa_hechos": 0.98,
+          "tasa_victimas": 1.97
+        }
+      ]
+    },
+    {
+      "anio": 2024,
+      "total_hechos": 4307,
+      "total_victimas": 1014,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 720,
+          "victimas": 0,
+          "tasa_hechos": 707.69
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 612,
+          "victimas": 0,
+          "tasa_hechos": 601.54
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 525,
+          "victimas": 0,
+          "tasa_hechos": 516.03
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 435,
+          "victimas": 520,
+          "tasa_hechos": 427.56,
+          "tasa_victimas": 511.11
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 298,
+          "victimas": 0,
+          "tasa_hechos": 292.91
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 259,
+          "victimas": 300,
+          "tasa_hechos": 254.57,
+          "tasa_victimas": 294.87
+        },
+        {
+          "codigo": "21_5",
+          "delito": "Daños (no incluye informáticos)",
+          "hechos": 252,
+          "victimas": 0,
+          "tasa_hechos": 247.69
+        },
+        {
+          "codigo": "21_3",
+          "delito": "Estafas y defraudaciones (no incluye virtuales) y usura",
+          "hechos": 160,
+          "victimas": 0,
+          "tasa_hechos": 157.27
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 151,
+          "victimas": 0,
+          "tasa_hechos": 148.42
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 137,
+          "victimas": 0,
+          "tasa_hechos": 134.66
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 117,
+          "victimas": 0,
+          "tasa_hechos": 115.0
+        },
+        {
+          "codigo": "28_6",
+          "delito": "Tenencia simple de estupefacientes",
+          "hechos": 87,
+          "victimas": 0,
+          "tasa_hechos": 85.51
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 70,
+          "victimas": 0,
+          "tasa_hechos": 68.8
+        },
+        {
+          "codigo": "21_7",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 66,
+          "victimas": 0,
+          "tasa_hechos": 64.87
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 54,
+          "victimas": 0,
+          "tasa_hechos": 53.08
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 51,
+          "victimas": 0,
+          "tasa_hechos": 50.13
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 50,
+          "victimas": 0,
+          "tasa_hechos": 49.15
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 42,
+          "victimas": 43,
+          "tasa_hechos": 41.28,
+          "tasa_victimas": 42.27
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 35,
+          "victimas": 0,
+          "tasa_hechos": 34.4
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 32,
+          "victimas": 32,
+          "tasa_hechos": 31.45,
+          "tasa_victimas": 31.45
+        },
+        {
+          "codigo": "11_2",
+          "delito": "Abuso sexual simple",
+          "hechos": 31,
+          "victimas": 55,
+          "tasa_hechos": 30.47,
+          "tasa_victimas": 54.06
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 24,
+          "victimas": 0,
+          "tasa_hechos": 23.59
+        },
+        {
+          "codigo": "11_5",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 19,
+          "victimas": 32,
+          "tasa_hechos": 18.68,
+          "tasa_victimas": 31.45
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 14,
+          "victimas": 0,
+          "tasa_hechos": 13.76
+        },
+        {
+          "codigo": "32",
+          "delito": "Delitos contra el orden económico y financiero",
+          "hechos": 13,
+          "victimas": 0,
+          "tasa_hechos": 12.78
+        },
+        {
+          "codigo": "21_4",
+          "delito": "Estafas y defraudaciones asistidas virtualmente",
+          "hechos": 7,
+          "victimas": 0,
+          "tasa_hechos": 6.88
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 7,
+          "victimas": 8,
+          "tasa_hechos": 6.88,
+          "tasa_victimas": 7.86
+        },
+        {
+          "codigo": "11_4",
+          "delito": "Ciberdelitos sexuales vinculados a menores",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 5.9,
+          "tasa_victimas": 5.9
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 5,
+          "victimas": 5,
+          "tasa_hechos": 5.18,
+          "tasa_victimas": 5.18
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 4.91
+        },
+        {
+          "codigo": "29_3",
+          "delito": "Delitos migratorios",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 3.93
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 4,
+          "victimas": 5,
+          "tasa_hechos": 3.93,
+          "tasa_victimas": 4.91
+        },
+        {
+          "codigo": "22_3",
+          "delito": "Portación ilegal de armas de fuego",
+          "hechos": 3,
+          "victimas": 0,
+          "tasa_hechos": 2.95
+        },
+        {
+          "codigo": "21_1",
+          "delito": "Extorsiones",
+          "hechos": 2,
+          "victimas": 0,
+          "tasa_hechos": 1.97
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 1.97,
+          "tasa_victimas": 1.97
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 3,
+          "tasa_hechos": 1.97,
+          "tasa_victimas": 2.95
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 1.97,
+          "tasa_victimas": 1.97
+        },
+        {
+          "codigo": "11_3",
+          "delito": "Abuso sexual agravado",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 0.98,
+          "tasa_victimas": 0.98
+        },
+        {
+          "codigo": "22_4",
+          "delito": "Acopio y fabricación ilegal de armas piezas y municiones",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 0.98
+        },
+        {
+          "codigo": "23",
+          "delito": "Delitos contra el orden público",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 0.98
+        },
+        {
+          "codigo": "22_2",
+          "delito": "Tenencia ilegal de armas de fuego",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 0.98
+        }
+      ]
+    },
+    {
+      "anio": 2025,
+      "total_hechos": 3588,
+      "total_victimas": 1074,
+      "delitos": [
+        {
+          "codigo": "19",
+          "delito": "Hurtos",
+          "hechos": 567,
+          "victimas": 0,
+          "tasa_hechos": 557.01
+        },
+        {
+          "codigo": "15",
+          "delito": "Robos (excluye los agravados por el resultado de lesiones y/o muertes)",
+          "hechos": 493,
+          "victimas": 0,
+          "tasa_hechos": 484.31
+        },
+        {
+          "codigo": "13",
+          "delito": "Amenazas",
+          "hechos": 442,
+          "victimas": 0,
+          "tasa_hechos": 434.21
+        },
+        {
+          "codigo": "5",
+          "delito": "Lesiones dolosas",
+          "hechos": 393,
+          "victimas": 473,
+          "tasa_hechos": 386.07,
+          "tasa_victimas": 464.66
+        },
+        {
+          "codigo": "6",
+          "delito": "Lesiones culposas en Accidentes Viales",
+          "hechos": 292,
+          "victimas": 335,
+          "tasa_hechos": 286.85,
+          "tasa_victimas": 329.1
+        },
+        {
+          "codigo": "21_5",
+          "delito": "Daños (no incluye informáticos)",
+          "hechos": 259,
+          "victimas": 0,
+          "tasa_hechos": 254.44
+        },
+        {
+          "codigo": "28_7",
+          "delito": "Tenencia simple atenuada para uso personal de estupefacientes",
+          "hechos": 255,
+          "victimas": 0,
+          "tasa_hechos": 250.51
+        },
+        {
+          "codigo": "21_3",
+          "delito": "Estafas y defraudaciones (no incluye virtuales) y usura",
+          "hechos": 139,
+          "victimas": 0,
+          "tasa_hechos": 136.55
+        },
+        {
+          "codigo": "26",
+          "delito": "Delitos contra la administración pública",
+          "hechos": 122,
+          "victimas": 0,
+          "tasa_hechos": 119.85
+        },
+        {
+          "codigo": "30",
+          "delito": "Contravenciones",
+          "hechos": 98,
+          "victimas": 0,
+          "tasa_hechos": 96.27
+        },
+        {
+          "codigo": "11_2",
+          "delito": "Abuso sexual simple",
+          "hechos": 68,
+          "victimas": 122,
+          "tasa_hechos": 66.8,
+          "tasa_victimas": 119.85
+        },
+        {
+          "codigo": "28_10",
+          "delito": "Otros delitos previstos en la ley 23.737",
+          "hechos": 62,
+          "victimas": 0,
+          "tasa_hechos": 60.91
+        },
+        {
+          "codigo": "14_3",
+          "delito": "Otros delitos contra la libertad",
+          "hechos": 47,
+          "victimas": 49,
+          "tasa_hechos": 46.17,
+          "tasa_victimas": 48.14
+        },
+        {
+          "codigo": "29_8",
+          "delito": "Otros delitos previstos en leyes especiales",
+          "hechos": 44,
+          "victimas": 0,
+          "tasa_hechos": 43.22
+        },
+        {
+          "codigo": "21_7",
+          "delito": "Otros delitos contra la propiedad",
+          "hechos": 42,
+          "victimas": 0,
+          "tasa_hechos": 41.26
+        },
+        {
+          "codigo": "20",
+          "delito": "Tentativas de hurto",
+          "hechos": 42,
+          "victimas": 0,
+          "tasa_hechos": 41.26
+        },
+        {
+          "codigo": "16",
+          "delito": "Tentativas de robo (excluye las agravadas por el res. de lesiones y/o muerte)",
+          "hechos": 34,
+          "victimas": 0,
+          "tasa_hechos": 33.4
+        },
+        {
+          "codigo": "17",
+          "delito": "Robos agravados por el resultado de lesiones y/o muertes",
+          "hechos": 30,
+          "victimas": 0,
+          "tasa_hechos": 29.47
+        },
+        {
+          "codigo": "10",
+          "delito": "Abusos sexuales con acceso carnal (violaciones)",
+          "hechos": 27,
+          "victimas": 27,
+          "tasa_hechos": 26.52,
+          "tasa_victimas": 26.52
+        },
+        {
+          "codigo": "28_6",
+          "delito": "Tenencia simple de estupefacientes",
+          "hechos": 27,
+          "victimas": 0,
+          "tasa_hechos": 26.52
+        },
+        {
+          "codigo": "31",
+          "delito": "Suicidios (consumados)",
+          "hechos": 16,
+          "victimas": 16,
+          "tasa_hechos": 16.52,
+          "tasa_victimas": 16.52
+        },
+        {
+          "codigo": "8",
+          "delito": "Otros delitos contra las personas",
+          "hechos": 14,
+          "victimas": 22,
+          "tasa_hechos": 13.75,
+          "tasa_victimas": 21.61
+        },
+        {
+          "codigo": "22_7",
+          "delito": "Otros delitos contra la seguridad pública",
+          "hechos": 13,
+          "victimas": 0,
+          "tasa_hechos": 12.77
+        },
+        {
+          "codigo": "28_2",
+          "delito": "Comercialización y entrega de estupefacientes",
+          "hechos": 10,
+          "victimas": 0,
+          "tasa_hechos": 9.82
+        },
+        {
+          "codigo": "29_3",
+          "delito": "Delitos migratorios",
+          "hechos": 7,
+          "victimas": 0,
+          "tasa_hechos": 6.88
+        },
+        {
+          "codigo": "1",
+          "delito": "Homicidios dolosos",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 6.88,
+          "tasa_victimas": 6.88
+        },
+        {
+          "codigo": "3",
+          "delito": "Muertes en accidentes viales",
+          "hechos": 7,
+          "victimas": 7,
+          "tasa_hechos": 6.88,
+          "tasa_victimas": 6.88
+        },
+        {
+          "codigo": "7",
+          "delito": "Lesiones culposas por otros hechos",
+          "hechos": 6,
+          "victimas": 6,
+          "tasa_hechos": 5.89,
+          "tasa_victimas": 5.89
+        },
+        {
+          "codigo": "22_3",
+          "delito": "Portación ilegal de armas de fuego",
+          "hechos": 5,
+          "victimas": 0,
+          "tasa_hechos": 4.91
+        },
+        {
+          "codigo": "11_4",
+          "delito": "Ciberdelitos sexuales vinculados a menores",
+          "hechos": 4,
+          "victimas": 4,
+          "tasa_hechos": 3.93,
+          "tasa_victimas": 3.93
+        },
+        {
+          "codigo": "21_1",
+          "delito": "Extorsiones",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 3.93
+        },
+        {
+          "codigo": "18",
+          "delito": "Tentativas de robo agravado por el resultado de lesiones y/o muertes",
+          "hechos": 4,
+          "victimas": 0,
+          "tasa_hechos": 3.93
+        },
+        {
+          "codigo": "11_3",
+          "delito": "Abuso sexual agravado",
+          "hechos": 3,
+          "victimas": 3,
+          "tasa_hechos": 2.95,
+          "tasa_victimas": 2.95
+        },
+        {
+          "codigo": "2",
+          "delito": "Homicidios dolosos en grado de tentativa",
+          "hechos": 2,
+          "victimas": 2,
+          "tasa_hechos": 1.96,
+          "tasa_victimas": 1.96
+        },
+        {
+          "codigo": "27",
+          "delito": "Delitos contra la fe pública",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 0.98
+        },
+        {
+          "codigo": "11_5",
+          "delito": "Otros delitos contra la integridad sexual",
+          "hechos": 1,
+          "victimas": 1,
+          "tasa_hechos": 0.98,
+          "tasa_victimas": 0.98
+        },
+        {
+          "codigo": "22_2",
+          "delito": "Tenencia ilegal de armas de fuego",
+          "hechos": 1,
+          "victimas": 0,
+          "tasa_hechos": 0.98
+        }
+      ]
+    }
+  ]
+}

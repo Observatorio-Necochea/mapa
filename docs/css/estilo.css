@@ -1,0 +1,521 @@
+/* Mapas (mapa.html y playa.html) y metodología. Los colores y la letra salen de css/base.css. */
+:root { --panel: 372px; }
+
+html, body { height: 100%; }
+body { font-size: 15px; line-height: 1.5; }
+
+/* Página del mapa */
+.app {
+  position: absolute;
+  inset: var(--cabecera) 0 0 0;
+  display: flex;
+}
+
+.panel {
+  width: var(--panel);
+  flex: none;
+  overflow-y: auto;
+  background: var(--superficie);
+  border-right: 1px solid var(--borde);
+  padding: 12px 16px 24px;
+}
+
+.titulo-panel { margin: 2px 0 12px; font-size: 25px; color: var(--tinta); text-wrap: balance; }
+
+#mapa { flex: 1; background: var(--superficie-2); }
+
+.aviso {
+  font-size: 13px;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  border-radius: var(--radio);
+  padding: 8px 10px;
+  margin: 0 0 12px;
+}
+
+/* Aclaraciones permanentes (qué es y qué no es el mapa): texto completo, sin color de alarma. */
+.panel > .aviso:not(.aviso-playa), .documento .aviso {
+  padding: 2px 0 2px 12px; border-left: 2px solid var(--arena); border-radius: 0;
+  background: none; color: var(--suave); font-size: 13.5px;
+}
+.panel > .aviso strong, .documento .aviso strong { color: var(--tinta); }
+.documento .aviso { max-width: 78ch; font-size: 15px; margin-bottom: 18px; }
+
+.aviso-flotante {
+  position: absolute;
+  top: 10px;
+  left: calc(var(--panel) + 60px);
+  right: 236px;            /* deja libre la columna de botones por grupo */
+  max-width: 460px;
+  z-index: 1050;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.aviso-flotante .aviso { margin: 0; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); pointer-events: auto; }
+
+/* Botones por grupo sobre el mapa: en la computadora, una columna a la derecha (siete botones no entran
+   en una fila sin taparse con los avisos); en el celular, una columna a la izquierda. */
+.botones-grupo {
+  position: absolute;
+  z-index: 1040;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 2px;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+.botones-grupo::-webkit-scrollbar { display: none; }
+.boton-grupo {
+  --c: var(--acento);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border: 2px solid var(--c);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: 600 14px/1.1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.boton-grupo .disco { width: 28px; height: 28px; border-radius: 50%; background: var(--c); display: grid; place-items: center; }
+.boton-grupo svg { width: 17px; height: 17px; stroke: #fff; }
+.boton-grupo[aria-pressed="true"] { background: var(--c); color: #fff; }
+.boton-grupo[aria-pressed="true"] .disco { background: #fff; }
+.boton-grupo[aria-pressed="true"] svg { stroke: var(--c); }
+.boton-grupo:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.boton-nombres { display: none; }
+/* En la computadora, con una ficha abierta quedan solo los íconos. */
+.botones-grupo.con-ficha .boton-grupo:not(.recien):not(:hover):not(:focus-visible) { padding-right: 4px; gap: 0; }
+.botones-grupo.con-ficha .boton-grupo:not(.recien):not(:hover):not(:focus-visible) .nombre { display: none; }
+
+/* Marcas: forma (círculo, rombo, cuadrado) + color de grupo + dibujo. */
+.icono-mapa { background: none; border: 0; }
+.marca {
+  --c: #555;
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  transition: transform 0.15s ease;
+  color-scheme: only light;
+}
+.marca::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.marca.circulo::before { border-radius: 50%; }
+.marca.cuadrado::before { border-radius: 6px; }
+.marca.rombo::before { inset: 4px; border-radius: 4px; transform: rotate(45deg); }
+.marca svg { position: relative; width: 17px; height: 17px; stroke: #fff; }
+.marca.posta-sanitaria { --c: #c62828; }
+.marca.posta-sanitaria::before { background: #fff; border: 1px solid var(--c); box-shadow: none; }
+.marca.posta-sanitaria svg { stroke: var(--c); stroke-width: 3.5; stroke-linecap: square; }
+.marca.rombo svg { width: 15px; height: 15px; }
+.marca-cuenta {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--c);
+  font: 700 11px/17px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--c);
+}
+.marca.mini { width: 20px; height: 20px; margin-right: 2px; }
+.marca.mini::before { border-width: 1.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.marca.mini.rombo::before { inset: 3px; }
+.marca.mini svg { width: 12px; height: 12px; }
+.marca.mini.rombo svg { width: 11px; height: 11px; }
+/* De lejos: seña chica con forma y color, sin dibujo; solo la seña recibe toques. */
+.lejos .icono-mapa { pointer-events: none; }
+.lejos .icono-mapa .marca { transform: scale(0.42); pointer-events: auto; }
+.lejos .icono-mapa svg, .lejos .icono-mapa .marca-cuenta { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .marca { transition: none; } }
+
+.grupo { margin: 16px 0 0; }
+
+.grupo h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--suave);
+  margin: 0 0 6px;
+}
+
+.capa {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  margin-bottom: 8px;
+}
+
+.capa-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.capa-fila label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.capa-fila input { width: 18px; height: 18px; margin: 0; accent-color: var(--acento); }
+
+.muestra {
+  width: 18px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  border: 2px solid currentColor;
+}
+
+/* js/mapa.js escribe las dos versiones de cada color: --m para el modo claro y --mo para el oscuro. */
+.muestra { color: var(--m); }
+.punto-leyenda.estacion, .linea-leyenda { border-color: var(--m); }
+[data-tema="oscuro"] .muestra { color: var(--mo); }
+[data-tema="oscuro"] .punto-leyenda.estacion, [data-tema="oscuro"] .linea-leyenda { border-color: var(--mo); }
+.muestra.punto { width: 12px; height: 12px; border-radius: 50%; background: currentColor; margin: 0 3px; }
+.muestra.linea { height: 0; border-width: 2px 0 0; border-radius: 0; }
+.muestra.discontinua { border-style: dashed; background: none; }
+.muestra.ferro {
+  height: 5px;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, var(--superficie) 5px 9px);
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.capa-nombre { font-size: 14px; }
+.capa-cuenta { font-size: 12px; color: var(--suave); }
+
+.capa-info {
+  font: inherit;
+  font-size: 12px;
+  color: var(--acento);
+  background: var(--acento-suave);
+  border: 0;
+  border-radius: 12px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
+.capa.pendiente .capa-nombre { color: var(--pendiente); }
+.capa.pendiente .muestra { color: var(--pendiente); border-style: dotted; background: none; }
+
+.etiqueta-pendiente {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--pendiente);
+  border: 1px dashed var(--pendiente);
+  border-radius: 10px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.ficha {
+  font-size: 13px;
+  border-top: 1px solid var(--borde);
+  padding: 8px 10px 10px;
+  background: var(--superficie-2);
+  border-radius: 0 0 var(--radio) var(--radio);
+}
+
+.ficha[hidden] { display: none; }
+.ficha dl { margin: 0; }
+.ficha dt { font-weight: 600; margin-top: 6px; }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+.filtro-anios {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 2px 0 10px;
+  flex-wrap: wrap;
+}
+
+.filtro-anios select { font: inherit; padding: 2px 4px; }
+
+.pie-panel {
+  font-size: 12px;
+  color: var(--suave);
+  margin-top: 20px;
+  border-top: 1px solid var(--borde);
+  padding-top: 10px;
+}
+
+.leaflet-popup-content { font-size: 13px; line-height: 1.45; margin: 10px 12px; }
+.leaflet-popup-content h3 { font-size: 14px; margin: 0 0 4px; }
+.leaflet-popup-content table { border-collapse: collapse; }
+.leaflet-popup-content td { padding: 1px 8px 1px 0; vertical-align: top; }
+.leaflet-popup-content .nota { color: var(--suave); font-size: 12px; margin: 6px 0 0; }
+.leaflet-popup-content .registro { border-top: 1px solid var(--borde); padding: 6px 0; }
+
+/* Página de metodología */
+.documento {
+  padding: clamp(24px, 4vw, 52px) max(var(--orilla), env(safe-area-inset-right, 0px)) 64px max(var(--orilla), env(safe-area-inset-left, 0px));
+  font-size: 16px;
+  line-height: 1.65;
+}
+.documento h1 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; line-height: 1.05; margin: 0 0 14px; }
+.documento h2 { font-size: 23px; margin: 36px 0 8px; }
+.documento h3 { font-size: 18px; margin: 24px 0 4px; }
+.documento p, .documento li, .documento blockquote { max-width: 78ch; }
+.documento blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--borde);
+  color: var(--suave);
+}
+
+.ficha-capa {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 4px 16px 14px;
+  margin: 14px 0;
+}
+
+.ficha-capa .nota { font-size: 13px; color: var(--suave); }
+
+.ficha-capa dl { display: grid; grid-template-columns: 170px 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+.ficha-capa dt { font-weight: 600; }
+.ficha-capa dd { margin: 0; overflow-wrap: anywhere; }
+
+.estado { font-size: 12px; border-radius: 10px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.estado.verificada { background: var(--bien-fondo); color: var(--bien); }
+.estado.pendiente, .estado.sin_fuente { background: var(--superficie-2); color: var(--suave); }
+
+@media (max-width: 760px) {
+  .panel {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: 70%;
+    z-index: 1100;
+    border-right: 0;
+    border-top: 1px solid var(--borde);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(105%);
+    transition: transform 0.2s ease;
+  }
+  .panel.abierto { transform: none; }
+  .aviso-flotante { left: 56px; right: 12px; top: auto; bottom: 10px; }
+  .botones-grupo {
+    top: 84px;               /* debajo del zoom, contra el borde */
+    left: 7px;
+    right: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    max-height: calc(100% - 130px);
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .boton-grupo { min-height: 40px; }
+  .botones-grupo.replegada .boton-grupo:not(.recien) { padding-right: 4px; gap: 0; }
+  .botones-grupo.replegada .boton-grupo:not(.recien) .nombre { display: none; }
+  .botones-grupo.con-ficha { visibility: hidden; }
+  .boton-nombres {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--tinta);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); pointer-events: auto; cursor: pointer;
+  }
+  .boton-nombres:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+  .boton-nombres[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .ficha-capa .nota { font-size: 13px; color: var(--suave); }
+
+.ficha-capa dl { grid-template-columns: 1fr; }
+  .ficha-capa dt { margin-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: none; }
+}
+
+/* Archivo de alertas del SMN (Metodología) */
+.tabla-desplazable { overflow-x: auto; max-width: 100%; }
+.tabla-alertas td:first-child { min-width: 7.5em; }
+/* Las URL largas (en enlaces o como texto) se cortan donde haga falta, para que no desborden en pantallas angostas. */
+.documento { overflow-wrap: anywhere; }
+
+/* Metodología: lectura a la izquierda; a la derecha, el índice que acompaña y las frases guía. */
+.metodologia-estructura { display: grid; grid-template-columns: minmax(0, 1fr); }
+.metodologia-contenido { min-width: 0; }
+.indice-metodologia p { margin: 0 0 8px; font: 600 19px/1.2 var(--titulos); }
+.indice-metodologia ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.indice-metodologia-inicio { margin: 22px 0 28px; padding: 14px 16px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.indice-metodologia-inicio li a { display: inline-block; padding-block: 3px; }
+.indice-metodologia-lateral { display: none; }
+.bloque-metodologia { padding-block: 34px 26px; border-top: 1px solid var(--borde); scroll-margin-top: 12px; }
+.bloque-metodologia > .titulo-bloque { margin: 0 0 14px; font-size: clamp(26px, 3vw, 38px); font-weight: 700; }
+.bloque-metodologia h2:not(.titulo-bloque) { margin-top: 30px; }
+.bloque-metodologia h2:first-of-type:not(.titulo-bloque) { margin-top: 18px; }
+.bloque-metodologia .grupo-fichas {
+  margin: 12px 0;
+  padding: 0 12px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+.grupo-fichas > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--acento);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.grupo-fichas > summary::-webkit-details-marker { display: none; }
+.grupo-fichas > summary::before {
+  content: "+";
+  display: inline-grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  color: var(--acento);
+  line-height: 1;
+}
+.grupo-fichas[open] > summary::before { content: "−"; }
+.grupo-fichas > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.grupo-fichas .ficha-capa { margin: 10px 0; }
+
+@media (min-width: 1100px) {
+  .metodologia-estructura { grid-template-columns: minmax(0, 1fr) var(--guia); column-gap: clamp(32px, 4vw, 72px); }
+  .metodologia-lateral { padding-left: 26px; border-left: 1px solid var(--arena); }
+  .indice-metodologia-inicio { display: none; }
+  .indice-metodologia-lateral { position: sticky; top: 24px; display: block; }
+  .indice-metodologia-lateral a { color: var(--suave); text-decoration: none; }
+  .indice-metodologia-lateral a:hover { color: var(--acento); text-decoration: underline; }
+  .indice-metodologia-lateral a[aria-current] { color: var(--tinta); font-weight: 650; }
+  .indice-metodologia-lateral a[aria-current]::before { content: ""; display: block; float: left; width: 9px; height: 9px; margin: 0.5em 0 0 -31px; border-radius: 50%; background: var(--arena); }
+}
+@media (max-width: 1099px) { .metodologia-lateral { display: none; } }
+
+@media (max-width: 600px) {
+  .grupo-fichas { padding-inline: 8px; }
+}
+
+.tabla-alertas { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tabla-alertas th, .tabla-alertas td { border-bottom: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; }
+.tabla-alertas th { font-weight: 600; }
+
+/* Leyenda de la capa de organismos de respuesta */
+.leyenda-tipos { list-style: none; margin: 8px 0 2px 30px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 12.5px; color: var(--suave); }
+.leyenda-tipos li { display: flex; align-items: center; gap: 6px; }
+.punto-leyenda { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.linea-leyenda { width: 18px; flex: none; border-top-width: 2px; border-top-style: solid; }
+.linea-leyenda.punteada { border-top-style: dashed; }
+.punto-leyenda.estacion { background: var(--superficie); border-width: 2px; border-style: solid; box-shadow: none; }
+.punto-leyenda.cuadro { width: 12px; height: 12px; border-radius: 2px; }
+/* Los colores de la leyenda tienen que coincidir con los del mapa: el modo oscuro automático de algunos
+   navegadores de celular (Chrome, Samsung Internet) los oscurece y el amarillo se ve marrón. */
+.punto-leyenda, .linea-leyenda, .muestra { color-scheme: only light; }
+.leyenda-tipos .muestra.ferro { flex: none; margin: 0; }
+
+/* Referencias bibliográficas (APA), con sangría francesa. */
+.referencias { list-style: none; padding-left: 0; }
+.referencias li { padding-left: 2em; text-indent: -2em; margin-bottom: 6px; }
+
+/* Capas de imagen (frecuencia de anegamiento): píxeles nítidos al acercar. */
+.capa-imagen { image-rendering: pixelated; }
+
+/* Mapa de servicios de playa (playa.html, pedido del Observatorio, 15/12/2026): mismo mapa, con
+   el pronóstico de playa del día bien visible arriba del mapa. */
+.panel > .aviso-playa { padding: 12px 14px; }
+.modo-playa .aviso-flotante { right: 12px; max-width: 420px; }
+.modo-playa .aviso-playa { background: var(--peligro-fondo); color: var(--peligro); }
+.aviso-playa { font-size: 14px; border-left: 4px solid var(--peligro-fuerte); }
+.aviso-playa p { margin: 0; }
+.aviso-playa .ap-numeros { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.aviso-playa .ap-numeros a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--radio); background: var(--superficie); color: var(--peligro); text-decoration: none; min-height: 40px; }
+.aviso-playa .ap-numeros a:hover, .aviso-playa .ap-numeros a:focus-visible { outline: 2px solid var(--peligro-fuerte); outline-offset: 1px; }
+.aviso-playa .ap-icono { flex: none; color: var(--peligro-fuerte); }
+.aviso-playa .ap-numeros b { display: block; font-size: 17px; line-height: 1.15; }
+.aviso-playa .ap-numeros span { font-size: 13px; line-height: 1.3; }
+.aviso-playa .ap-otros { font-size: 13px; }
+.aviso-playa .ap-otros a { color: inherit; }
+.viento-playa { background: var(--superficie); color: var(--tinta); border-left: 4px solid var(--acento); font-size: 14px; }
+.viento-playa .vp-titulo { margin: 0 0 2px; font-size: 18px; }
+.viento-playa .vp-sin { color: var(--aviso); font-weight: 600; font-size: 14px; }
+.viento-playa .vp-detalle { margin: 0 0 4px; color: var(--suave); font-size: 13px; }
+.viento-playa .nota { margin: 0; color: var(--suave); font-size: 12px; }
+.viento-playa.viejo { border-left-color: var(--aviso-borde); }
+.viento-playa[hidden] { display: none; }
+.pronostico-playa { background: var(--superficie); color: var(--tinta); border-left: 4px solid var(--acento); font-size: 14px; }
+.pronostico-playa .pp-titulo { margin: 0 28px 4px 0; }
+.pronostico-playa .pp-fecha { color: var(--suave); font-size: 13px; }
+.pronostico-playa.viejo { border-left-color: var(--aviso-borde); }
+.pronostico-playa.viejo .pp-fecha { color: var(--aviso); font-weight: 600; }
+.pronostico-playa .pp-texto { margin: 0 0 6px; white-space: pre-line; }
+.pronostico-playa .pp-sub { margin: 0; font-weight: 600; font-size: 13px; }
+.pronostico-playa .pp-marea { margin: 2px 0 6px; padding: 0; list-style: none; }
+.pronostico-playa .pp-estado { margin: 0 0 4px; font-weight: 600; }
+.pronostico-playa .pp-estado span { font-size: 18px; }
+.pronostico-playa .nota { margin: 0; color: var(--suave); font-size: 12px; }
+.pronostico-playa .plegar { float: right; margin: -4px -4px 0 6px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: var(--suave); padding: 2px 6px; }
+.pronostico-playa.plegado .pp-cuerpo { display: none; }
+.pronostico-playa.plegado .pp-titulo { margin-bottom: 0; }
+/* Aviso con fecha (Operativo de Sol a Sol en funcionamiento, desde el 21/12/2026): arriba de todo en la columna derecha. */
+.aviso-temporal { position: relative; display: flex; align-items: center; gap: 10px; background: var(--aviso-fondo); color: var(--aviso); border-left: 4px solid var(--aviso-borde); font-size: 14px; padding-right: 30px; }
+.aviso-temporal[hidden] { display: none; }
+.aviso-temporal p { margin: 0; }
+.aviso-temporal a { color: inherit; font-weight: 600; }
+.aviso-temporal .at-icono { flex: none; color: var(--aviso-borde); }
+.aviso-temporal .cerrar { position: absolute; top: 2px; right: 2px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: inherit; padding: 4px 8px; }
+.aviso-estacionamiento { position: absolute; z-index: 1050; right: 12px; bottom: 38px; display: block; width: min(360px, calc(100% - var(--panel) - 72px)); max-width: 360px; padding: 6px 42px 6px 8px; border: 1px solid var(--borde); background: var(--acento-suave); color: var(--tinta); font-size: 12px; line-height: 1.3; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); }
+.aviso-estacionamiento[hidden] { display: none; }
+.aviso-estacionamiento summary { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; font-weight: 600; }
+.aviso-estacionamiento summary::-webkit-details-marker { display: none; }
+.aviso-estacionamiento summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.aviso-estacionamiento > .estacionamiento-detalle { margin: 4px 0 0 34px; }
+.aviso-estacionamiento p { margin: 0; }
+.aviso-estacionamiento .estacionamiento-e { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border: 2px solid var(--acento); border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: 16px; font-weight: 700; line-height: 1; }
+.aviso-estacionamiento .estacionamiento-fuentes { margin-top: 3px; font-size: 11px; line-height: 1.3; }
+.aviso-estacionamiento a { color: var(--acento); font-weight: 600; }
+.aviso-estacionamiento .cerrar { display: grid; width: 44px; min-width: 44px; height: 44px; min-height: 44px; place-items: center; padding: 0; color: inherit; }
+.aviso-estacionamiento[open] summary { padding-right: 4px; }
+@media (max-width: 760px) {
+  .modo-playa .aviso-flotante { right: 12px; top: 10px; bottom: auto; }   /* sin "bottom: auto" los avisos se estiraban y tapaban el mapa */
+  .aviso-temporal { font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
+  .aviso-temporal .at-icono { width: 22px; height: 22px; }
+  .aviso-estacionamiento { right: 12px; bottom: 38px; width: calc(100% - 68px); padding: 4px 42px 4px 6px; font-size: 12px; }
+  .aviso-estacionamiento summary { min-height: 34px; gap: 7px; }
+  .aviso-estacionamiento .estacionamiento-e { flex-basis: 24px; width: 24px; height: 24px; }
+  .aviso-estacionamiento[open] .estacionamiento-detalle { max-height: 30vh; overflow-y: auto; }
+  .aviso-estacionamiento .estacionamiento-fuentes { font-size: 11px; }
+  .pronostico-playa { font-size: 13px; max-height: 45vh; overflow-y: auto; }
+}

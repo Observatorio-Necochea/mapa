@@ -1,0 +1,9 @@
+{
+  "install": "python3 -m pip install --no-input -r scripts/requirements.txt && npm ci --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "Sitio local",
+      "command": "python3 -m http.server 8080 --directory docs"
+    }
+  ]
+}

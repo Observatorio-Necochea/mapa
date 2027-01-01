@@ -1,0 +1,70 @@
+{
+  "_nota": "Organismos de respuesta que no figuran en ningún registro abierto (Provincia, IGN ni OpenStreetMap). El punto lo aporta un colaborador que conoce el lugar; cada uno dice de dónde sale.",
+  "elementos": [
+    {
+      "organismo": "Policía",
+      "nombre": "Comando de Patrullas Necochea",
+      "punto": [
+        -38.5255,
+        -58.75292
+      ],
+      "fuente": "Depende del Ministerio de Seguridad de la Provincia de Buenos Aires. Punto aportado por un colaborador (28/09/2026); la Provincia no publica su ubicación en datos abiertos."
+    },
+    {
+      "organismo": "Guardavidas",
+      "nombre": "Jefatura de Playa (Guardavidas)",
+      "punto": [
+        -38.584522,
+        -58.730947
+      ],
+      "fuente": "Coordenada tomada de OpenStreetMap por un colaborador (28/09/2026); la Jefatura todavía no figura cargada en OSM. Funciona en temporada de verano."
+    },
+    {
+      "organismo": "Radioaficionados",
+      "nombre": "Radio Club Necochea (LU9EV)",
+      "punto": [
+        -38.55535,
+        -58.740756
+      ],
+      "fuente": "Sede del Radio Club Necochea; coordenada tomada de OpenStreetMap por un colaborador que conoce el lugar (28/09/2026). Según Ecos Diarios (18/07/2026), el club trabaja \"junto al Municipio, Defensa Civil, Bomberos, Guardaparques, Guardavidas\" y tiene dos repetidoras (VHF y UHF)."
+    },
+    {
+      "organismo": "Cruz Roja",
+      "nombre": "Cruz Roja Argentina, Filial Necochea",
+      "punto": [
+        -38.551595,
+        -58.741083
+      ],
+      "fuente": "Sede de la filial; coordenada tomada de OpenStreetMap por un colaborador que conoce el lugar (28/09/2026). La filial no figura cargada en OSM."
+    },
+    {
+      "organismo": "Bomberos",
+      "nombre": "Bomberos Voluntarios de Ramón Santamarina",
+      "punto": [
+        -38.44913,
+        -59.32601
+      ],
+      "fuente": "No tiene cuartel propio publicado: el punto marca el pueblo y no señala ninguna vivienda. En diciembre de 2022 compraron una autobomba con aportes de vecinos (Necochea Digital: https://necocheadigital.com/nota/93867/compraron-una-autobomba-para-ramon-santamarina/)."
+    },
+    {
+      "organismo": "Bomberos",
+      "nombre": "Destacamento de Bomberos San Manuel",
+      "partido": "Lobería",
+      "fuera_del_partido": true,
+      "punto": [
+        -37.78557,
+        -58.84772
+      ],
+      "fuente": "Destacamento de un partido vecino que asiste al de Necochea, según un colaborador (01/10/2026). No tiene cuartel propio publicado: como en Ramón Santamarina, el punto marca el pueblo y no señala ninguna vivienda. En octubre de 2022 se designó un nuevo jefe del servicio (2261 Noticias: https://www.2261.com.ar/nuevo-jefe-para-el-destacamento-de-bomberos-de-san-manuel/)."
+    },
+    {
+      "organismo": "Guardaparques",
+      "nombre": "Guardaparques",
+      "punto": [
+        -38.583829,
+        -58.736109
+      ],
+      "fuente": "Base de guardaparques: punto del mapa municipal \"Info Zona Playa - 2023\" (Área GIS de la Municipalidad de Necochea, https://necochea.gov.ar/mapas-utiles/). Funciona todo el año, según un colaborador (05/10/2026)."
+    }
+  ]
+}

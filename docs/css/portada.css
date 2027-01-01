@@ -1,0 +1,255 @@
+/* Portada (index.html). Colores, letra y margen derecho: css/base.css. */
+.tramo { padding-block: clamp(34px, 4.6vw, 68px); }
+.tramo + .tramo { border-top: 1px solid var(--borde); }
+.tinte { background: var(--superficie-2); }
+.tramo h2 { margin: 0 0 18px; font-size: clamp(27px, 3vw, 40px); font-weight: 700; }
+
+/* ---------- Tapa: el partido, la costa y la ola ---------- */
+.tapa {
+  --m-orilla: #bfe5e2; --m-baja: #56b7c1; --m-honda: #0e6d8b; --m-espuma: #ffffff; --m-arena: #efe0bd; --m-mojada: #cbb184;
+  --mapa-limite: #0a3445; --mapa-rio: #1d6fb8; --mapa-red: #8aa1ab; --mapa-gas: #b3935a; --mapa-texto: #476270;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  padding: 26px max(var(--orilla), env(safe-area-inset-right, 0px)) 30px max(var(--orilla), env(safe-area-inset-left, 0px));
+}
+[data-tema="oscuro"] .tapa {
+  --m-orilla: #3d8590; --m-baja: #17596a; --m-honda: #072a39; --m-espuma: #dcedf0; --m-arena: #857a5b; --m-mojada: #4c4f41;
+  --mapa-limite: #dcc598; --mapa-rio: #4fb0e0; --mapa-red: #4b6b79; --mapa-gas: #a58a55; --mapa-texto: #a8c0c9;
+}
+.tapa-texto { display: contents; }
+.tapa h1 { order: 1; position: relative; margin: 0; color: var(--tinta); font-size: clamp(30px, 10.8vw, 84px); font-weight: 700; white-space: nowrap; line-height: 0.98; letter-spacing: 0.02em; text-transform: uppercase; }
+.tapa h1 .letras { display: block; }
+.tapa h1 b { display: block; font-weight: 700; color: var(--arena-tinta); }
+#arena { position: absolute; left: -30px; top: -30px; pointer-events: none; }
+/* Mientras los granos llegan, la palabra se adivina debajo: nunca queda en blanco. */
+.con-arena h1 .letras { opacity: 0.16; }
+.con-arena.titulo-listo h1 .letras { opacity: 1; transition: opacity 0.7s ease; }
+
+.escena { order: 3; position: relative; z-index: -1; height: clamp(280px, min(88vw, 100svh - 370px), 460px); margin: 8px calc(-1 * var(--orilla)) 0; }
+.escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lectura { position: absolute; left: var(--orilla); top: 14px; display: grid; gap: 8px; color: var(--suave); font-size: 11.5px; line-height: 1.45; }
+@media (min-width: 400px) { .lectura { font-size: 12.5px; } }
+.contador { display: grid; gap: 1px; }
+.contador strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.contador span:first-child strong { font: 700 24px/1.2 var(--titulos); }
+.punto { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
+.punto.evento { background: var(--g-historia); }
+.punto.foco { background: var(--g-incendios); width: 5px; height: 5px; margin-inline: 1.5px 7.5px; }
+[data-tema="oscuro"] .punto.evento { background: #ff8a4c; }
+[data-tema="oscuro"] .punto.foco { background: #ff6b5e; }
+
+/* El faro se dibuja en el mapa (js/portada.js), con el pie en su punto real. Acá va el haz, que sale de la linterna. */
+.faro { position: absolute; width: 0; height: 0; opacity: 0; transition: opacity 1.2s ease 1.2s; }
+.faro.a-la-vista { opacity: 1; }
+.faro .haz { display: none; }
+[data-tema="oscuro"] .faro .haz { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.faro .haz::before, .faro .haz::after {
+  content: ""; position: absolute; top: calc(var(--largo, 200px) * -0.08); width: var(--largo, 200px); height: calc(var(--largo, 200px) * 0.16);
+  background: linear-gradient(90deg, rgb(246 226 170 / 0.42), rgb(246 226 170 / 0));
+}
+.faro .haz::before { left: 0; clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+.faro .haz::after { right: 0; transform: scaleX(-1); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+@media (prefers-reduced-motion: no-preference) {
+  .faro .haz { animation: girar 9s linear infinite; }
+  @keyframes girar { 0%, 100% { transform: scaleX(1); opacity: 1; } 25% { transform: scaleX(0.02); opacity: 0.5; } 50% { transform: scaleX(-1); opacity: 1; } 75% { transform: scaleX(-0.02); opacity: 0.5; } }
+}
+
+/* Nombres de las nueve localidades: js/portada.js les busca lugar para que no se superpongan. */
+.localidades { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.localidades li {
+  position: absolute; opacity: 0; color: var(--tinta); font: 600 11.5px/1.15 var(--cuerpo); white-space: nowrap;
+  text-shadow: 0 0 2px var(--fondo), 0 0 3px var(--fondo), 0 0 4px var(--fondo), 0 0 6px var(--fondo), 0 1px 2px var(--fondo);
+}
+@media (min-width: 700px) { .localidades li { font-size: 13px; } }
+
+/* Balizas de las escolleras, con el color y el ritmo de la lista oficial de luces (DATOS.md, sección 46): la Norte, roja, da un
+   destello cada 3 segundos; la Sur, verde, queda 4 segundos prendida y 2 apagada. En el modo claro es de día: van apagadas. */
+.balizas { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.baliza { --luz: #ff2d4d; position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.baliza-sur { --luz: #2fe08a; }
+.baliza b { position: absolute; left: -2px; top: -9px; width: 4px; height: 10px; border-radius: 1px; background: #c62839; }
+.baliza-sur b { background: #12804c; }
+.baliza i { display: none; }
+.baliza .brillo { transform: scale(0.56); }
+.baliza b { transform: scale(0.72); transform-origin: 50% 90%; }
+.baliza-norte { z-index: 1; }                /* el destello rojo, por encima del resplandor verde */
+[data-tema="oscuro"] .baliza b { top: -7px; width: 3px; height: 8px; left: -1.5px; background: var(--mapa-limite); }
+[data-tema="oscuro"] .baliza i { display: block; position: absolute; }
+.baliza .brillo { left: -34px; top: -41px; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle, #fff 0 3.5%, var(--luz) 7% 9%, color-mix(in srgb, var(--luz) 60%, transparent) 15%, color-mix(in srgb, var(--luz) 22%, transparent) 34%, transparent 68%); }
+.baliza-norte .brillo { left: -26px; top: -33px; width: 52px; height: 52px; }
+/* El reflejo en el agua: franjas desparejas que se afinan hacia el mar. */
+.baliza .reflejo {
+  left: -10px; top: 2px; width: 20px; height: 58px;
+  background:
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--luz) 70%, transparent) 0 1.5px, transparent 3px 7px),
+    repeating-linear-gradient(177deg, color-mix(in srgb, var(--luz) 45%, transparent) 0 2px, transparent 4px 11px),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--luz) 30%, transparent), transparent);
+  -webkit-mask: radial-gradient(50% 100% at 50% 0, #000, transparent); mask: radial-gradient(50% 100% at 50% 0, #000, transparent);
+}
+@media (min-width: 1100px) { .baliza .brillo { transform: scale(0.76); } .baliza b { transform: none; } .baliza .reflejo { left: -12px; width: 24px; height: 84px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .baliza-norte i { animation: luz-norte 3s linear infinite; }
+  .baliza-sur i { animation: luz-sur 6s linear infinite; }
+  @keyframes luz-norte { 0%, 30%, 100% { opacity: 0; } 4%, 20% { opacity: 1; } }
+  @keyframes luz-sur { 0%, 70%, 100% { opacity: 0; } 4%, 65% { opacity: 1; } }
+}
+
+.bajada { order: 5; margin: 22px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 46ch; }
+.acciones { order: 4; display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 16px; }
+.aviso-legal { order: 6; margin: 16px 0 0; max-width: 62ch; color: var(--suave); font-size: 14.5px; }
+
+.oir-mar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 16px 0 12px;
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--superficie); color: var(--acento); font: 600 15.5px var(--cuerpo); cursor: pointer;
+}
+.oir-mar:hover { background: var(--acento-suave); }
+.oir-mar svg { width: 27px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.oir-mar .onda { opacity: 0.55; }
+.oir-mar .o1 { opacity: 1; }
+.oir-mar[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+.oir-mar[aria-pressed="true"] .onda { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .oir-mar[aria-pressed="true"] .onda { animation: mecer 2.4s ease-in-out infinite alternate; }
+  .oir-mar[aria-pressed="true"] .o2 { animation-delay: -0.8s; }
+  .oir-mar[aria-pressed="true"] .o3 { animation-delay: -1.6s; }
+  @keyframes mecer { from { transform: translateX(-2px); } to { transform: translateX(3px); } }
+}
+
+/* La presentación: la acción principal de la tapa. */
+.audio-presentacion {
+  order: 2; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 2px 14px;
+  max-width: 460px; margin-top: 16px; padding: 10px 18px 10px 10px;
+  border-radius: var(--radio); background: var(--acento); color: var(--sobre-acento);
+}
+.audio-presentacion audio { display: none; }
+.audio-presentacion button { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--sobre-acento); color: var(--acento); cursor: pointer; }
+.audio-presentacion button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.audio-presentacion .play { fill: currentColor; }
+.audio-presentacion button[aria-pressed="false"] .pausa, .audio-presentacion button[aria-pressed="true"] .play { display: none; }
+.audio-presentacion button:focus-visible { outline: 3px solid var(--sobre-acento); outline-offset: 3px; }
+.audio-presentacion-info { display: contents; }
+.audio-presentacion-etiqueta { grid-column: 2 / 4; font-size: clamp(13px, 4.2vw, 18px); font-weight: 600; white-space: nowrap; }
+@media (max-width: 350px) { .audio-presentacion { column-gap: 10px; padding-right: 10px; } }
+.audio-presentacion-tiempo { grid-area: 2 / 3; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.audio-presentacion-progreso { grid-area: 2 / 2; width: 100%; min-width: 0; height: 18px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.audio-presentacion-progreso::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(currentColor 0 0) 0 / var(--avance, 0%) 100% no-repeat color-mix(in srgb, currentColor 35%, transparent); }
+.audio-presentacion-progreso::-moz-range-track { height: 5px; border-radius: 3px; background: color-mix(in srgb, currentColor 35%, transparent); }
+.audio-presentacion-progreso::-moz-range-progress { height: 5px; border-radius: 3px; background: currentColor; }
+.audio-presentacion-progreso::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; margin-top: -5px; border-radius: 50%; background: currentColor; }
+.audio-presentacion-progreso::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: currentColor; }
+.audio-presentacion-progreso { color: inherit; }
+.audio-presentacion-progreso:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.audio-presentacion-error { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; }
+
+/* Viento medido en el puerto: la aguja señala de dónde viene. */
+.viento { flex: 1 1 290px; max-width: 460px; display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 12px 5px 7px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); font-size: 13px; line-height: 1.4; }
+.viento p { margin: 0; color: var(--suave); }
+.viento .viento-titulo { color: var(--tinta); font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+.viento-titulo span { white-space: nowrap; }
+.viento .viento-fuente { font-size: 12px; }
+.veleta { width: 74px; height: 74px; fill: none; stroke: var(--borde-fuerte); stroke-width: 1.8; }
+.veleta text { fill: var(--suave); stroke: none; font: 700 14px var(--cuerpo); text-anchor: middle; }
+.veleta .aguja { transform-origin: 50px 50px; transition: transform 1.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.veleta .aguja path { fill: var(--acento); stroke: none; }
+.viento.sin-lectura .aguja, .viento.calma .aguja { display: none; }
+.viento.sin-lectura .veleta circle { stroke-dasharray: 5 5; }
+@media (prefers-reduced-motion: reduce) { .veleta .aguja { transition: none; } }
+
+.margen-tapa { order: 7; margin: 22px 0 0; }
+
+@media (min-width: 1100px) {
+  .tapa {
+    grid-template-columns: minmax(0, 1fr) var(--guia); column-gap: clamp(32px, 4vw, 72px); align-items: start;
+    min-height: min(calc(100vh - var(--cabecera)), 940px); padding-block: clamp(26px, 5.4vh, 60px) 40px;
+  }
+  .tapa-texto { display: block; grid-column: 1; max-width: 600px; }
+  .audio-presentacion { margin-top: 22px; }
+  .viento { flex: 0 1 348px; }
+  .tapa h1 { font-size: clamp(56px, 5.4vw, 92px); width: max-content; }
+  .escena { position: absolute; inset: 0; height: auto; margin: 0; }
+  .lectura { left: auto; top: auto; }
+  .bajada { max-width: 34ch; margin-top: 18px; }
+  .acciones { margin-top: 12px; }
+  .aviso-legal { max-width: 52ch; margin: 10px 0 0 -10px; padding: 4px 10px; border-radius: var(--radio); background: color-mix(in srgb, var(--fondo) 80%, transparent); }
+  .margen-tapa { grid-column: 2; grid-row: 1; margin: 0; border-left: 0; padding-left: 26px; }
+  .margen-tapa::before { content: ""; position: absolute; left: 0; top: 0; height: var(--alto-guia, 190px); border-left: 1px solid var(--arena); }
+  .margen-tapa { position: relative; }
+  .margen-tapa .margen-fijo { position: static; }
+}
+
+/* ---------- Situación actual: alertas del SMN, observación y pronóstico ---------- */
+.arriba { display: grid; gap: 14px; }
+@media (min-width: 820px) { .arriba { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .observacion { grid-column: 1 / -1; grid-row: 1; } }
+.arriba > section { min-width: 0; padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); font-size: 15px; line-height: 1.5; }
+:where(.arriba > section > p) { margin: 0; }
+.arriba .alertas.con-vigente { border: 2px solid var(--smn-amarilla); padding: 17px 19px; }
+.arriba .alertas.con-vigente-alta { border-color: var(--smn-naranja); }
+.arriba .alertas:has(.sev-extrema) { border-color: var(--smn-roja); }
+/* La lectura propia va con borde de puntos, para que no se confunda con una alerta oficial. */
+.arriba .observacion { border-style: dashed; border-color: var(--borde-fuerte); }
+.alertas-titulo, .obs-titulo, .pron-titulo { margin: 0 0 10px; font-size: 20px; line-height: 1.2; }
+.obs-titulo, .alertas-sin-publicar { display: flex; align-items: center; gap: 9px; }
+.obs-icono, .motosierra { flex: none; color: var(--acento); }
+.obs-texto { margin: 0; }
+.alertas-caja > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-right: 26px; list-style: none; cursor: pointer; }
+.alertas-caja > summary::-webkit-details-marker { display: none; }
+.alertas-caja > summary .alertas-titulo { flex-basis: 100%; margin: 0; }
+.alertas-abrir { position: absolute; right: 4px; top: 5px; width: 9px; height: 9px; border: solid var(--suave); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s ease; }
+.alertas-caja[open] .alertas-abrir { transform: translateY(4px) rotate(225deg); }
+.alertas-caja[open] > summary > .alerta-dato { display: none; }
+.alerta-smn { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.alerta-dato { display: block; margin: 0; }
+.alertas-caja > .alerta-dato { margin-top: 10px; }
+.alerta-descripcion { margin-top: 6px; }
+.alerta-cabeza { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.alerta-evento { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; }
+.alerta-icono { flex: none; }
+.alerta-texto summary { cursor: pointer; color: var(--acento); }
+.alerta-cuando { color: var(--suave); }
+.alerta-xml, .alertas-nota, .obs-nota, .pron-nota { margin: 10px 0 0; color: var(--suave); font-size: 13px; line-height: 1.5; }
+/* El nivel se lee en el texto y en el ícono, y además en el color del SMN, igual en los dos modos. */
+.sev { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border: 1px solid transparent; border-radius: 6px; font-size: 13.5px; font-weight: 700; }
+.sev-signo { stroke: var(--sev-fondo, #fff); }
+.sev-menor, .sev-sd, .sev-aviso { border-color: var(--borde-fuerte); }
+.sev-moderada { background: var(--smn-amarilla); color: #241d00; }
+.sev-severa { --sev-fondo: var(--smn-naranja); background: var(--smn-naranja); color: #241000; }
+.sev-extrema { --sev-fondo: var(--smn-roja); background: var(--smn-roja); color: #fff; }
+
+.pron-cuerpo { display: grid; gap: 14px; }
+.pron-ahora { display: flex; align-items: center; gap: 14px; }
+.pron-ahora > div { display: grid; gap: 2px; }
+.pron-ahora > .pron-icono { width: 54px; height: 54px; }
+.pron-grados { font: 700 42px/1 var(--titulos); }
+.pron-viento, .pron-lluvia { display: inline-flex; align-items: center; gap: 4px; color: var(--suave); }
+.pron-dias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pron-dia .pron-lluvia .pron-icono { width: 12px; height: 12px; }
+.pron-dia { display: grid; justify-items: center; gap: 3px; padding: 10px 4px; border-radius: 8px; background: var(--superficie-2); font-variant-numeric: tabular-nums; text-align: center; }
+.pron-nombre { font-size: 13.5px; font-weight: 600; }
+.pron-temp { color: var(--suave); }
+.pron-temp b { color: var(--tinta); }
+.pron-lluvia { flex-wrap: wrap; justify-content: center; font-size: 12.5px; }
+
+/* ---------- Herramientas ---------- */
+.puertas { display: grid; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background: var(--borde); gap: 1px; }
+.puertas a { position: relative; display: flex; flex-direction: column; padding: 24px 26px 26px; background: var(--superficie); color: var(--tinta); text-decoration: none; }
+.puertas h3 { margin: 0 0 8px; font-size: clamp(23px, 2vw, 29px); font-weight: 700; }
+.puertas p { margin: 0 0 18px; color: var(--suave); max-width: 38ch; }
+.puertas .ir { margin-top: auto; color: var(--acento); font-weight: 600; }
+.puertas .ir::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform 0.2s ease; }
+.puertas a::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--arena); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+.puertas a:hover::after, .puertas a:focus-visible::after { transform: none; }
+.puertas a:hover .ir::after { transform: translateX(5px); }
+.puertas a:focus-visible { outline-offset: -3px; }
+@media (min-width: 700px) { .puertas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .puertas a { min-height: 208px; } }
+
+.externos { display: grid; gap: 12px; }
+@media (min-width: 700px) { .externos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.externos a { display: block; padding: 16px 20px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); font: 600 20px/1.3 var(--titulos); text-decoration: none; }
+.externos a:hover { border-color: var(--acento); }
+.externos small { display: block; margin-top: 2px; color: var(--suave); font: 400 14px/1.4 var(--cuerpo); }
+
+.idea { margin: 0 0 26px; max-width: 24ch; font: 700 clamp(28px, 3.4vw, 48px)/1.14 var(--titulos); text-wrap: balance; }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radio); background: var(--acento); color: var(--sobre-acento); font-weight: 600; text-decoration: none; }
+.boton:hover { background: var(--acento-fuerte); color: var(--sobre-acento); }
+@media (prefers-reduced-motion: reduce) { .puertas a::after, .puertas .ir::after, .alertas-abrir, .con-arena.titulo-listo h1 .letras { transition: none; } }
+.tapa-baja .margen-tapa .margen-detalle { display: none; }

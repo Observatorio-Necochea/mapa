@@ -1,0 +1,228 @@
+/* Páginas "Datos públicos sobre la seguridad" y "Accidentes de tránsito" (pedidos del Observatorio, 15 y 16/12/2026). Los
+ * colores, la letra y el margen derecho salen de css/base.css. El rosa queda reservado para los hechos de mayor pena:
+ * no se usa para alarmar con el resto ni en la página de tránsito. */
+.c1 { --c: var(--c1); } .c2 { --c: var(--c2); } .c3 { --c: var(--c3); } .c4 { --c: var(--c4); }
+.c5 { --c: var(--c5); } .c6 { --c: var(--c6); } .c0 { --c: var(--c0); }
+* { min-width: 0; }
+html { scroll-padding-top: 64px; }
+body { overflow-x: clip; }
+h1, h2, h3 { margin: 0; }
+h1 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; line-height: 1.05; }
+h2 { font-size: clamp(27px, 3vw, 38px); font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 20px; margin: 4px 0 10px; }
+.cifra { font-family: var(--titulos); font-weight: 600; line-height: 1.1; }
+.tramo { padding-block: clamp(30px, 4.4vw, 60px); }
+.tramo + .tramo { border-top: 1px solid var(--borde); }
+.tinte { background: var(--superficie-2); }
+.nota { color: var(--suave); margin-top: 0; max-width: 72ch; }
+.meta { color: var(--suave); font-size: 13px; }
+
+/* Secciones de la página: queda a la vista al bajar. */
+.barra { position: sticky; top: 0; z-index: 3; padding-inline: max(var(--orilla), env(safe-area-inset-left, 0px)); background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.secciones { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.secciones::-webkit-scrollbar { display: none; }
+.secciones a { flex: none; padding: 13px 0 11px; border-bottom: 2px solid transparent; color: var(--tinta); font-weight: 600; font-size: 15px; text-decoration: none; }
+.secciones a:hover { border-bottom-color: var(--arena); }
+
+/* Tapa: el total a la izquierda y los filtros en la columna del margen derecho. */
+.tapa > * { min-width: 0; }
+.volanta { margin: 0 0 12px; color: var(--suave); font-weight: 500; }
+.bajada { margin: 12px 0 0; max-width: 62ch; }
+/* Aviso de que no es la estadística oficial (pedido del Observatorio, 22/12/2026): recuadro suave, sin rojo. */
+.recuadro { margin: 12px 0 0; max-width: 62ch; padding: 12px 14px; background: var(--superficie); border: 1px solid var(--borde); border-left: 4px solid var(--c1); border-radius: 10px; }
+.recuadro strong { font-weight: 700; }
+.cifra { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 18px 0 6px; }
+#total { font-size: clamp(64px, 12vw, 128px); font-weight: 700; letter-spacing: -0.02em; }
+#total-texto { font-size: clamp(18px, 2.2vw, 24px); }
+.resumen { margin: 0; max-width: 62ch; color: var(--suave); }
+.filtros { display: grid; gap: 12px; background: var(--superficie); padding: 18px; border-radius: var(--radio); border: 1px solid var(--borde); }
+.filtros label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.filtros .casilla { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.filtros .casilla input { width: 22px; min-height: 22px; accent-color: var(--acento); }
+select, input, button { font: 16px var(--cuerpo); min-height: 44px; border-radius: 10px; border: 1px solid var(--borde); background: var(--superficie); color: var(--tinta); padding: 8px 12px; width: 100%; }
+button { cursor: pointer; background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); font-weight: 600; }
+button:hover { background: var(--acento-fuerte); }
+button.suave { background: transparent; color: var(--acento); border-color: var(--borde-fuerte); }
+button.suave:hover { background: var(--acento-suave); }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+.panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; }
+.panel.ancho { grid-column: 1 / -1; }
+.columnas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 10px; height: 220px; padding-top: 22px; }
+.col { all: unset; cursor: pointer; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100%; text-align: center; font-size: 13px; }
+.col .n { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 15px; }
+.col .torre { align-self: end; display: flex; flex-direction: column-reverse; gap: 2px; border-radius: 6px 6px 0 0; overflow: hidden; transition: opacity 0.15s; }
+.col .torre i { display: block; background: var(--c, var(--acento)); min-height: 2px; flex: none; }
+.col .graves { display: block; min-height: 1.3em; color: var(--rosa-tinta); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.col .rotulo { padding-top: 6px; color: var(--suave); white-space: nowrap; }
+/* Sin fondo al pasar el puntero: el de los botones comunes (button:hover) taparía el número. */
+.col:hover { background: none; }
+.col:hover .torre, .col:focus-visible .torre { opacity: 0.8; }
+.col:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+.col.activa .rotulo { color: var(--tinta); font-weight: 700; text-decoration: underline var(--acento) 3px; text-underline-offset: 4px; }
+.columnas.con-filtro .col:not(.activa) .torre { opacity: 0.35; }
+.leyenda + .nota { margin: 12px 0 0; font-size: 14px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave); margin: 10px 0 0; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--acento); vertical-align: -1px; margin-right: 6px; }
+.leyenda i.rosa { background: var(--rosa); }
+.leyenda i[class^="c"] { background: var(--c); }
+.leyenda .marca-rosa { color: var(--rosa); margin-right: 6px; }
+.barras { display: grid; gap: 8px; }
+.fila { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 2.6em; gap: 10px; align-items: center; font-size: 14px; }
+.fila button { all: unset; cursor: pointer; line-height: 1.25; }
+.fila button:hover, .fila button:focus-visible { color: var(--acento); text-decoration: underline; }
+.fila button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.pista { background: var(--superficie-2); border-radius: 4px; height: 16px; display: flex; overflow: hidden; }
+.pista span { display: block; height: 100%; background: var(--c, var(--acento)); }
+.pista span.rosa { margin-right: 2px; }
+.fila[class*=" c"] > button::before, .fila[class*=" c"] > span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 7px; vertical-align: 0; }
+.volver { width: auto; min-height: 36px; padding: 4px 12px; font-size: 14px; margin: -4px 0 10px; }
+.pista span.rosa { background: var(--rosa); }
+.fila.activa button { font-weight: 700; text-decoration: underline var(--acento) 3px; }
+.fila b { text-align: end; font-variant-numeric: tabular-nums; }
+/* Torta (anillo) del reparto por partido: pocas porciones, cada una filtra al tocarla. */
+.torta { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.torta svg { width: 150px; height: 150px; display: block; }
+.torta circle.tajada { fill: none; stroke-width: 26; cursor: pointer; pointer-events: stroke; transition: opacity 0.2s ease; }
+.torta .t0 { stroke: var(--tinta); } .torta .t1 { stroke: var(--suave); } .torta .t2 { stroke: var(--borde); } .torta .t3 { stroke: var(--superficie-2); }
+.torta .apagada { opacity: 0.3; }
+.torta text { fill: var(--tinta); font-family: var(--titulos); font-weight: 700; text-anchor: middle; }
+.torta ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.torta li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.torta li i { width: 14px; height: 14px; border-radius: 3px; display: block; }
+.torta li .t0 { background: var(--tinta); } .torta li .t1 { background: var(--suave); } .torta li .t2 { background: var(--borde); } .torta li .t3 { background: var(--superficie-2); border: 1px solid var(--borde); }
+.torta li button { all: unset; cursor: pointer; line-height: 1.25; }
+.torta li button:hover, .torta li button:focus-visible { color: var(--acento); text-decoration: underline; }
+.torta li button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.torta li.activa button { font-weight: 700; text-decoration: underline var(--acento) 3px; }
+.torta li b { font-variant-numeric: tabular-nums; }
+.torta li small { color: var(--suave); font-weight: 400; }
+.mas { margin-top: 12px; width: auto; min-height: 40px; }
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
+.ind { border-top: 3px solid var(--tinta); padding-top: 10px; }
+.ind.rosa { border-color: var(--rosa); }
+.ind strong { display: block; font: 700 clamp(26px, 4vw, 38px)/1 var(--titulos); }
+.ind span { font-size: 14px; color: var(--suave); }
+
+/* Informe del mes */
+.informe { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 18px 32px; align-items: start; }
+.informe label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.informe-cuerpo p { margin: 0 0 12px; max-width: 70ch; }
+.informe-cuerpo ul { margin: 0 0 12px; padding-left: 1.2em; max-width: 70ch; }
+.informe-texto { border-left: 3px solid var(--tinta); padding-left: 14px; }
+.informe-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 16px; }
+.informe-audio button { font: inherit; font-weight: 600; padding: 8px 16px; border: 2px solid var(--tinta); border-radius: 999px; background: transparent; color: var(--tinta); cursor: pointer; }
+.informe-audio button::before { content: "\25B6"; margin-right: 8px; font-size: 0.85em; }
+.informe-audio audio { width: 100%; max-width: 32em; }
+
+/* Listado */
+.lista { list-style: none; padding: 0; display: grid; gap: 12px; margin: 0; }
+.hecho { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px 18px; display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 20px; }
+.hecho.grave { border-left: 5px solid var(--rosa); }
+.hecho .cuando { font-variant-numeric: tabular-nums; }
+.hecho .cuando b { display: block; font: 700 18px var(--titulos); }
+.hecho .cuando small { display: block; color: var(--suave); font-size: 13px; line-height: 1.35; }
+.hecho h3 { margin: 0 0 4px; font-size: 19px; }
+.familia { margin: 0 0 2px !important; font-size: 13px; font-weight: 600; color: var(--suave); text-transform: uppercase; letter-spacing: 0.03em; }
+.familia i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 7px; vertical-align: 0; }
+.hecho p { margin: 6px 0; }
+.lugar { color: var(--suave); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.chips li { font-size: 13px; border: 1px solid var(--borde); border-radius: 14px; padding: 2px 10px; }
+.chips li.grave { border-color: var(--rosa); background: var(--rosa-fondo); color: #fff; font-weight: 600; }
+.chips li.borrador { border-style: dashed; }
+.fuentes { font-size: 14px; margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.enlace { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 3px; cursor: pointer; }
+.enlace:hover { background: none; color: var(--acento); text-decoration-thickness: 2px; }
+.enlace:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 2px; }
+.vacio { font-weight: 600; }
+.casos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.caso { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px 18px; }
+.caso.grave { border-left: 5px solid var(--rosa); }
+.caso h3 { margin: 0 0 8px; }
+.caso ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.caso li { border-top: 1px solid var(--borde); padding-top: 10px; font-size: 15px; }
+.caso li p { margin: 4px 0; }
+.metodo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 36px; }
+.metodo p { margin: 0 0 12px; max-width: 68ch; }
+.pie-pagina { margin: 0; padding-block: 16px; border-top: 1px solid var(--borde); color: var(--suave); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .graficos, .informe { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .hecho { grid-template-columns: minmax(0, 1fr); }
+  .fila { grid-template-columns: minmax(0, 1fr) 2.6em; }
+  .fila .pista { grid-column: 1 / -1; grid-row: 2; }
+  .torta { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .torta ul { width: 100%; }
+  .columnas { height: 200px; gap: 3px; }
+  .columnas .col { font-size: 11px; letter-spacing: -0.02em; }
+  .columnas .col .n { font-size: 12.5px; }
+  .columnas .col .graves { font-size: 10.5px; white-space: nowrap; letter-spacing: -0.06em; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Página "Datos sobre seguridad vial" (seguridad-vial.html, pedido del Observatorio, 16/12/2026: página aparte).
+   Usa los mismos gráficos y listado que la página de delitos; el color es por tipo de siniestro. Sin rosa:
+   queda para los delitos de mayor pena. */
+#sv-total { font-size: clamp(64px, 12vw, 128px); font-weight: 700; letter-spacing: -0.02em; }
+#sv-total-texto { font-size: clamp(18px, 2.2vw, 24px); }
+.chips li.fatal { border-color: var(--tinta); background: var(--tinta); color: var(--superficie); font-weight: 600; }
+.ind.fatal { border-color: var(--suave); }
+
+/* Mapa oficial SAT-MV (2017-2025) en seguridad-vial.html */
+.sat-controles { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; margin: 14px 0 12px; }
+.sat-controles label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.sat-controles select { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--tinta); }
+.sat-resumen { margin: 0; font-size: 14px; color: var(--suave); font-weight: 600; padding-bottom: 8px; }
+.sat-mapa { width: 100%; height: clamp(360px, 58vh, 560px); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background: var(--superficie); z-index: 1; }
+.sat-popup { font-size: 13px; line-height: 1.4; min-width: 190px; }
+.sat-popup strong { display: block; margin-bottom: 6px; color: var(--tinta); }
+.sat-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; }
+.sat-popup dt { font-weight: 600; color: var(--suave); }
+.sat-popup dd { margin: 0; }
+.sat-popup-fuente { margin: 0; font-size: 11px; color: var(--suave); }
+
+/* Botón que lleva a una página aparte (pedido del Observatorio, 16/12/2026: cada botón, una página). */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border-radius: 10px; background: var(--acento); color: var(--sobre-acento); font-weight: 600; text-decoration: none; }
+.boton:hover { text-decoration: underline; }
+.boton:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* Botón flotante y panel "Datos oficiales abiertos" (seguridad-vial.html, pedido del Observatorio, 23/12/2026) */
+.cifra-media { font-size: clamp(40px, 7vw, 60px); font-weight: 700; letter-spacing: -0.02em; }
+.of-boton { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: auto; min-height: 48px; padding: 12px 20px; border: 2px solid var(--superficie); border-radius: 999px; background: var(--acento); color: var(--sobre-acento); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); }
+.of-boton:focus-visible, .of-cerrar:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.of-boton[hidden] { display: none; }
+.of-panel { box-sizing: border-box; width: min(680px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--borde); background: var(--superficie); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; }
+.of-panel::backdrop { background: rgb(0 0 0 / 0.5); }
+.of-cabeza { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px; background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.of-cabeza h2 { font-size: 22px; }
+.of-cerrar { flex: none; width: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--borde); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.of-cerrar:hover { background: var(--superficie-2); }
+.of-cuerpo { padding: 16px 20px 40px; }
+.of-cuerpo section { padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--borde); }
+.of-cuerpo h3 { font-size: 20px; }
+.of-cuerpo p { margin: 12px 0 0; }
+.of-cuerpo .barras { margin: 12px 0; }
+.of-cuerpo ul { margin: 12px 0 0; padding-left: 20px; }
+.of-cuerpo li { margin-bottom: 8px; overflow-wrap: anywhere; }
+body:has(.of-boton) .pie { padding-bottom: 100px; }
+html:has(.of-panel[open]) { overflow: hidden; }
+@media print { .of-boton { display: none; } }
+
+/* Filtros: en el celular van plegados, para que los datos queden cerca (pedido del Observatorio, 31/12/2026). */
+.filtros-caja > summary { display: none; }
+@media (max-width: 1099px) {
+  .filtros-caja { margin-top: 22px; }
+  .filtros-caja > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--superficie); font-weight: 600; cursor: pointer; list-style: none; }
+  .filtros-caja > summary::-webkit-details-marker { display: none; }
+  .filtros-caja > summary::after { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .filtros-caja[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .filtros-caja[open] > summary { margin-bottom: 10px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) { .filtros { grid-template-columns: 1fr 1fr; } .filtros button { align-self: end; } }
+@media (min-width: 1100px) { .tapa > .filtros-caja { grid-column: 2; grid-row: 1; } }
+.subtitulo { margin-top: 22px; }

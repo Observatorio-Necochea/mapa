@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es-AR" data-tema="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Datos públicos sobre la seguridad · Observatorio Necochea</title>
+  <meta name="description" content="Hechos delictivos publicados por la prensa y novedades de causas judiciales del departamento judicial Necochea (Necochea, Lobería y San Cayetano), clasificados con las categorías del Ministerio Público Fiscal de la provincia de Buenos Aires. Información pública ordenada para colaborar con la gestión de la política pública de seguridad.">
+  <meta name="theme-color" content="#04121a">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <script src="js/tema.js"></script>
+  <script src="js/ancla.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/seguridad.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <!-- Sección pedida por el Observatorio el 15/12/2026. Datos: docs/datos/seguridad.json, armado con
+       scripts/armar_seguridad.py desde la planilla del relevamiento (DATOS.md, sección 38).
+       Reglas: sin nombres de personas, sin domicilios ni mapa de puntos, solo fuentes públicas. -->
+</head>
+<body>
+<!-- menu:inicio (lo escribe scripts/armar_menu.py) -->
+<nav class="sitio" aria-label="Secciones del sitio">
+  <a class="sitio-marca" href="./"><img src="iconos/marca-barra.svg" width="32" height="32" alt=""><b>Observatorio <span>Necochea</span></b></a>
+  <div class="sitio-lista"><a href="mapa.html">Riesgo</a><a href="playa.html">Playa</a><a href="seguridad.html" aria-current="page">Seguridad</a><a href="seguridad-vial.html">Accidentes de tránsito</a><a href="metodologia.html">Metodología</a></div>
+  <button class="sitio-tema" type="button" aria-label="Pasar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+  <details class="sitio-menu"><summary aria-expanded="false"><span class="rayas" aria-hidden="true"></span><span class="rotulo-mas">Más</span></summary>
+    <div class="sitio-hoja">
+      <p data-principal="true">Mapas</p>
+      <a href="mapa.html" data-principal="true">Gestión del riesgo<small>Inundaciones, incendios, puerto e industria</small></a>
+      <a href="playa.html" data-principal="true">Servicios de playa<small>Guardavidas, salud y viento</small></a>
+      <p data-principal="true">Datos</p>
+      <a href="seguridad.html" data-principal="true" aria-current="page">Seguridad<small>Hechos publicados y causas</small></a>
+      <a href="seguridad-vial.html" data-principal="true">Accidentes de tránsito<small>Siniestros en el partido</small></a>
+      <p>El Observatorio</p>
+      <a href="observatorio.html" class="sitio-acerca">¿Qué es el Observatorio Necochea?</a>
+      <a href="metodologia.html" data-principal="true">Metodología y fuentes<small>Cómo se arma y de dónde sale cada dato</small></a>
+      <a href="metodologia.html#contacto">Contacto y correcciones</a>
+      <a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a>
+    </div>
+  </details>
+</nav>
+<!-- menu:fin -->
+<nav class="barra" aria-label="En esta página">
+  <div class="secciones">
+    <a href="#graficos">Gráficos</a><a href="#informe">Informe del mes</a><a href="#hechos">Hechos</a><a href="#causas">Causas</a><a href="#metodologia">Qué mide y qué no</a>
+  </div>
+</nav>
+
+<header class="tramo tinte tapa">
+  <div>
+    <p class="volanta">Departamento judicial Necochea: Necochea, Lobería y San Cayetano · <span id="periodo">enero a diciembre de 2026</span></p>
+    <h1>Datos públicos sobre la seguridad</h1>
+    <p class="bajada">Hechos delictivos publicados por la prensa local y novedades de causas judiciales, ordenados con las categorías del <a href="https://www.mpba.gob.ar/estadisticas" target="_blank" rel="noopener">Ministerio Público Fiscal de la provincia de Buenos Aires (MPBA)</a>.</p>
+    <p class="recuadro"><strong>No es la estadística oficial.</strong> Es información pública reunida en un solo lugar para colaborar con la gestión de la política pública de seguridad.</p>
+    <p class="cifra"><span id="total">0</span><span id="total-texto">hechos</span></p>
+    <p id="resumen" class="resumen" aria-live="polite"></p>
+  </div>
+  <details class="filtros-caja" open>
+  <summary>Filtrar los datos</summary>
+  <form id="filtros" class="filtros" aria-label="Filtros">
+    <label for="f-partido">Partido
+      <select id="f-partido"><option value="">Los tres partidos</option><option>Necochea</option><option>Lobería</option><option>San Cayetano</option></select>
+    </label>
+    <label for="f-mes">Mes
+      <select id="f-mes"></select>
+    </label>
+    <label for="f-grupo">Categoría de hecho
+      <select id="f-grupo"><option value="">Todas las categorías</option></select>
+    </label>
+    <label for="f-categoria">Tipo de hecho
+      <select id="f-categoria" disabled><option value="">Elegí primero una categoría</option></select>
+    </label>
+    <label for="f-estado">Qué hechos
+      <select id="f-estado"><option value="ver">Solo verificados</option><option value="">Todos (incluye los de una sola fuente)</option></select>
+    </label>
+    <label class="casilla" for="f-grave"><input id="f-grave" type="checkbox"> Solo los de mayor pena</label>
+    <label for="f-texto">Buscar en el texto
+      <input id="f-texto" type="search" placeholder="moto, comercio, Quequén..." autocomplete="off">
+    </label>
+    <button type="button" id="f-limpiar">Limpiar filtros</button>
+  </form>
+  </details>
+  <script>if (matchMedia("(max-width: 1099px)").matches) document.querySelector(".filtros-caja").open = false;</script>
+</header>
+
+<main>
+  <section id="graficos" class="tramo">
+    <div>
+      <h2>Cómo se reparten</h2>
+      <p class="nota">Tocá una barra para filtrar todo por ese mes, categoría, tipo o partido; tocala de nuevo para sacar el filtro. Cada categoría de hecho tiene su color; el rosa queda solo para los hechos de mayor pena.</p>
+      <div class="graficos">
+        <div class="panel ancho">
+          <h3>Por mes</h3>
+          <div id="g-meses" class="columnas" role="group" aria-label="Hechos por mes"></div>
+          <p id="g-meses-leyenda" class="leyenda"></p>
+          <p id="g-meses-parcial" class="nota" hidden></p>
+        </div>
+        <div class="panel">
+          <h3 id="g-categoria-titulo">Por categoría de hecho</h3>
+          <button type="button" id="g-categoria-volver" class="volver suave" hidden>Volver a todas las categorías</button>
+          <div id="g-categoria" class="barras"></div>
+          <button type="button" id="g-categoria-mas" class="mas suave" hidden>Ver todas las categorías</button>
+        </div>
+        <div class="panel">
+          <h3>Por partido</h3>
+          <div id="g-partido" class="torta"></div>
+          <h3 class="subtitulo">Por modalidad</h3>
+          <div id="g-modalidad" class="barras"></div>
+        </div>
+      </div>
+      <div id="indicadores" class="indicadores"></div>
+    </div>
+    <aside class="margen" data-dibujo="puente" aria-label="Guía de lectura">
+      <div class="margen-fijo">
+        <p class="margen-frase">Las barras también son botones.</p>
+        <p class="margen-detalle">Tocá una y toda la página se acomoda a ese filtro.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="informe" class="tramo tinte">
+    <div>
+      <h2>Informe del mes</h2>
+      <div class="informe">
+        <label for="i-mes">Mes del informe
+          <select id="i-mes"></select>
+        </label>
+        <div id="informe-cuerpo" class="informe-cuerpo" aria-live="polite"></div>
+      </div>
+    </div>
+    <aside class="margen" data-dibujo="faro" aria-label="Guía de lectura">
+      <div class="margen-fijo">
+        <p class="margen-frase">Un mes, contado en pocas líneas.</p>
+        <p class="margen-detalle">Elegí otro mes en la lista y cambia el texto.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="hechos" class="tramo">
+    <div>
+      <h2>Hechos</h2>
+      <p class="nota">Del más reciente al más antiguo. La fecha es la del hecho; "aprox." indica que solo se conoce un rango. Los de mayor pena en el Código Penal llevan un borde rosa.</p>
+      <ol id="lista" class="lista"></ol>
+      <p id="vacio" class="vacio" hidden>Ningún hecho coincide con estos filtros.</p>
+      <button type="button" id="lista-mas" class="mas" hidden>Ver más hechos</button>
+    </div>
+    <aside class="margen" data-dibujo="parque" aria-label="Guía de lectura">
+      <div class="margen-fijo">
+        <p class="margen-frase">Detrás de cada hecho hay una nota publicada.</p>
+        <p class="margen-detalle">Los de mayor pena llevan un borde rosa.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="causas" class="tramo tinte">
+    <div>
+      <h2>Novedades de causas</h2>
+      <p class="nota">Detenciones, juicios y avances de causas publicados <span id="periodo-causas">entre enero y diciembre de 2026</span>, agrupados por causa. Pueden ser de hechos anteriores y no suman a los totales de arriba. Se filtran por partido, por el texto buscado y por la marca de mayor pena.</p>
+      <div id="novedades-lista" class="casos"></div>
+      <button type="button" id="causas-mas" class="mas" hidden>Ver más causas</button>
+    </div>
+    <aside class="margen" aria-label="Guía de lectura">
+      <div class="margen-fijo">
+        <p class="margen-frase">Una detención no es una condena.</p>
+        <p class="margen-detalle">Toda persona es inocente hasta que una sentencia firme diga lo contrario.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="metodologia" class="tramo">
+    <div>
+      <h2>Qué mide esta base y qué no</h2>
+      <div class="metodo">
+        <p><strong>Mide lo que se publica, no todo lo que pasa.</strong> Cada fila sale de una nota de prensa o de una novedad judicial difundida en público. Los hechos que no se denuncian, o que se denuncian y no llegan a los medios, quedan afuera: es la cifra negra. Por eso estas cantidades no son la estadística oficial de investigaciones penales preparatorias del <a href="https://www.mpba.gob.ar/estadisticas" target="_blank" rel="noopener">Ministerio Público Fiscal de la provincia de Buenos Aires (MPBA)</a>, aunque usan sus mismas categorías. No hay que confundirlo con el Ministerio Público Fiscal de la Nación, que es otro organismo e interviene en las causas federales: cuando una causa es de ese fuero, el registro nombra al juzgado o a la fiscalía federal. Una suba o una baja de un mes a otro puede deberse a cuánto se publicó y no a cuánto ocurrió.</p>
+        <p><strong>Para qué sirve.</strong> Es un aporte informativo para la gestión de la política pública de seguridad: ver qué tipos de hechos aparecen, cuándo y dónde, y seguir las causas. No juzga a personas ni a instituciones.</p>
+        <p><strong>Fuentes.</strong> <span id="m-fuentes"></span> Las notas se revisaron una por una; las que no contaban un delito del departamento judicial quedaron afuera. La página de Facebook Dray fotos se leyó completa de septiembre a diciembre: esos meses tienen una fuente más que los otros, y conviene tenerlo en cuenta al compararlos.</p>
+        <p><strong>Qué es un hecho verificado.</strong> Un hecho pasa de borrador a verificado si lo cuenta una fuente judicial u oficial o al menos dos medios distintos (dos notas del mismo medio cuentan como uno), si tiene una categoría asignada y si sus datos obligatorios están completos. Los que publicó un solo medio se ven con la opción "Todos" y llevan la marca "una sola fuente". <span id="m-ver"></span></p>
+        <p><strong>Hechos de mayor pena.</strong> Se destacan en rosa los hechos cuya figura tiene en el Código Penal una escala máxima de 15 años de prisión o más: homicidio (art. 79, de ocho a veinticinco años, y art. 80, perpetua), robo con armas (art. 166, inc. 2, de cinco a quince años, un tercio más con arma de fuego) y abuso sexual con acceso carnal o agravado (art. 119, de seis a quince y de ocho a veinte años). La marca sale de la categoría o de la calificación que informó la fuente, no de una sentencia. El resto se muestra sin destacar.</p>
+        <p><strong>"Robo" en la prensa.</strong> Los medios suelen llamar robo a cualquier sustracción. Para el Código Penal hay robo solo si hubo fuerza en las cosas o violencia, amenaza o arma contra la persona; si no, es hurto. <span id="m-robo"></span></p>
+        <p><strong>Cómo se fija la fecha.</strong> Si varios medios dan el día del hecho por su cuenta y al menos dos de tres coinciden, esa es la fecha. Si repiten la misma frase, se presume que copian un mismo parte policial y no cuenta como coincidencia. Cuando hay una sola fuente o los medios no coinciden, se anota un rango (desde y hasta) y el hecho cuenta en el mes en que se conoció. <span id="m-fechas"></span></p>
+        <p><strong>Qué no muestra.</strong> No hay mapa ni domicilios, barrios o calles: es un estudio de conjunto, no una ubicación de casos. No aparecen nombres de personas: cuando el título de una nota nombra a alguien, el nombre se reemplaza por "[nombre omitido]". Cada nota se abre al tocar su título o su medio, pero la dirección no se muestra en la página, porque muchas llevan el nombre de una persona o un domicilio.</p>
+        <p><strong>Víctimas menores de edad.</strong> En los delitos contra la integridad sexual con víctimas menores de edad, el parentesco, la edad, el lugar o el enlace a una nota pueden alcanzar para saber quién es la víctima, aunque no haya nombres. Por eso esos registros cuentan en los totales y los gráficos, pero se publican sin relato, medio, enlace ni día (Ley 26.061, art. 22). El resguardo es la excepción y tiene una regla fija: se aplica solo si hay un delito sexual, una víctima menor de edad que podría ser identificada o una intimidad grave expuesta. Todo lo demás se publica con el enlace a sus notas. <span id="m-resguardo"></span> Las fuentes están registradas y pueden consultarse con fines de investigación, caso por caso, escribiendo a <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a>.</p>
+        <p><strong>Correcciones y pedidos.</strong> Si un registro tiene un error, o si te menciona o te identifica y querés que se rectifique, se actualice o se suprima, escribí a <a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a> con el código o el enlace del registro (Ley 25.326, art. 16).</p>
+        <p><strong>Hechos múltiples.</strong> Si un mismo episodio afectó a varios comercios o víctimas, va una fila por cada uno, unidas por un código de serie.</p>
+      </div>
+    </div>
+    <aside class="margen" data-dibujo="silo" aria-label="Guía de lectura">
+      <div class="margen-fijo">
+        <p class="margen-frase">Antes de citar un número, leé esta parte.</p>
+        <p class="margen-detalle">Acá está qué cuenta la base y qué queda afuera.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<p class="tramo pie-pagina" id="pie"></p>
+<!-- pie:inicio (lo escribe scripts/armar_menu.py) -->
+<footer class="pie">
+  <div class="pie-grilla">
+    <section>
+      <h2>Documentación</h2>
+      <ul>
+        <li><a href="metodologia.html">Metodología y fuentes</a></li>
+        <li><a href="observatorio.html">¿Qué es el Observatorio?</a></li>
+        <li><a href="https://github.com/Observatorio-Necochea/mapa/blob/main/BIBLIOGRAFIA.md" target="_blank" rel="noopener">Bibliografía</a></li>
+        <li><a href="metodologia.html#aviso-legal">Aviso legal y responsabilidad</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Transparencia y código abierto</h2>
+      <ul>
+        <li><a href="https://github.com/Observatorio-Necochea/mapa" target="_blank" rel="noopener">Repositorio del proyecto</a></li>
+        <li><a href="https://github.com/Observatorio-Necochea/mapa/tree/main/rendicion-de-cuentas" target="_blank" rel="noopener">Rendición de cuentas</a></li>
+      </ul>
+      <p>Sin pauta publicitaria. Sostenido con donaciones voluntarias.</p>
+      <p>Código bajo licencia MIT.</p>
+    </section>
+    <section>
+      <h2>Contacto y emergencias</h2>
+      <p><a href="mailto:observatorionecochea@proton.me">observatorionecochea@proton.me</a></p>
+      <p>No recibe denuncias. Para emergencias:</p>
+      <p class="telefonos">911 Policía / Emergencias · 100 Bomberos · 103 Defensa Civil · 107 Salud</p>
+    </section>
+  </div>
+</footer>
+<!-- pie:fin -->
+
+<script src="js/seguridad.js"></script>
+<script>
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+<script src="js/menu.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/margen.js"></script>
+</body>
+</html>

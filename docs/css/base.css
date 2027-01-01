@@ -1,0 +1,239 @@
+/* Colores, letra y piezas comunes de todo el sitio (pedido del Observatorio, 31/12/2026: una sola paleta, con modo claro y
+ * modo oscuro). Todas las páginas lo cargan primero. Los colores se cambian acá y en ningún otro lado.
+ * El modo por defecto es el oscuro (pedido del Observatorio, 01/01/2027): cada página trae data-tema="oscuro" en <html>. El
+ * claro lo elige cada persona con el botón de la barra (js/tema.js). No se sigue la preferencia del aparato. */
+@font-face {
+  font-family: "Josefin Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../vendor/josefin-sans/josefin-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Josefin Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../vendor/josefin-sans/josefin-sans-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  /* Superficies y texto: agua clara, papel y tinta de petróleo. */
+  --fondo: #f5f9fa;
+  --superficie: #ffffff;
+  --superficie-2: #e7f1f4;
+  --tinta: #0c2b38;
+  --suave: #476270;
+  --borde: #cbdce2;
+  --borde-fuerte: #6d8995;
+  /* Acento (enlaces, botones, foco) y arena (detalles, nunca texto chico sobre claro). */
+  --acento: #0b5f7d;
+  --acento-fuerte: #084a62;
+  --acento-suave: #dcedf2;
+  --sobre-acento: #ffffff;
+  --arena: #d9bf8c;
+  --arena-tinta: #7a5a21;
+  /* Barra del sitio: igual en los dos modos, para que la marca se reconozca. */
+  --barra: #0a3445;
+  --barra-2: #17495c;
+  --barra-tinta: #f0f6f8;
+  --barra-suave: #a9c7d1;
+  --barra-arena: #dcc9a3;
+  /* Avisos y estados. */
+  --aviso: #6b4700;
+  --aviso-fondo: #fdf3d8;
+  --aviso-borde: #d9a514;
+  --peligro: #8c1c1c;
+  --peligro-fuerte: #b91c1c;
+  --peligro-fondo: #fdeeec;
+  --bien: #1f5f2c;
+  --bien-fondo: #e2f1e6;
+  --colaborar: #c2410c;
+  --colaborar-hover: #9a3412;
+  --pendiente: #66727a;
+  /* Niveles del SMN: el color es el nombre de la alerta y no cambia de sentido entre modos. */
+  --smn-amarilla: #ffd83d;
+  --smn-naranja: #f58220;
+  --smn-roja: #c8102e;
+  /* Colores de grupo de los botones y las marcas del mapa (decisión del Observatorio, 08/11/2026). */
+  --g-inundaciones: #1d6fb8;
+  --g-incendios: #b91c1c;
+  --g-industria: #5b3a8c;
+  --g-expuestos: #475569;
+  --g-vulnerabilidad: #a3245e;
+  --g-respuesta: #15803d;
+  --g-historia: #c2410c;
+  /* Gráficos de seguridad y de tránsito: un color por categoría (paleta revisada para daltonismo). El rosa queda
+     reservado para los hechos de mayor pena. */
+  --rosa: #ff2e7e;
+  --rosa-tinta: #b81254;
+  --rosa-fondo: #c8135c;
+  --c1: #257de0;
+  --c2: #f47230;
+  --c3: #00b894;
+  --c4: #f2a600;
+  --c5: #6a4ce2;
+  --c6: #a0522d;
+  --c0: #8a99a1;
+  /* Dibujos del pronóstico. */
+  --p-sol: #d98a00;
+  --p-luna: #5d6f9a;
+  --p-nube: #6d8793;
+  --p-lluvia: #1f78b8;
+  --p-rayo: #c98500;
+  --p-hielo: #4a93b5;
+  --p-viento: #3d8296;
+  --sombra: 0 2px 8px rgb(8 40 54 / 0.18);
+  --radio: 10px;
+  --cabecera: 56px;
+  --titulos: "Josefin Sans", "Century Gothic", system-ui, sans-serif;
+  --cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Márgenes de página: a la izquierda y a la derecha, y la columna que guía la lectura en la computadora. */
+  --orilla: clamp(16px, 4vw, 64px);
+  --guia: clamp(230px, 21vw, 340px);
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #071a23;
+  --superficie: #0d2631;
+  --superficie-2: #12323f;
+  --tinta: #e8f1f3;
+  --suave: #a8c0c9;
+  --borde: #25485a;
+  --borde-fuerte: #6f93a2;
+  --acento: #7fd0e6;
+  --acento-fuerte: #a9e2f1;
+  --acento-suave: #123c4c;
+  --sobre-acento: #06222e;
+  --arena: #dcc598;
+  --arena-tinta: #e3cb9c;
+  --barra: #04121a;
+  --barra-2: #12323f;
+  --aviso: #f3dba0;
+  --aviso-fondo: #33290f;
+  --aviso-borde: #c9992a;
+  --peligro: #ffc9c4;
+  --peligro-fuerte: #ff8a80;
+  --peligro-fondo: #3b1717;
+  --bien: #a9dcb4;
+  --bien-fondo: #143524;
+  --pendiente: #93a5ae;
+  --rosa-tinta: #ff7dad;
+  --c1: #338ced;
+  --c2: #e76624;
+  --c3: #00a888;
+  --c4: #d28e05;
+  --c5: #9887ef;
+  --c6: #b0603c;
+  --c0: #6f8893;
+  --p-sol: #f6c445;
+  --p-luna: #e8dcc0;
+  --p-nube: #c9d4dc;
+  --p-lluvia: #4fb3ff;
+  --p-rayo: #ffd23f;
+  --p-hielo: #dcfbff;
+  --p-viento: #9fd8e6;
+  --sombra: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fondo); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.6 var(--cuerpo); overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+a { color: var(--acento); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--acento-fuerte); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Estado de la obra: el texto lo fijó el Observatorio (15/12/2026). */
+.en-construccion { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: var(--suave); font-size: 14px; }
+.en-construccion::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--aviso-borde); }
+.en-construccion p { margin: 0; }
+.en-construccion strong { font-weight: 600; }
+
+/* ---------- Tramo: lectura a la izquierda y, en la computadora, margen derecho con frase guía y dibujo ----------
+   (pedido del Observatorio, 31/12/2026). El margen acompaña al tramo y se retira con él; no va sobre mapas ni gráficos. */
+.tramo { padding-inline: max(var(--orilla), env(safe-area-inset-left, 0px)) max(var(--orilla), env(safe-area-inset-right, 0px)); }
+/* En el celular, la frase abre el tramo, con el dibujo chico al lado. */
+.tramo { display: flex; flex-direction: column; }
+.margen { order: -1; margin: 0 0 20px; }
+.margen-fijo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.margen-frase { flex: 1; margin: 0; font: 600 18px/1.3 var(--titulos); color: var(--arena-tinta); text-wrap: balance; }
+.margen-detalle { margin: 0; color: var(--suave); font-size: 14px; line-height: 1.5; }
+.margen-dibujo { flex: none; margin: 0; color: var(--tinta); }
+.margen-dibujo svg { display: block; width: auto; max-width: 116px; height: 64px; }
+.margen-dibujo figcaption, .margen-dibujo button, .margen .margen-detalle, .margen-ocultar { display: none; }
+.dibujo { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.dibujo .s { stroke-width: 1.1; opacity: 0.55; }
+.dibujo .a { stroke: var(--arena-tinta); }
+.dibujo .l { fill: currentColor; }
+.dibujo .g { fill: var(--arena-tinta); stroke: none; }
+.dibujo .v { fill: var(--fondo); }
+/* De noche, el faro sigue siendo claro con franjas oscuras. */
+[data-tema="oscuro"] .dibujo .c, [data-tema="oscuro"] .dibujo .v { fill: currentColor; }
+[data-tema="oscuro"] .dibujo-faro .l { fill: var(--fondo); }
+
+@media (min-width: 1100px) {
+  .tramo { display: grid; grid-template-columns: minmax(0, 1fr) var(--guia); column-gap: clamp(32px, 4vw, 72px); align-items: start; }
+  .tramo > :not(.margen) { grid-column: 1; }
+  .margen {
+    grid-column: 2; grid-row: 1; align-self: stretch;
+    order: 0; margin: 0; padding: 0 0 0 26px; border-left: 1px solid var(--arena);
+  }
+  .margen-fijo { display: block; position: sticky; top: 28px; padding-block: 4px 12px; }
+  .margen-frase { font-size: clamp(20px, 1.65vw, 25px); }
+  .margen .margen-detalle { display: block; margin-top: 10px; max-width: 34ch; }
+  .margen-dibujo { margin-top: 30px; }
+  .margen-dibujo svg { width: 100%; max-width: 250px; height: auto; max-height: 270px; }
+  .margen-dibujo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 10px; color: var(--suave); font-size: 13px; }
+  .margen .margen-dibujo button { display: inline; padding: 0; border: 0; background: none; color: var(--acento); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; min-height: 0; width: auto; }
+  .margen-dibujo img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 6px; }
+  .margen-dibujo .credito { flex-basis: 100%; font-size: 12px; }
+  /* Con js/margen.js el dibujo se traza al llegar al tramo y se retira al salir. */
+  .con-margen .margen-fijo { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.6s ease; }
+  .con-margen .margen.a-la-vista .margen-fijo { opacity: 1; transform: none; }
+  .con-margen .dibujo path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .con-margen .a-la-vista .dibujo path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s ease-in-out var(--d, 0s); }
+  .con-margen .dibujo :is(.l, .g, .c, .v) { fill-opacity: 0; }
+  .con-margen .a-la-vista .dibujo :is(.l, .g, .c, .v) { fill-opacity: 1; transition: fill-opacity 0.6s ease 1.1s, stroke-dashoffset 1.5s ease-in-out; }
+  .margen .margen-ocultar { display: block; width: auto; min-height: 0; margin-top: 14px; padding: 0; border: 0; background: none; color: var(--suave); font: 13px var(--cuerpo); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .margen .margen-ocultar:hover, .margen .margen-dibujo button:hover { background: none; color: var(--acento-fuerte); }
+  .sin-dibujos .margen-dibujo { display: none; }
+}
+@media (max-width: 1099px) {
+  .sin-dibujos .margen-dibujo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .con-margen .margen-fijo, .con-margen .dibujo path { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+  .con-margen .dibujo :is(.l, .g, .c, .v) { fill-opacity: 1 !important; transition: none !important; }
+}
+
+/* ---------- Modo oscuro de los mapas (pedido del Observatorio, 31/12/2026) ----------
+   El mapa de fondo de OpenStreetMap se repinta con la paleta oscura en js/fondo.js; el filtro es solo el respaldo. */
+[data-tema="oscuro"] .leaflet-container { background: #0f2c39; }
+.leaflet-tooltip.nombre-localidad { --halo: #f2efe9; padding: 0; border: 0; background: none; box-shadow: none; color: #1d2f38; font: 600 12.5px/1.2 var(--cuerpo); text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 4px var(--halo), 0 0 6px var(--halo); }
+[data-tema="oscuro"] .leaflet-tooltip.nombre-localidad { --halo: #0f2c39; color: #eef6f9; }
+.nombre-localidad::before { display: none; }
+.de-cerca .nombre-localidad { display: none; }
+.tesela-invertida { filter: invert(1) hue-rotate(180deg) brightness(1.3) contrast(0.88) saturate(0.6); }
+.leaflet-container { background: #f2efe9; font: 13px/1.45 var(--cuerpo); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra); }
+.leaflet-container a { color: var(--acento); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--suave); }
+.leaflet-bar a, .leaflet-container .leaflet-bar a { background: var(--superficie); color: var(--tinta); border-bottom-color: var(--borde); }
+.leaflet-bar a:hover { background: var(--superficie-2); }
+.leaflet-bar a.leaflet-disabled { background: var(--superficie-2); color: var(--borde-fuerte); }
+.leaflet-container .leaflet-control-attribution, .leaflet-control-scale-line { background: color-mix(in srgb, var(--superficie) 86%, transparent); color: var(--suave); }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; }
+.leaflet-control-scale-line { border-color: var(--borde-fuerte); text-shadow: none; }
+.leaflet-tooltip { background: var(--superficie); border-color: var(--borde); color: var(--tinta); }
+
+/* ---------- Pie común (lo escribe scripts/armar_menu.py) ---------- */
+.pie { margin-top: 0; padding-block: 34px 40px; border-top: 1px solid var(--borde); background: var(--superficie-2); font-size: 15px; }
+.pie-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding-inline: max(var(--orilla), env(safe-area-inset-left, 0px)) max(var(--orilla), env(safe-area-inset-right, 0px)); }
+.pie h2 { margin: 0 0 10px; font-size: 19px; }
+.pie p { margin: 0 0 8px; color: var(--suave); }
+.pie ul { display: grid; gap: 7px; margin: 0 0 10px; padding: 0; list-style: none; }
+.pie .telefonos { color: var(--tinta); }
+@media (max-width: 760px) {
+  .pie-grilla { grid-template-columns: minmax(0, 1fr); }
+  .pie ul a { display: inline-block; padding-block: 4px; }
+}
+@media print { .margen, .sitio, .pie { display: none; } }
+.fecha { white-space: nowrap; }

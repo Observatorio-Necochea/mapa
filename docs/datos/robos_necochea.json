@@ -1,0 +1,38 @@
+{
+  "generado": "2026-12-19",
+  "fuente": {
+    "organismo": "Ministerio de Justicia de la Nación, Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios (DNRPA)",
+    "titulo": "Robos y recuperos de autos",
+    "pagina": "https://datos.gob.ar/dataset/justicia-robos-recuperos-autos",
+    "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+    "descargado": "2026-12-19",
+    "archivos": [
+      "robos-2018.zip",
+      "robos-2019.zip",
+      "robos-2020.zip",
+      "robos-2021.zip",
+      "robos-2022.zip",
+      "robos-2023.zip",
+      "robos-2024.zip",
+      "robos-2025.zip",
+      "robos-2026.zip"
+    ]
+  },
+  "periodo": {
+    "desde": "2018-01",
+    "hasta": "2026-11"
+  },
+  "registros": 3,
+  "total": 318,
+  "anios": {
+    "2018": 41,
+    "2019": 43,
+    "2020": 28,
+    "2021": 42,
+    "2022": 31,
+    "2023": 39,
+    "2024": 38,
+    "2025": 32,
+    "2026": 24
+  }
+}

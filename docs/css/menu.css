@@ -1,0 +1,115 @@
+/* Barra del sitio: la misma en todas las páginas (pedido del Observatorio, 23/12/2026). El HTML lo escribe
+ * scripts/armar_menu.py entre las marcas "menu:inicio" y "menu:fin"; para sumar una sección se cambia ahí.
+ * Los colores salen de css/base.css (--barra y las que siguen): la barra es la misma en modo claro y oscuro. */
+.sitio {
+  position: relative;
+  z-index: 2000;            /* por encima de los controles del mapa */
+  box-sizing: border-box;
+  height: var(--cabecera);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: max(var(--orilla), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--orilla), env(safe-area-inset-right, 0px));
+  background: var(--barra);
+  border-bottom: 2px solid var(--barra-arena);
+  color: var(--barra-tinta);
+  font: 600 15px/1.2 var(--cuerpo);
+}
+.sitio a { color: inherit; text-decoration: none; }
+.sitio a:hover { color: #fff; }
+.sitio :focus-visible { outline: 3px solid var(--barra-arena); outline-offset: 2px; }
+.sitio-marca { flex: none; display: flex; align-items: center; gap: 9px; min-height: 44px; margin-right: auto; font: 600 21px/1 var(--titulos); white-space: nowrap; }
+.sitio-marca img { flex: none; display: block; width: 32px; height: 32px; }
+.sitio-marca b { font-weight: inherit; padding-top: 4px; }   /* la letra apoya alta: esto la centra con el logo */
+.sitio-marca span { color: var(--barra-arena); }
+.sitio-lista { display: flex; gap: 2px; }
+.sitio-lista a { padding: 9px 9px; border-radius: 8px; white-space: nowrap; font-size: 16px; }
+.sitio-lista a:hover { background: var(--barra-2); }
+.sitio-lista a[aria-current="page"] { background: var(--barra-arena); color: #06222e; }
+.sitio .boton-colaborar, .sitio #boton-capas {
+  flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: 8px; font: inherit; color: #fff; white-space: nowrap; cursor: pointer;
+}
+.sitio .boton-colaborar { background: var(--colaborar); }
+.sitio .boton-colaborar:hover { background: var(--colaborar-hover); }
+.sitio #boton-capas { display: none; background: none; border-color: #6b8f9d; }
+.sitio .boton-colaborar .corto { display: none; }
+
+.sitio.con-botones { padding-inline: 16px 12px; }
+
+/* El desplegable reúne las opciones secundarias en PC y todas las secciones en celular. */
+.sitio-menu { position: relative; flex: none; }
+.sitio-menu > summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  border: 1px solid #6b8f9d; border-radius: 8px; list-style: none; cursor: pointer;
+  white-space: nowrap;
+}
+.sitio-menu > summary::-webkit-details-marker { display: none; }
+.sitio-menu .rayas { width: 16px; height: 12px; border-block: 2px solid; position: relative; }
+.sitio-menu .rayas::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid; }
+.sitio-menu[open] .rayas { border-color: transparent; }
+.sitio-menu[open] .rayas::before, .sitio-menu[open] .rayas::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid; transform: rotate(45deg); }
+.sitio-menu[open] .rayas::after { transform: rotate(-45deg); }
+.sitio-hoja {
+  position: absolute; z-index: 1; top: calc(100% + 6px); right: 0;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto;
+  padding: 6px 16px 18px;
+  background: var(--barra); border: 1px solid var(--barra-2); box-shadow: 0 18px 30px rgb(0 0 0 / 0.35);
+}
+.sitio-hoja p { margin: 14px 0 2px; font-weight: 500; font-size: 14px; color: var(--barra-suave); }
+.sitio-hoja a { display: block; padding: 10px 12px; margin-inline: -12px; border-radius: 8px; font-size: 17px; }
+.sitio-hoja a small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; line-height: 1.35; color: var(--barra-suave); }
+.sitio-hoja a[aria-current="page"] { background: var(--barra-arena); color: #06222e; }
+.sitio-hoja a[aria-current="page"] small { color: #3d3a2c; }
+.sitio-hoja [data-principal] { display: none; }
+.sitio-hoja a.sitio-acerca { color: var(--barra-arena); font-weight: 700; }
+.sitio-hoja a.sitio-acerca[aria-current="page"] { color: #06222e; }
+.sitio-hoja a:not([aria-current]):hover { background: var(--barra-2); }
+
+/* Modo claro u oscuro: muestra el sol o la luna según el modo al que se pasa. */
+.sitio-tema { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #6b8f9d; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.sitio-tema:hover { background: var(--barra-2); }
+.sitio-tema svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sitio-tema .sol, :root[data-tema="oscuro"] .sitio-tema .luna { display: none; }
+:root[data-tema="oscuro"] .sitio-tema .sol { display: inline; }
+
+@media (max-width: 1160px) {
+  .sitio .boton-colaborar .largo { display: none; }
+  .sitio .boton-colaborar .corto { display: inline; }
+}
+@media (max-width: 1080px) {
+  .sitio-lista { display: none; }
+  .sitio-menu { position: static; }
+  .sitio-hoja { left: 0; right: 0; width: auto; top: 100%; }
+  .sitio-hoja a[data-principal] { display: block; }
+  .sitio-hoja p[data-principal] { display: block; }
+}
+@media (max-width: 760px) {
+  .sitio { gap: 6px; }
+  .sitio #boton-capas { display: inline-flex; min-height: 40px; }
+  .sitio .boton-colaborar { min-height: 40px; }
+  /* En los mapas, donde además van "Capas" y "Sumar", la marca queda en una palabra. */
+  .sitio.con-botones .sitio-marca span { display: none; }
+}
+@media (max-width: 500px) {
+  /* Para que entren el logo y el nombre, "Más" queda en las tres rayas. */
+  .sitio-menu .rotulo-mas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sitio-menu > summary, .sitio-tema { width: 40px; padding: 0; justify-content: center; }
+  /* Donde van "Capas" y "Sumar", la marca queda en el logo; el nombre sigue para los lectores de pantalla. */
+  .sitio.con-sumar .sitio-marca b { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 400px) {
+  .sitio { padding-inline: 12px; }
+  .sitio-marca { gap: 8px; font-size: 18.5px; }
+  .sitio.con-botones { gap: 6px; padding-left: 12px; padding-right: 8px; font-size: 14px; }
+  .sitio.con-botones #boton-capas, .sitio.con-botones .boton-colaborar { padding-inline: 9px; }
+}
+@media (max-width: 345px) {
+  .sitio, .sitio.con-botones { gap: 5px; padding-inline: 8px; font-size: 13px; }
+  .sitio-marca { gap: 6px; font-size: 16px; }
+  .sitio-marca img { width: 28px; height: 28px; }
+  .sitio.con-botones #boton-capas, .sitio.con-botones .boton-colaborar { padding-inline: 6px; }
+  .sitio.con-botones .sitio-menu > summary, .sitio.con-botones .sitio-tema { width: 36px; }
+}
