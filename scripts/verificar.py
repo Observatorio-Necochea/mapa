@@ -13,6 +13,9 @@ Una capa queda "verificada" solo si pasa todos los controles:
      En el inventario local, que es fuente propia, la licencia no se lee de una página:
      la acepta cada colaborador en el formulario ("licencia_propia" en fuentes.json).
 Si falla uno, la capa se publica como "pendiente de fuente" y el motivo queda anotado.
+
+Al final compara docs/datos/portada.json con las capas publicadas: si la portada quedó vieja, avisa qué
+cambió y termina con error, para que no se publique una cuenta distinta de la del mapa.
 """
 
 import html
@@ -20,6 +23,7 @@ import json
 import re
 import sys
 
+import armar_portada
 from comun import (CRUDOS, FUENTES, PROCESAMIENTO, RAIZ, REGISTRO,
                    SITIO_DATOS, ErrorRed, ahora, aviso, descargar, escribir_json, excluido_osm, hoy, leer_json, vertices)
 
@@ -135,6 +139,25 @@ def fecha_de_datos(capa, proc, registro):
     return proc.get("fecha_datos")
 
 
+def contar_registros(capa):
+    """Registros del inventario local: varios pueden compartir un mismo punto, así que son más que los elementos."""
+    if capa["id"] != "inventario_local":
+        return None
+    fc = leer_json(SITIO_DATOS / capa["archivo"]) or {}
+    return sum(len(f["properties"].get("registros", [])) for f in fc.get("features", []))
+
+
+def verificar_portada():
+    """La portada copia datos de otras capas: si alguna cambió y no se volvió a armar, muestra números viejos."""
+    publicada, nueva = leer_json(SITIO_DATOS / "portada.json"), armar_portada.armar()
+    if not publicada or not nueva:
+        return False, "falta docs/datos/portada.json o una de las capas de las que sale."
+    cambios = [f"{k} ({len(publicada.get(k) or [])} publicados, {len(v)} en las capas)" for k, v in nueva.items() if publicada.get(k) != v]
+    if cambios:
+        return False, "quedó vieja en " + ", ".join(cambios) + ". Correr python3 scripts/armar_portada.py y subir CACHE en docs/sw.js."
+    return True, f"al día con las capas: {len(nueva['eventos'])} eventos y {len(nueva['focos'])} focos."
+
+
 def main():
     offline = "--offline" in sys.argv
     fuentes = leer_json(FUENTES)
@@ -182,6 +205,8 @@ def main():
         if verificada:
             c.pop("motivo_pendiente", None)
         c["elementos"] = n
+        if verificada and contar_registros(capa) is not None:
+            c["registros"] = contar_registros(capa)
         c["fecha_datos"] = fecha_de_datos(capa, proc, registro) if proc else None
         c["procesado"] = proc.get("procesado")
         if proc.get("por_organismo") is not None:
@@ -209,7 +234,12 @@ def main():
     escribir_json(LICENCIAS, cache)
     escribir_json(SITIO_DATOS / "capas.json", {"generado": ahora(), "grupos": fuentes["grupos"],
                                            "grupos_playa": fuentes.get("grupos_playa", []), "capas": salida})
-    return 0
+    ok, msj = verificar_portada()
+    if ok:
+        print(f"Portada: {msj}")
+    else:
+        aviso(f"Portada: {msj}")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

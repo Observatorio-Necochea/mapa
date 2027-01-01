@@ -64,7 +64,7 @@
       fila("Licencia", capa.licencia ? esc(capa.licencia) + (capa.url_licencia ? ". " + enlace(capa.url_licencia, "Texto") : "") : "") +
       fila("Cita", esc(capa.cita)) +
       fila("Formato", esc(capa.formato)) +
-      fila("Elementos", capa.elementos ? esc(Number(capa.elementos).toLocaleString("es-AR")) : "") +
+      fila("Elementos", capa.elementos ? esc(Number(capa.elementos).toLocaleString("es-AR")) + (capa.registros ? " puntos, con " + esc(capa.registros) + " registros" : "") : "") +
       fila("Focos por año", esc(focosPorAnio(capa))) +
       fila("Colaborar", capa.url_formulario ? enlace(capa.url_formulario, "Sumar un registro") : "") +
       fila("Verificación", capa.verificacion ? esc(capa.verificacion.fecha) + ": " + capa.verificacion.controles.map(esc).join(" ") : "") +

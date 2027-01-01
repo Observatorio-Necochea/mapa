@@ -917,6 +917,8 @@
     div.className = "capa" + (verificada ? "" : " pendiente");
     const cuenta = !verificada || capa.id === "limite" ? ""
       : capa.geometria === "imagen" ? '<span class="capa-cuenta">' + numero(Object.values(capa.por_tipo || {}).reduce(function (a, b) { return a + b; }, 0)) + " ha clasificadas</span>"
+      // Inventario: varios registros pueden compartir un punto. Se dice cuántos son, igual que en la portada.
+      : capa.registros ? '<span class="capa-cuenta">' + numero(capa.registros) + " registros en " + numero(capa.elementos) + " puntos</span>"
       : '<span class="capa-cuenta">' + numero(capa.elementos) + (capa.elementos === 1 ? " elemento" : " elementos") + "</span>";
     // Leyenda por organismo, con la cantidad de cada uno (0 = todavía sin cargar).
     const colores = (capa.estilo || {}).colores;

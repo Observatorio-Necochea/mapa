@@ -84,22 +84,29 @@ def capa(nombre):
     return datos["features"]
 
 
-def main():
+def armar():
+    """Devuelve los datos de la portada, o None si falta el límite. También la usa verificar.py, para avisar si quedó vieja."""
     limite_fc = capa("limite.geojson")
     if not limite_fc:
         aviso("Sin límite no hay portada.")
-        return 1
+        return None
     geometria = limite_fc[0]["geometry"]
     anillos = [pol[0] for pol in (geometria["coordinates"] if geometria["type"] == "MultiPolygon" else [geometria["coordinates"]])]
     limite = [[redondear(p) for p in simplificar(a, 0.0015)] for a in anillos]
 
     # Costa: vértices del borde desde los que la vertical hacia el sur no vuelve a cruzar el partido.
     anillo = max(anillos, key=len)
-    aristas = list(zip(anillo, anillo[1:]))
+    # Las aristas van agrupadas por franjas de longitud: cada vértice se compara solo con las de su franja, no con las 32.000.
+    FRANJA = 0.001
+    franjas = {}
+    for a in zip(anillo, anillo[1:]):
+        desde, hasta = sorted((a[0][0], a[1][0]))
+        for i in range(math.floor(desde / FRANJA), math.floor(hasta / FRANJA) + 1):
+            franjas.setdefault(i, []).append(a)
 
     def mira_al_sur(v):
         x, y = v
-        for (x1, y1), (x2, y2) in aristas:
+        for (x1, y1), (x2, y2) in franjas.get(math.floor(x / FRANJA), []):
             if (x1 <= x < x2) or (x2 <= x < x1):
                 if y1 + (x - x1) * (y2 - y1) / (x2 - x1) < y - 1e-7:
                     return False
@@ -157,13 +164,20 @@ def main():
     focos = [{"a": int(f["properties"]["acq_date"][:4]), "c": redondear(f["geometry"]["coordinates"])}
              for f in capa("incendios_viirs.geojson")]
 
-    escribir_json(SITIO_DATOS / "portada.json", {
+    return {
         "nota": "Datos simplificados para la portada; las capas completas y sus fuentes están en el mapa (mapa.html).",
         "limite": limite, "costa": costa, "rios": rios, "electricidad": electricidad, "gas": gas,
         "localidades": localidades, "faro": fino(FARO), "escolleras": escolleras, "eventos": eventos, "focos": focos,
-    }, compacto=True)
-    print(f"Portada: límite {sum(map(len, limite))} vértices, costa {len(costa)}, ríos {len(rios)}, "
-          f"media tensión {len(electricidad)}, gasoductos {len(gas)}, eventos {len(eventos)}, focos {len(focos)}.")
+    }
+
+
+def main():
+    p = armar()
+    if p is None:
+        return 1
+    escribir_json(SITIO_DATOS / "portada.json", p, compacto=True)
+    print(f"Portada: límite {sum(map(len, p['limite']))} vértices, costa {len(p['costa'])}, ríos {len(p['rios'])}, "
+          f"media tensión {len(p['electricidad'])}, gasoductos {len(p['gas'])}, eventos {len(p['eventos'])}, focos {len(p['focos'])}.")
     return 0
 
 
