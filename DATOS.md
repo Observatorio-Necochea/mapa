@@ -974,9 +974,11 @@ Decisión del Observatorio (16/10/2026): el sitio abre con una portada animada, 
 | Localidades (nueve) | OpenStreetMap, ODbL (desde el 01/01/2027; antes, IGN) | 46 |
 | Escolleras y posición de sus balizas | IGN y SHN (`puerto_navegacion.geojson`) | 8 y 46 |
 | Focos de calor | NASA FIRMS, VIIRS 2012 a 2024 (`incendios_viirs.geojson`) | 2 |
-| Eventos | Inventario local (`inventario_local.geojson`), un punto por registro con fecha | 10 |
+| Eventos | Inventario local (`inventario_local.geojson`), un punto por registro con fecha y ubicación, sean eventos o vulnerabilidades. Varios registros pueden compartir un punto: por eso el panel del mapa dice "55 registros en 42 puntos" | 10 |
 
 **Limitaciones.** Las líneas se simplifican (Douglas-Peucker, tolerancias de 0,0015° a 0,002°) y las coordenadas se redondean a cuatro decimales: la portada sirve para mirar, no para medir. La costa y el mar no salen de una capa de costa: se deducen del borde sur del límite del IGN, que está simplificado, y a los costados se prolongan en línea recta hasta el borde de la pantalla. Las coordenadas del encabezado (38°33′ S, 58°44′ O) son las del punto de la localidad Necochea - Quequén del IGN, y los 4.546 km² son el área calculada con el límite del IGN (sección 0.2).
+
+**Eventos al día (decisión del Observatorio, 01/01/2027).** La portada mostraba 42 eventos y el inventario ya tenía 55 con punto: se habían cargado los registros de las escuelas y del muestreo de agroquímicos (secciones 30 y 31) sin volver a armar la portada. Los 13 que faltaban son diez de 2021, dos de 2022 y uno de 2023; los 13 tienen fuente y punto en el partido. De los 55, 51 son eventos y 4 son vulnerabilidades: por eso la portada dice "registros"; diez son puntos de un mismo muestreo. Desde esta fecha, `verificar.py` compara la portada con las capas y termina con error si quedó vieja.
 
 ## 30. Escuelas y agroquímicos: tres envíos de Kobo (896999643, 897000805, 897003438) · **Verificada con reservas** · inventario, desde el 20/10/2026
 

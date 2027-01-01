@@ -131,7 +131,7 @@ Los registros de eventos y vulnerabilidades se cargan con un formulario de KoboT
 
 1. En DATA, abrir cada envío, controlar la nota de origen y que no haya datos personales, y marcarlo "Approved" (o "Not Approved").
 2. Exportar en DOWNLOADS: tipo CSV, "XML values and headers". Guardar el archivo en `datos/crudos/inventario/` (esa carpeta no se sube al repositorio, porque tiene envíos sin revisar y el título de cada nota).
-3. `python3 scripts/procesar_inventario.py` y después `python3 scripts/verificar.py`. El primero avisa en pantalla qué registros aprobados no se publicaron y por qué (dato personal posible, punto fuera del partido, duplicado, campo inválido); se corrigen en Kobo y se vuelve a exportar.
+3. `python3 scripts/procesar_inventario.py`, después `python3 scripts/armar_portada.py` (la portada muestra la cantidad de eventos) y por último `python3 scripts/verificar.py`, que avisa si la portada quedó vieja. El primero avisa en pantalla qué registros aprobados no se publicaron y por qué (dato personal posible, punto fuera del partido, duplicado, campo inválido); se corrigen en Kobo y se vuelve a exportar.
 
 El control de datos personales es automático solo para correos, teléfonos, DNI y domicilios con número de puerta; los nombres de personas se revisan al aprobar. KoboToolbox guarda en su historial interno la dirección IP de cada envío: ese historial no se exporta ni se publica.
 
