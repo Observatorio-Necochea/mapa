@@ -24,10 +24,10 @@
     "fecha_datos": null
   },
   "incendios_modis": {
-    "procesado": "2026-09-28T05:39:31+00:00",
+    "procesado": "2027-01-02T09:23:00+00:00",
     "archivo_crudo": "firms/modis_*_Argentina_caja.csv",
-    "elementos": 654,
-    "fecha_datos": "2000-11-16 a 2024-11-12",
+    "elementos": 660,
+    "fecha_datos": "2000-11-16 a 2025-12-28",
     "anios_con_archivo": [
       "2000",
       "2001",
@@ -53,7 +53,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
     ],
     "focos_por_anio": {
       "2000": 3,
@@ -80,11 +81,12 @@
       "2021": 30,
       "2022": 19,
       "2023": 6,
-      "2024": 17
+      "2024": 17,
+      "2025": 6
     },
     "focos_por_tipo": {
-      "0": 637,
-      "2": 17
+      "0": 640,
+      "2": 20
     },
     "versiones": [
       "6.03",
@@ -93,10 +95,10 @@
     ]
   },
   "incendios_viirs": {
-    "procesado": "2026-09-28T05:39:31+00:00",
+    "procesado": "2027-01-02T09:23:00+00:00",
     "archivo_crudo": "firms/viirs-snpp_*_Argentina_caja.csv",
-    "elementos": 601,
-    "fecha_datos": "2012-02-10 a 2024-12-20",
+    "elementos": 645,
+    "fecha_datos": "2012-02-10 a 2025-12-27",
     "anios_con_archivo": [
       "2012",
       "2013",
@@ -110,7 +112,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
     ],
     "focos_por_anio": {
       "2012": 41,
@@ -125,10 +128,11 @@
       "2021": 44,
       "2022": 56,
       "2023": 23,
-      "2024": 31
+      "2024": 31,
+      "2025": 44
     },
     "focos_por_tipo": {
-      "0": 601
+      "0": 645
     },
     "versiones": [
       "2"

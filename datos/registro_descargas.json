@@ -913,5 +913,19 @@
     "last_modified": "Fri, 11 Dec 2026 17:23:53 GMT",
     "bytes": 1138197,
     "sha256": "ff6a572b7a143611dbed7d230a70496b631a79c7a87be56456604533d12fdbc4"
+  },
+  "datos/crudos/firms/modis_2025_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2025/modis_2025_Argentina.csv",
+    "descargado": "2027-01-02T09:22:12+00:00",
+    "bytes_archivo_nacional": 3902198,
+    "sha256_archivo_nacional": "edece169ce64789efba831e1c8b535536e974f8fd775e309f40b1a53eac25439",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
+  },
+  "datos/crudos/firms/viirs-snpp_2025_Argentina_caja.csv": {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2025/viirs-snpp_2025_Argentina.csv",
+    "descargado": "2027-01-02T09:22:28+00:00",
+    "bytes_archivo_nacional": 13697114,
+    "sha256_archivo_nacional": "a6709295263f33166546c7029e823e4ad4716571ca1738a0ebc931d34c373f26",
+    "nota": "Se guardan solo las filas dentro de la caja envolvente del partido."
   }
 }

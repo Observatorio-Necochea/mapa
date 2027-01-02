@@ -406,7 +406,7 @@
     {
       "id": "incendios_modis",
       "grupo": "incendios",
-      "nombre": "Focos de calor MODIS (2000 a 2024)",
+      "nombre": "Focos de calor MODIS (2000 a 2025)",
       "archivo": "incendios_modis.geojson",
       "geometria": "punto",
       "estilo": {
@@ -419,16 +419,16 @@
       "url_datos": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/{año}/modis_{año}_Argentina.csv",
       "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
       "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
-      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "url_aviso_legal": "https://www.earthdata.nasa.gov/data/projects/lance#ed-lance-disclaimer",
       "cita": "NASA FIRMS. MODIS Active Fire / Thermal Anomalies, datos de calidad estándar (MCD14ML) procesados por el equipo MODIS Fire de la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
       "formato": "CSV (resumen anual por país) convertido a GeoJSON",
       "que_representa": "Píxeles de unos 1 km en los que los satélites Terra y Aqua detectaron una anomalía térmica. Cada punto es el centro del píxel.",
       "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. Incluye quemas agrícolas, fuentes industriales y falsos positivos.",
-      "limitaciones": "Resolución de 1 km y dos pasadas diarias por satélite: se pierden fuegos chicos, breves o tapados por nubes. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS avisa que faltan datos MODIS en partes de 2001, 2002, 2007 y 2009. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024. La serie mezcla colecciones según el año, tal como la publica FIRMS: el campo version vale 6.2 (2000 a 2017), 6.03 (2018 a 2022) y 61.03 (2023 y 2024). Según la FAQ de FIRMS, la Colección 6.1 no cambió el algoritmo de detección, solo la calibración.",
+      "limitaciones": "Resolución de 1 km y dos pasadas diarias por satélite: se pierden fuegos chicos, breves o tapados por nubes. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS avisa que faltan datos MODIS en partes de 2001, 2002, 2007 y 2009. FIRMS todavía no publicó el resumen anual de 2026 (la descarga del 02/01/2027 devolvió 404), así que la serie termina en 2025. La serie mezcla colecciones según el año, tal como la publica FIRMS: el campo version vale 6.2 (2000 a 2017), 6.03 (2018 a 2022) y 61.03 (2023 a 2025). Según la FAQ de FIRMS, la Colección 6.1 no cambió el algoritmo de detección, solo la calibración.",
       "estado": "verificada",
-      "elementos": 654,
-      "fecha_datos": "2000-11-16 a 2024-11-12",
-      "procesado": "2026-09-28T05:39:31+00:00",
+      "elementos": 660,
+      "fecha_datos": "2000-11-16 a 2025-12-28",
+      "procesado": "2027-01-02T09:23:00+00:00",
       "focos_por_anio": {
         "2000": 3,
         "2001": 28,
@@ -454,16 +454,17 @@
         "2021": 30,
         "2022": 19,
         "2023": 6,
-        "2024": 17
+        "2024": 17,
+        "2025": 6
       },
       "focos_por_tipo": {
-        "0": 637,
-        "2": 17
+        "0": 640,
+        "2": 20
       },
       "verificacion": {
-        "fecha": "2026-10-07",
+        "fecha": "2027-01-02",
         "controles": [
-          "654 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "660 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy (leída el 2026-10-07)."
         ]
       }
@@ -471,7 +472,7 @@
     {
       "id": "incendios_viirs",
       "grupo": "incendios",
-      "nombre": "Focos de calor VIIRS S-NPP (2012 a 2024)",
+      "nombre": "Focos de calor VIIRS S-NPP (2012 a 2025)",
       "archivo": "incendios_viirs.geojson",
       "geometria": "punto",
       "estilo": {
@@ -484,16 +485,16 @@
       "url_datos": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/{año}/viirs-snpp_{año}_Argentina.csv",
       "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
       "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
-      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "url_aviso_legal": "https://www.earthdata.nasa.gov/data/projects/lance#ed-lance-disclaimer",
       "cita": "NASA FIRMS. VIIRS 375 m Active Fire / Thermal Anomalies de Suomi NPP, datos de calidad estándar (VNP14IMGTML) procesados por la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
       "formato": "CSV (resumen anual por país) convertido a GeoJSON",
       "que_representa": "Píxeles de unos 375 m en los que el satélite Suomi NPP detectó una anomalía térmica. Cada punto es el centro del píxel.",
       "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. MODIS y VIIRS pueden detectar el mismo fuego: no hay que sumar las dos capas.",
-      "limitaciones": "Detecta fuegos más chicos que MODIS, pero sigue dependiendo de la hora de paso y de la nubosidad. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024.",
+      "limitaciones": "Detecta fuegos más chicos que MODIS, pero sigue dependiendo de la hora de paso y de la nubosidad. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS todavía no publicó el resumen anual de 2026 (la descarga del 02/01/2027 devolvió 404), así que la serie termina en 2025. Los datos de este satélite llegan, según FIRMS, hasta el 02/11/2026.",
       "estado": "verificada",
-      "elementos": 601,
-      "fecha_datos": "2012-02-10 a 2024-12-20",
-      "procesado": "2026-09-28T05:39:31+00:00",
+      "elementos": 645,
+      "fecha_datos": "2012-02-10 a 2025-12-27",
+      "procesado": "2027-01-02T09:23:00+00:00",
       "focos_por_anio": {
         "2012": 41,
         "2013": 30,
@@ -507,15 +508,16 @@
         "2021": 44,
         "2022": 56,
         "2023": 23,
-        "2024": 31
+        "2024": 31,
+        "2025": 44
       },
       "focos_por_tipo": {
-        "0": 601
+        "0": 645
       },
       "verificacion": {
-        "fecha": "2026-10-07",
+        "fecha": "2027-01-02",
         "controles": [
-          "601 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "645 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy (leída el 2026-10-07)."
         ]
       }

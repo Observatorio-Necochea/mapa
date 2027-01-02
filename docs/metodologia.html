@@ -121,6 +121,7 @@
       <li>MODIS trabaja con píxeles de alrededor de 1 km y VIIRS con píxeles de alrededor de 375 m. Las nubes y la hora de paso del satélite provocan omisiones.</li>
       <li>MODIS y VIIRS pueden detectar el mismo fuego. Las dos capas no se suman.</li>
       <li>Cada foco trae un "tipo" inferido por FIRMS: 0, presunto incendio de vegetación; 1, volcán activo; 2, otra fuente terrestre estática; 3, costa afuera. No se filtró ninguno: el tipo se muestra al tocar el punto.</li>
+      <li><strong>Hay dos lugares donde los focos se repiten.</strong> VIIRS marca el basural de Necochea. MODIS marca el centro de la ciudad, siempre de día, entre septiembre y enero y con menos de 50 % de confianza; desde que hay VIIRS (2012), ninguno coincidió con un foco suyo. Lo más probable es que sea el sol sobre techos y asfalto, no un incendio (inferencia del Observatorio).</li>
       <li>La hora es la de la pasada del satélite, en tiempo universal coordinado (UTC). No se convierte a hora local porque el huso de la Argentina cambió en algunos años de la serie.</li>
     </ul>
     <p>El aviso legal que acompaña los datos de FIRMS dice textualmente:</p>
@@ -197,7 +198,7 @@
     <ul>
       <li>Mapa de fondo y capas derivadas de OpenStreetMap: © colaboradores de OpenStreetMap, bajo la <a href="https://www.openstreetmap.org/copyright">Open Database License (ODbL)</a>. Los archivos derivados que publica este proyecto se distribuyen bajo la misma licencia.</li>
       <li>Límite del partido, hidrografía oficial, curvas de nivel, ferrocarril, rutas, vegetación, energía, industria, puerto y elementos expuestos: FUENTE: Instituto Geográfico Nacional de la República Argentina. Se usan según sus <a href="https://www.ign.gob.ar/descargas/tyc1.html">términos y condiciones</a>, que permiten reutilizar la información de forma libre y gratuita citando la fuente y la fecha de los datos originales. Cuando el IGN no informa esa fecha, la ficha de la capa lo dice.</li>
-      <li>Focos de calor: NASA FIRMS. Los datos de misiones de la NASA sin otra marca se publican como CC0, según la <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy">política de uso de datos de Earthdata</a>; se citan y se enlaza el <a href="https://firms.modaps.eosdis.nasa.gov/download/Readme.txt">aviso legal de FIRMS</a>, como pide la fuente.</li>
+      <li>Focos de calor: NASA FIRMS. Los datos de misiones de la NASA sin otra marca se publican como CC0, según la <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy">política de uso de datos de Earthdata</a>; se citan y se enlaza el <a href="https://www.earthdata.nasa.gov/data/projects/lance#ed-lance-disclaimer">aviso legal de FIRMS</a>, como pide la fuente.</li>
       <li>Código del sitio y de los scripts: licencia MIT. Los datos no se relicencian: cada uno conserva la licencia de su fuente.</li>
     </ul>
 
