@@ -25,7 +25,7 @@ Contacto y correcciones: observatorionecochea@proton.me
 |---|---|
 | `docs/` | El sitio completo: `index.html` (portada "Observatorio Necochea"), `mapa.html` (mapa para la gestión del riesgo), `playa.html` (mapa de servicios de playa), `seguridad.html` (datos públicos sobre la seguridad, DATOS.md sección 38), `seguridad-vial.html` (datos sobre seguridad vial, sección 39), `metodologia.html` (metodología, fuentes, contacto y aviso legal), estilos, código, íconos, manifiesto y service worker. |
 | `docs/datos/` | Las capas ya procesadas (GeoJSON), archivos de datos de las distintas secciones y `capas.json`, el registro que lee el sitio con fuente, fecha, licencia y estado de cada capa. |
-| `docs/informes/` | Informes completos de cada mes en PDF, enlazados desde el resumen ejecutivo de su página (`DATOS.md`, sección 39). |
+| `docs/informes/` | Informes completos de cada mes y del año en PDF, enlazados desde el resumen ejecutivo de su página (`DATOS.md`, sección 39). |
 | `docs/css/base.css` | La paleta y la letra de todo el sitio, en modo claro y modo oscuro. Ninguna página define colores propios. |
 | `docs/fotos/` | Fotos de lugares de Necochea, de Wikimedia Commons, con licencia Creative Commons (`DATOS.md`, sección 44). |
 | `docs/vendor/leaflet/` | Leaflet 1.9.4 (licencia BSD de 2 cláusulas), copiado desde npm. |

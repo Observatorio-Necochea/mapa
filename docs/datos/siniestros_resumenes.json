@@ -1,6 +1,21 @@
 {
-  "nota": "Resumen ejecutivo de cada mes de la página de seguridad vial y enlace a su informe completo en PDF. Para sumar un mes: copiar el PDF a docs/informes/ y agregar arriba de la lista {\"mes\": \"MM-AAAA\", \"fecha\": \"DD-MM-AAAA\", \"entrada\": \"...\", \"puntos\": [{\"titulo\": \"...\", \"texto\": \"...\"}], \"pdf\": \"informes/archivo.pdf\", \"paginas\": N}. Sin calles ni esquinas. Cada mes se publica solo con la aprobación del Observatorio.",
+  "nota": "Resumen ejecutivo de cada mes de la página de seguridad vial y enlace a su informe completo en PDF. Para sumar un mes: copiar el PDF a docs/informes/ y agregar arriba de la lista {\"mes\": \"MM-AAAA\", \"fecha\": \"DD-MM-AAAA\", \"entrada\": \"...\", \"puntos\": [{\"titulo\": \"...\", \"texto\": \"...\"}], \"pdf\": \"informes/archivo.pdf\", \"paginas\": N}. Sin calles ni esquinas. Un año completo lleva \"mes\": \"AAAA\". Cada resumen se publica solo con la aprobación del Observatorio.",
   "resumenes": [
+    {
+      "mes": "2026",
+      "fecha": "02-01-2027",
+      "entrada": "La prensa local publicó 316 siniestros viales ocurridos en el partido de Necochea. Murieron 9 personas y al menos 241 resultaron heridas.",
+      "puntos": [
+        { "titulo": "Las motos", "texto": "Están en el 55% de los siniestros y en el 73% de los que dejaron personas heridas. De las 9 personas que murieron, 5 iban en moto." },
+        { "titulo": "Los meses", "texto": "El mes con más casos publicados fue abril, con 33, y no enero ni febrero. Entre junio y septiembre ocurrieron 7 de las 9 muertes. Son pocos casos y no alcanzan para hablar de un patrón." },
+        { "titulo": "Las causas", "texto": "En 243 de los 316, las notas no dicen nada de la causa. El resultado del test de alcohol se informó en 22." },
+        { "titulo": "Lo que se podría corregir", "texto": "En 12 casos hay un dato que apunta a una obra o un servicio: pozos, barro o carga en la calzada, semáforos sin funcionar, señalización y la pasarela del puente Dardo Rocha. En 6 de ellos la nota lo da como causa." },
+        { "titulo": "Las calles", "texto": "Lectura del Observatorio: con pocas calles asfaltadas, el tránsito se concentraría en ellas, y los choques también. Es una hipótesis, porque no hay datos de circulación para comparar." },
+        { "titulo": "Lo que falta", "texto": "Lo publicado sería menos de un tercio de lo que ocurre, según una cuenta orientativa que explica el informe completo." }
+      ],
+      "pdf": "informes/informe-completo-transito-2026.pdf",
+      "paginas": 7
+    },
     {
       "mes": "12-2026",
       "fecha": "01-01-2027",
