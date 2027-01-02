@@ -27,6 +27,7 @@
   const ordenMes = (m) => { const [mm, aa] = String(m).split("-"); return aa + mm; };
   const contar = (arr, fn) => { const c = new Map(); for (const x of arr) { const k = fn(x); if (k) c.set(k, (c.get(k) || 0) + 1); } return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); };
   const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+  const quedan = (n) => `${n === 1 ? "queda" : "quedan"} ${n}`;
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const lista = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`;
 
@@ -259,7 +260,7 @@
     const e = estado();
     const hs = D.hechos.filter((h) => coincide(h, e)).sort((a, b) => ordenFecha(b.fecha).localeCompare(ordenFecha(a.fecha)) || b.id.localeCompare(a.id));
     $("total").textContent = hs.length;
-    $("total-texto").textContent = `${hs.length === 1 ? "hecho" : "hechos"} ${e.ver ? "verificados" : "publicados"} en ${e.partido || "los tres partidos"}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.categoria ? `, ${e.categoria}` : e.grupo ? `, ${e.grupo.replace(/^D/, "d")}` : ""}${e.grave ? ", solo los de mayor pena" : ""}${e.texto ? `, con "${$("f-texto").value.trim()}"` : ""}`;
+    $("total-texto").textContent = `${hs.length === 1 ? "hecho" : "hechos"} ${e.ver ? "verificado" : "publicado"}${hs.length === 1 ? "" : "s"} en ${e.partido || "los tres partidos"}${e.mes ? `, ${mesTexto(e.mes)}` : ""}${e.categoria ? `, ${e.categoria}` : e.grupo ? `, ${e.grupo.replace(/^D/, "d")}` : ""}${e.grave ? ", solo los de mayor pena" : ""}${e.texto ? `, con "${$("f-texto").value.trim()}"` : ""}`;
     const top = contar(hs, (h) => h.categoria)[0];
     const topGrupo = contar(hs, (h) => h.bien)[0];
     const graves = hs.filter((h) => h.mayor_pena).length;
@@ -305,18 +306,19 @@
     $("lista").innerHTML = visibles.map((h) => hechoHtml(h, series, D.novedades.filter((n) => n.id_hecho === h.id))).join("");
     $("vacio").hidden = hs.length > 0;
     $("lista-mas").hidden = hs.length <= visibles.length;
-    $("lista-mas").textContent = `Ver más hechos (quedan ${hs.length - visibles.length})`;
+    $("lista-mas").textContent = `Ver más hechos (${quedan(hs.length - visibles.length)})`;
 
     const cs = causas(e);
     $("novedades-lista").innerHTML = cs.length ? cs.slice(0, paginaCausas * CAUSAS_POR_PAGINA).map(causaHtml).join("") : '<p class="vacio">Ninguna novedad coincide con estos filtros.</p>';
     $("causas-mas").hidden = cs.length <= paginaCausas * CAUSAS_POR_PAGINA;
-    $("causas-mas").textContent = `Ver más causas (quedan ${cs.length - paginaCausas * CAUSAS_POR_PAGINA})`;
+    $("causas-mas").textContent = `Ver más causas (${quedan(cs.length - paginaCausas * CAUSAS_POR_PAGINA)})`;
 
     const enSel = D.hechos.filter((h) => coincide(h, { ...e, ver: false }));
     const crit = new Map(contar(hs, (h) => h.criterio));
-    $("m-ver").textContent = `En la selección actual, ${enSel.filter((h) => h.verificado).length} de ${enSel.length} hechos están verificados.`;
-    $("m-robo").textContent = `En la selección actual, ${sinConf} de los ${dicenRobo.length} hechos que la prensa llamó robo no describen fuerza ni violencia y se cuentan como hurto.`;
-    $("m-fechas").textContent = `En la selección actual: ${crit.get("Coincidencia de 2 o más medios independientes") || 0} fechas por coincidencia de medios independientes, ${crit.get("Coincidencia posiblemente del mismo parte") || 0} con coincidencia que puede venir del mismo parte, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${crit.get("Rango desde-hasta") || 0} por rango.`;
+    const verSel = enSel.filter((h) => h.verificado).length;
+    $("m-ver").textContent = `En la selección actual, ${verSel} de ${plural(enSel.length, "hecho", "hechos")} ${verSel === 1 || enSel.length === 1 ? "está verificado" : "están verificados"}.`;
+    $("m-robo").textContent = `En la selección actual, ${sinConf} de ${dicenRobo.length === 1 ? "1 hecho" : `los ${dicenRobo.length} hechos`} que la prensa llamó robo ${sinConf === 1 || dicenRobo.length === 1 ? "no describe fuerza ni violencia y se cuenta" : "no describen fuerza ni violencia y se cuentan"} como hurto.`;
+    $("m-fechas").textContent = `En la selección actual: ${plural(crit.get("Coincidencia de 2 o más medios independientes") || 0, "fecha", "fechas")} por coincidencia de medios independientes, ${crit.get("Coincidencia posiblemente del mismo parte") || 0} con coincidencia que puede venir del mismo parte, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${crit.get("Rango desde-hasta") || 0} por rango.`;
   }
 
   function redibujar() { paginaHechos = 1; paginaCausas = 1; dibujar(); }
