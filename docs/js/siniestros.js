@@ -1,7 +1,7 @@
 /* Página "Datos sobre seguridad vial" (seguridad-vial.html). Nació como capa aparte dentro de la página de
  * seguridad (pedido del Observatorio, 15/12/2026: "Capa aparte") y desde el 16/12/2026 tiene página propia ("Cada
  * botón tiene que llevar a una página aparte, independiente"). Lee datos/siniestros.json
- * (scripts/armar_siniestros.py). No usa seguridad.js: sus propios filtros, gráficos, informe y listado, y no
+ * (scripts/armar_siniestros.py). No usa seguridad.js: sus propios filtros, gráficos, resumen ejecutivo y listado, y no
  * suma a los totales de hechos delictivos. */
 (() => {
   "use strict";
@@ -32,6 +32,8 @@
   const suma = (arr, k) => arr.reduce((t, s) => t + (s[k] || 0), 0);
 
   let D = { siniestros: [], periodo: { meses: [] } };
+  // Resumen ejecutivo escrito de cada mes, con el enlace a su informe completo (datos/siniestros_resumenes.json).
+  let RESUMENES = [];
   // El último mes es provisorio si los datos llegan hasta un día que no es el último del mes, o si el script lo deja
   // abierto porque todavía pueden salir notas (ULTIMO_MES_ABIERTO, scripts/armar_siniestros.py).
   const mesParcial = () => { if (D.periodo.abierto) return true; const [d, m, a] = String(D.periodo.hasta || "").split("-").map(Number); return Boolean(d) && new Date(a, m, 0).getDate() !== d; };
@@ -175,7 +177,8 @@
     $("sv-m-fechas").textContent = `En la selección actual: ${crit.get("Coincidencia de 2 o más medios independientes") || 0} fechas por coincidencia de medios, ${crit.get("Día explícito en una sola fuente") || 0} con el día dado por una sola fuente y ${ss.length - (crit.get("Coincidencia de 2 o más medios independientes") || 0) - (crit.get("Día explícito en una sola fuente") || 0)} aproximadas.`;
   }
 
-  // Informe mensual propio de seguridad vial (pedido del Observatorio, 16/12/2026): sale solo de estos datos, para
+  // Resumen ejecutivo del mes (decisión del Observatorio, 01/01/2027): el texto escrito y el enlace al informe completo,
+  // si los hay, y debajo el resumen automático. Ese resumen (pedido del 16/12/2026) sale solo de estos datos, para
   // seguir mes a mes los siniestros publicados en el partido de Necochea (desde el 21/12/2026, solo el partido).
   function informe() {
     const meses = D.periodo.meses;
@@ -205,7 +208,7 @@
     const graves = suma(ss, "graves");
     const fiscalia = ss.filter((s) => s.intervencion && s.intervencion.startsWith("Sí")).length;
     const ver = ss.filter((s) => s.verificado).length;
-    $("sv-informe-cuerpo").innerHTML = ss.length ? `
+    const datos = ss.length ? `
       <p>En ${esc(mesTexto(m))}${parcial ? ` (hasta el ${esc(D.periodo.hasta)}; dato provisorio, porque todavía pueden sumarse siniestros que se publiquen después)` : ""} la prensa publicó <strong>${plural(ss.length, "siniestro vial", "siniestros viales")}</strong> en el partido de Necochea${esc(comparar(ss.length, ant && ant.length))}. ${plural(ver, "está verificado", "están verificados")} por dos medios o más.</p>
       <ul>
         <li>Por tipo: ${esc(enLista(contar(ss, (s) => s.tipo)))}.</li>
@@ -218,6 +221,17 @@
       </ul>
       <p class="meta">Resumen automático que sale de los datos de esta página, no de los de delitos. Son siniestros publicados, no todos los que ocurrieron: una diferencia entre meses puede deberse a cuánto se publicó.</p>`
       : `<p>En ${esc(mesTexto(m))} no hay siniestros viales publicados.</p>`;
+    const r = RESUMENES.find((x) => x.mes === m);
+    $("sv-informe-cuerpo").innerHTML = r ? `
+      <div class="resumen-mes">
+        <h3>${esc(mesTexto(m).replace(/^./, (x) => x.toUpperCase()))}</h3>
+        <p class="resumen-entrada">${esc(r.entrada)}</p>
+        <dl>${r.puntos.map((p) => `<div><dt>${esc(p.titulo)}</dt><dd>${esc(p.texto)}</dd></div>`).join("")}</dl>
+        ${r.pdf ? `<p><a class="boton" href="${esc(r.pdf)}" target="_blank" rel="noopener">Leé el informe completo acá</a></p>
+        <p class="meta">PDF${r.paginas ? `, ${plural(r.paginas, "página", "páginas")}` : ""}. Se abre en otra pestaña.</p>` : ""}
+      </div>
+      <details class="resumen-datos"><summary>Más datos de ${esc(mesTexto(m))}</summary>${datos}</details>`
+      : `<p class="meta">Este mes todavía no tiene resumen escrito ni informe completo. Lo que sigue sale directamente de los datos.</p>${datos}`;
   }
 
   function redibujar() { pagina = 1; dibujar(); }
@@ -230,7 +244,7 @@
     $("sf-vehiculo").innerHTML = '<option value="">Todos los vehículos</option>' + contar(D.siniestros, (s) => [...new Set(s.vehiculos)]).map(([v]) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
     $("sv-hasta").textContent = D.periodo.hasta || "";
     if (D.periodo.desde) $("sv-desde").textContent = D.periodo.desde;
-    // El informe abre en el último mes completo; el mes en curso aparece marcado como parcial.
+    // El resumen abre en el último mes completo; el mes en curso aparece marcado como parcial.
     const ultimo = meses[meses.length - 1];
     $("sv-i-mes").innerHTML = [...meses].reverse().map((m) => `<option value="${esc(m)}">${esc(mesTexto(m))}${m === ultimo && mesParcial() ? ` (hasta el ${esc(D.periodo.hasta)})` : ""}</option>`).join("");
     if (mesParcial() && meses.length > 1) $("sv-i-mes").value = meses[meses.length - 2];
@@ -264,7 +278,9 @@
     document.dispatchEvent(new Event("observatorio:contenido-listo")); // para js/ancla.js
   }
 
-  fetch("datos/siniestros.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((datos) => { D = datos; iniciar(); })
+  Promise.all([
+    fetch("datos/siniestros.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("datos/siniestros_resumenes.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([datos, escritos]) => { D = datos; RESUMENES = escritos.resumenes || []; iniciar(); })
     .catch(() => { $("sv-resumen").textContent = "No se pudieron cargar los siniestros viales. Probá de nuevo con conexión."; });
 })();

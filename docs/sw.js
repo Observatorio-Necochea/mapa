@@ -6,7 +6,7 @@
  * ni se guardan: la política de uso de OpenStreetMap prohíbe el uso sin
  * conexión y la descarga anticipada.
  */
-const CACHE = "mapa-riesgos-v228";
+const CACHE = "mapa-riesgos-v229";
 const BASE = [
   "./",
   "index.html",
@@ -75,7 +75,8 @@ self.addEventListener("fetch", (evento) => {
   const url = new URL(evento.request.url);
   if (evento.request.method !== "GET" || url.origin !== self.location.origin) return;
   // El audio de los informes va directo a la red: el navegador lo pide por partes (Range) y esas respuestas no se guardan.
-  if (url.pathname.endsWith(".mp3")) return;
+  // Los informes en PDF, por lo mismo: el lector de PDF también los pide por partes.
+  if (/\.(mp3|pdf)$/.test(url.pathname)) return;
   // "no-cache": el navegador pregunta al servidor si el archivo cambió en lugar de usar su copia HTTP
   // (GitHub Pages permite guardarla 10 minutos). Sin esto, una versión nueva tardaba en verse.
   // Una navegación no admite opciones sobre el pedido original: se arma uno nuevo con la misma URL.

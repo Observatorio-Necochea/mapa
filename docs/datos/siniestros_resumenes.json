@@ -1,0 +1,19 @@
+{
+  "nota": "Resumen ejecutivo de cada mes de la página de seguridad vial y enlace a su informe completo en PDF. Para sumar un mes: copiar el PDF a docs/informes/ y agregar arriba de la lista {\"mes\": \"MM-AAAA\", \"fecha\": \"DD-MM-AAAA\", \"entrada\": \"...\", \"puntos\": [{\"titulo\": \"...\", \"texto\": \"...\"}], \"pdf\": \"informes/archivo.pdf\", \"paginas\": N}. Sin calles ni esquinas. Cada mes se publica solo con la aprobación del Observatorio.",
+  "resumenes": [
+    {
+      "mes": "12-2026",
+      "fecha": "01-01-2027",
+      "entrada": "La prensa local publicó 26 siniestros viales ocurridos en el partido de Necochea. En 14 hubo personas heridas, al menos 17. No murió nadie.",
+      "puntos": [
+        { "titulo": "El mes", "texto": "Diciembre quedó en el promedio del año, que también es de 26 siniestros por mes." },
+        { "titulo": "Las motos", "texto": "Hubo al menos una en 11 de los 26 siniestros, y en 8 de los 14 que dejaron personas heridas." },
+        { "titulo": "Las causas", "texto": "En 18 de los 26, las notas no dicen nada de la causa. Por eso no se puede saber cuántos se habrían evitado." },
+        { "titulo": "Lo que se podría corregir", "texto": "En 2 casos hay un dato que apunta a una obra o un servicio: el estado de la pasarela del puente Dardo Rocha y la tierra sobre una avenida. En ninguno de los dos alcanza para dar la causa por probada." },
+        { "titulo": "Los vuelcos de camiones", "texto": "Volcó la batea de un camión a la salida de una planta de silos, en Quequén. Lectura del Observatorio: en ese vuelco y en otros del año podría pesar el borde entre el asfalto y la tierra de los ingresos. Es una inferencia, y el informe completo explica qué la apoya y qué la limita." }
+      ],
+      "pdf": "informes/informe-completo-transito-2026-12.pdf",
+      "paginas": 4
+    }
+  ]
+}
