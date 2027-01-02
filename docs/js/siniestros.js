@@ -222,15 +222,16 @@
       <p class="meta">Resumen automático que sale de los datos de esta página, no de los de delitos. Son siniestros publicados, no todos los que ocurrieron: una diferencia entre meses puede deberse a cuánto se publicó.</p>`
       : `<p>En ${esc(mesTexto(m))} no hay siniestros viales publicados.</p>`;
     const r = RESUMENES.find((x) => x.mes === m);
+    const anual = /^\d{4}$/.test(m); // año completo: sin datos automáticos, que son los gráficos de arriba
     $("sv-informe-cuerpo").innerHTML = r ? `
       <div class="resumen-mes">
-        <h3>${esc(mesTexto(m).replace(/^./, (x) => x.toUpperCase()))}</h3>
+        <h3>${anual ? `Año ${esc(m)}` : esc(mesTexto(m).replace(/^./, (x) => x.toUpperCase()))}</h3>
         <p class="resumen-entrada">${esc(r.entrada)}</p>
         <dl>${r.puntos.map((p) => `<div><dt>${esc(p.titulo)}</dt><dd>${esc(p.texto)}</dd></div>`).join("")}</dl>
         ${r.pdf ? `<p><a class="boton" href="${esc(r.pdf)}" target="_blank" rel="noopener">Leé el informe completo acá</a></p>
         <p class="meta">PDF${r.paginas ? `, ${plural(r.paginas, "página", "páginas")}` : ""}. Se abre en otra pestaña.</p>` : ""}
       </div>
-      <details class="resumen-datos"><summary>Más datos de ${esc(mesTexto(m))}</summary>${datos}</details>`
+      ${anual ? "" : `<details class="resumen-datos"><summary>Más datos de ${esc(mesTexto(m))}</summary>${datos}</details>`}`
       : `<p class="meta">Este mes todavía no tiene resumen escrito ni informe completo. Lo que sigue sale directamente de los datos.</p>${datos}`;
   }
 
@@ -248,6 +249,10 @@
     const ultimo = meses[meses.length - 1];
     $("sv-i-mes").innerHTML = [...meses].reverse().map((m) => `<option value="${esc(m)}">${esc(mesTexto(m))}${m === ultimo && mesParcial() ? ` (hasta el ${esc(D.periodo.hasta)})` : ""}</option>`).join("");
     if (mesParcial() && meses.length > 1) $("sv-i-mes").value = meses[meses.length - 2];
+    // Los años con resumen van arriba de la lista. Si el último año relevado está cerrado y tiene el suyo, abre ese.
+    const anios = RESUMENES.map((x) => x.mes).filter((x) => /^\d{4}$/.test(x)).sort().reverse();
+    $("sv-i-mes").insertAdjacentHTML("afterbegin", anios.map((a) => `<option value="${esc(a)}">año ${esc(a)} completo</option>`).join(""));
+    if (!mesParcial() && anios.includes(ultimo.slice(-4)) && ultimo.startsWith("12")) $("sv-i-mes").value = ultimo.slice(-4);
     $("sv-i-mes").addEventListener("change", informe);
     informe();
     const conPenal = D.siniestros.filter((s) => s.penal);
