@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T09:01:34+00:00",
+  "generado": "2026-12-31T01:23:49+00:00",
   "grupos": [
     {
       "id": "referencia",
@@ -34,28 +34,6 @@
       "nombre": "Capacidad de respuesta"
     }
   ],
-  "grupos_playa": [
-    {
-      "id": "playa",
-      "nombre": "En la playa"
-    },
-    {
-      "id": "salud",
-      "nombre": "Salud"
-    },
-    {
-      "id": "respuesta",
-      "nombre": "Organismos de respuesta"
-    },
-    {
-      "id": "verde",
-      "nombre": "Forestaciones y bosques"
-    },
-    {
-      "id": "referencia",
-      "nombre": "Referencia"
-    }
-  ],
   "capas": [
     {
       "id": "limite",
@@ -79,6 +57,17 @@
       "que_representa": "El límite administrativo del partido de Necochea (código 06581) según el IGN, con geometría de origen catastral (ARBA).",
       "que_no_representa": "No reemplaza a una mensura: sirve para ubicarse y para recortar las demás capas.",
       "limitaciones": "Geometría detallada (32.136 vértices). Reemplazó el 26/09/2026 a la versión generalizada de Georef (57 vértices); el cambio movió la asignación al partido de algunos elementos cercanos al borde (por ejemplo, 4 focos MODIS menos y 1 VIIRS más). El IGN no informa la fecha.",
+      "estado": "verificada",
+      "elementos": 1,
+      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
+      "procesado": "2026-09-28T05:39:31+00:00",
+      "verificacion": {
+        "fecha": "2026-10-07",
+        "controles": [
+          "1 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
+        ]
+      },
       "mapas": [
         "riesgo",
         "playa"
@@ -86,17 +75,6 @@
       "playa": {
         "grupo": "referencia",
         "activa_al_inicio": true
-      },
-      "estado": "verificada",
-      "elementos": 1,
-      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
-      "procesado": "2026-09-28T05:39:31+00:00",
-      "verificacion": {
-        "fecha": "2027-01-02",
-        "controles": [
-          "1 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
-        ]
       }
     },
     {
@@ -125,7 +103,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "6 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -171,7 +149,7 @@
         "Agua permanente": 2004
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "Imagen PNG de 0.1 MB, dentro de la caja del partido.",
           "Licencia confirmada en https://global-surface-water.appspot.com/download (leída el 2026-10-07)."
@@ -208,7 +186,7 @@
       "fecha_datos": "Recurso publicado el 13/07/2023 según datos.gob.ar; la fuente no informa la fecha de la delimitación. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:34+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "1 elementos, todos dentro de la caja de la cuenca y sin etiquetas excluidas.",
           "Licencia confirmada en https://datos.gob.ar/api/3/action/package_show?id=cuencas-hidricas-cohife (leída el 2026-10-05)."
@@ -252,7 +230,7 @@
         "Acequia, zanja o zanjón": 46
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "329 elementos, todos dentro de la caja de la cuenca y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -285,7 +263,7 @@
       "fecha_datos": "El IGN no informa la fecha de estas capas: su enlace de metadatos está desactivado en la página de Capas SIG y el archivo devuelve 404 (26/09/2026). Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "138 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -318,10 +296,10 @@
       "fecha_datos": "Base de OpenStreetMap al 2026-09-26T17:21:54Z (UTC).",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "2279 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
+          "La respuesta cruda de Overpass no trae elementos de vigilancia.",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
         ]
       }
@@ -352,7 +330,7 @@
       "fecha_datos": "El servicio del IGN no informa la fecha de esta capa; la documentación que republica la provincia es del 24/10/2021. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "229 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -385,7 +363,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "40 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -418,7 +396,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "16 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -483,7 +461,7 @@
         "2": 17
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "654 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy (leída el 2026-10-07)."
@@ -535,7 +513,7 @@
         "0": 601
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "601 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy (leída el 2026-10-07)."
@@ -563,6 +541,17 @@
       "que_representa": "Forestaciones (36), bosques (7) y plantaciones permanentes (4). Sirven para leer la amenaza de incendio junto con los focos de calor: son vegetación leñosa, un combustible distinto del pastizal.",
       "que_no_representa": "No indica especie, estado ni carga de combustible.",
       "limitaciones": "Escala regional: las forestaciones chicas pueden faltar. El IGN no informa la fecha.",
+      "estado": "verificada",
+      "elementos": 47,
+      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
+      "procesado": "2026-09-28T05:39:32+00:00",
+      "verificacion": {
+        "fecha": "2026-10-07",
+        "controles": [
+          "47 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
+        ]
+      },
       "mapas": [
         "riesgo",
         "playa"
@@ -570,17 +559,6 @@
       "playa": {
         "grupo": "verde",
         "activa_al_inicio": false
-      },
-      "estado": "verificada",
-      "elementos": 47,
-      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
-      "procesado": "2026-09-28T05:39:32+00:00",
-      "verificacion": {
-        "fecha": "2027-01-02",
-        "controles": [
-          "47 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
-        ]
       }
     },
     {
@@ -620,10 +598,10 @@
       "fecha_datos": "Base de OpenStreetMap al 2026-09-26T17:24:01Z (UTC).",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "643 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
+          "La respuesta cruda de Overpass no trae elementos de vigilancia.",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
         ]
       }
@@ -655,7 +633,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "9 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -689,7 +667,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "11 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -723,7 +701,7 @@
       "fecha_datos": null,
       "procesado": "2026-10-01T03:27:38+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "5 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en http://datos.energia.gob.ar/api/3/action/package_show?id=transporte-hidrocarburos-ductos-troncales-gasoductos (leída el 2026-10-07)."
@@ -765,7 +743,7 @@
         "Subterránea": 1266
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "5502 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://datos.gob.ar/api/3/action/package_show?id=redes-de-distribucion-electrica-del-consejo-federal (leída el 2026-10-05)."
@@ -798,10 +776,10 @@
       "fecha_datos": "Base de OpenStreetMap al 2026-09-27T22:23:36Z (UTC).",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "1474 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
+          "La respuesta cruda de Overpass no trae elementos de vigilancia.",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
         ]
       }
@@ -833,7 +811,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "31 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -867,7 +845,7 @@
       "fecha_datos": "Recurso actualizado por última vez el 11/09/2019, según datos.gob.ar. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:36+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "2 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://datos.gob.ar/api/3/action/package_show?id=centros-de-almacenamiento-transitorio-de-envases-de-productos-fitosanitarios (leída el 2026-10-07)."
@@ -916,7 +894,7 @@
         "Estaciones de servicio": 19
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "42 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://datos.gob.ar/api/3/action/package_show?id=registro-de-operadores-autorizados-para-la-venta-de-combustibles-liquidos (leída el 2026-10-07).",
@@ -958,7 +936,7 @@
         "Estación abandonada": 8
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "14 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -991,7 +969,7 @@
       "fecha_datos": "Metadato del IGN creado el 24/10/2021, con actualización mensual declarada (https://www.ign.gob.ar/capas-sig/metadata/red_vial_provincial.pdf); el servicio no informa la fecha de la versión consultada. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "19 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -1046,7 +1024,7 @@
         "Industrial y portuaria": 13
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "148 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07)."
@@ -1079,7 +1057,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "7 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -1128,7 +1106,7 @@
         "150 a 300 hab/ha": 1
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "162 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://ri.conicet.gov.ar/handle/11336/284095 (leída el 2026-10-07)."
@@ -1161,7 +1139,7 @@
       "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:32+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "140 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
@@ -1189,6 +1167,17 @@
       "que_representa": "Hospitales, salas y centros de salud (22): infraestructura que en una emergencia tiene que seguir funcionando.",
       "que_no_representa": "No informa camas, servicios ni capacidad.",
       "limitaciones": "Puede haber establecimientos cerrados o nuevos que no figuren. El IGN no informa la fecha.",
+      "estado": "verificada",
+      "elementos": 22,
+      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
+      "procesado": "2026-09-28T05:39:32+00:00",
+      "verificacion": {
+        "fecha": "2026-10-07",
+        "controles": [
+          "22 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
+        ]
+      },
       "mapas": [
         "riesgo",
         "playa"
@@ -1196,17 +1185,6 @@
       "playa": {
         "grupo": "salud",
         "activa_al_inicio": true
-      },
-      "estado": "verificada",
-      "elementos": 22,
-      "fecha_datos": "El IGN no informa la fecha de esta capa. Consulta al servicio: 2026-09-28.",
-      "procesado": "2026-09-28T05:39:32+00:00",
-      "verificacion": {
-        "fecha": "2027-01-02",
-        "controles": [
-          "22 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07)."
-        ]
       }
     },
     {
@@ -1234,7 +1212,7 @@
       "fecha_datos": "Temporada 2026-2027; la lista de puntos fue actualizada el 30/12/2026. Consulta al servicio: 2026-12-31.",
       "procesado": "2026-12-31T01:23:49+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-12-31",
         "controles": [
           "4 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia no indicada en la información reunida el 31/12/2026; se cita cada fuente y no se reproducen los textos."
@@ -1276,7 +1254,7 @@
         "Cámaras de bombeo": 11
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "59 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07)."
@@ -1321,7 +1299,7 @@
         "Usos múltiples": 2
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-12-15",
         "controles": [
           "23 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
@@ -1366,7 +1344,7 @@
         "Solo satelital": 2
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "7 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Términos de uso de ENACOM (https://www.enacom.gob.ar/terminos-de-uso_p1004) leídos a mano por un colaborador el 01/10/2026, porque el sitio no responde desde el entorno: el texto y la lectura están en DATOS.md, sección 18."
@@ -1415,7 +1393,7 @@
         "Menos de 20 hogares": 45
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "229 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://ri.conicet.gov.ar/handle/11336/277944 (leída el 2026-10-07).",
@@ -1450,7 +1428,7 @@
       "fecha_datos": "Corte del 05/12/2023, según el nombre del archivo publicado. Consulta al servicio: 2026-09-28.",
       "procesado": "2026-09-28T05:39:36+00:00",
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "9 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://datos.gob.ar/api/3/action/package_show?id=registro-nacional-de-barrios-populares (leída el 2026-10-07)."
@@ -1489,14 +1467,6 @@
       "que_representa": "Los cuerpos que intervienen en la gestión del riesgo y los siniestros en el partido, cada uno con su color: policía (comisarías, subcomisarías, el Comando de Patrullas y, cuando se carguen, la Policía Rural y la Policía Vial), Prefectura Naval, bomberos, Defensa Civil, el Centro Operativo de Monitoreo, guardavidas, guardaparques, Cruz Roja y radioaficionados. Según el municipio, estos organismos trabajan en conjunto ante los temporales (por ejemplo, https://necochea.gov.ar/arboles-y-postes-caidos-techos-volados-y-cuatro-auto-evacuados-por-los-fuertes-vientos/, 26/08/2021). Los radioaficionados están porque la Provincia les asigna un papel en las comunicaciones de emergencia (Decreto 275/2021, Anexo II, acciones de la Dirección Provincial de Defensa Civil). También se muestran, fuera del límite, los cuarteles de bomberos de partidos vecinos que asisten al de Necochea: Bomberos Voluntarios de San Cayetano (cuartel de la ciudad y destacamento del balneario, para el oeste del partido) Bomberos Voluntarios de Benito Juárez (para el norte) y los bomberos de Lobería (cuartel de la ciudad y destacamento de San Manuel).",
       "que_no_representa": "No indica dotación, equipamiento, horarios ni área de cobertura. Los guardavidas funcionan solo en temporada de verano. No incluye cámaras de videovigilancia ni datos de las personas que trabajan en cada organismo.",
       "limitaciones": "Fuentes en orden de prioridad: las comisarías de la Provincia (autoridad sobre su policía; junio de 2026), el IGN (posiciones confirmadas por un colaborador en el visor del IGN; sin fecha informada), ubicaciones fijadas en OpenStreetMap y el resto de OpenStreetMap. Si dos fuentes traen el mismo organismo a menos de 200 m o con el mismo nombre, queda la primera. La Comisaría Necochea 1ª figura en la Provincia sin coordenadas, así que se usa el punto del IGN. La coordenada que la Provincia da para la Comisaría de la Mujer no cae en su propia dirección (Calle 24 N° 4242, confirmada por un colaborador) sino en Calle 24 y 67: se usa el punto del IGN, que está en esa dirección. La Provincia no publica en datos abiertos la ubicación del Comando de Patrullas, la Policía Rural ni la Policía Vial, y ninguna de las tres figura en el IGN ni en OpenStreetMap (búsqueda del 27/09/2026); lo mismo pasa con los radio clubes. El Comando de Patrullas se publica con el punto que aportó un colaborador que conoce el lugar (28/09/2026), y la ventana lo dice. Los bomberos voluntarios de Ramón Santamarina no tienen cuartel propio publicado: su punto marca el pueblo y no señala ninguna vivienda. La cobertura de los cuarteles de San Cayetano, Benito Juárez y Lobería la informa un colaborador; la de Lobería la confirma el municipio (incendio de Costa Bonita, 17/12/2020). Sus puntos salen de OpenStreetMap, salvo el de San Manuel. Guardavidas, guardaparques, Cruz Roja, esas tres dependencias policiales y los radio clubes aparecen a medida que se cargan en OpenStreetMap. Los predios y edificios se muestran como su punto central.",
-      "mapas": [
-        "riesgo",
-        "playa"
-      ],
-      "playa": {
-        "grupo": "respuesta",
-        "activa_al_inicio": false
-      },
       "estado": "verificada",
       "elementos": 26,
       "fecha_datos": "OpenStreetMap al 2026-09-26T23:42:00Z (UTC); IGN sin fecha informada.",
@@ -1513,15 +1483,23 @@
         "Radioaficionados": 1
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "26 elementos, todos dentro de la caja de la zona del partido y de los cuarteles vecinos y sin etiquetas excluidas.",
-          "Respuesta cruda de Overpass no disponible en esta copia; se confía en el control del archivo publicado.",
+          "La respuesta cruda de Overpass no trae elementos de vigilancia.",
           "Licencia confirmada en https://www.ign.gob.ar/descargas/tyc1.html (leída el 2026-10-07).",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07).",
           "Licencia confirmada en https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias (leída el 2026-10-07).",
           "Licencia confirmada en https://catalogo.datos.gba.gob.ar/api/3/action/package_show?id=comisarias-de-la-mujer (leída el 2026-10-07)."
         ]
+      },
+      "mapas": [
+        "riesgo",
+        "playa"
+      ],
+      "playa": {
+        "grupo": "respuesta",
+        "activa_al_inicio": false
       }
     },
     {
@@ -1559,7 +1537,7 @@
         "Evacuación ante catástrofes": 1
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "2 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
@@ -1598,7 +1576,7 @@
         "Cáritas": 4
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-10-07",
         "controles": [
           "9 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
           "Fuente propia: puntos aportados por colaboradores del proyecto que conocen el lugar, publicados bajo CC BY 4.0."
@@ -1633,6 +1611,24 @@
       "que_representa": "Los puestos de guardavidas de las playas y de los balnearios del río Quequén Grande, las tres postas sanitarias de verano, la posta de seguridad de Villa Zabala, y el puesto de verano de Prefectura. Todos funcionan en temporada de verano; la base de guardaparques, que funciona todo el año, está en \"Organismos de respuesta\".",
       "que_no_representa": "No indica si el puesto está abierto hoy ni sus horarios, que cambian cada temporada y dentro de ella (la Municipalidad los informa cada año). No incluye los guardavidas privados de cada balneario. Un puesto sin guardavidas no es una playa segura para bañarse.",
       "limitaciones": "Los puntos vienen del mapa municipal de 2023 y se cotejaron con las notas municipales de la temporada 2025-2026 y con la de la segunda etapa de la temporada 2026-2027 (26/11/2026); los puestos que ese mapa no tiene se ubicaron en OpenStreetMap (un balneario, el paso entre dos balnearios, un puente, un muelle o un cruce de calles), y cada ventana dice de dónde sale el punto. Falta el puesto 61, que OpenStreetMap no permite ubicar. Las postas de seguridad del Operativo Sol 2026 no tienen ubicación publicada.",
+      "estado": "verificada",
+      "elementos": 42,
+      "fecha_datos": "Mapa municipal de 2023; vigencia según la nota municipal de la segunda etapa de la temporada 2026-2027 (26/11/2026); OpenStreetMap al 2026-08-04 (UTC).",
+      "procesado": "2026-10-05T02:57:38+00:00",
+      "por_tipo": {
+        "Posta sanitaria": 3,
+        "Posta de seguridad": 1,
+        "Prefectura Naval (puesto de verano)": 1,
+        "Guardavidas": 37
+      },
+      "verificacion": {
+        "fecha": "2026-12-15",
+        "controles": [
+          "42 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
+          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
+          "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
+        ]
+      },
       "mapas": [
         "playa"
       ],
@@ -1645,24 +1641,6 @@
         "por_tipo": {
           "Guardavidas": 29
         }
-      },
-      "estado": "verificada",
-      "elementos": 42,
-      "fecha_datos": "Mapa municipal de 2023; vigencia según la nota municipal de la segunda etapa de la temporada 2026-2027 (26/11/2026); OpenStreetMap al 2026-08-04 (UTC).",
-      "procesado": "2026-10-05T02:57:38+00:00",
-      "por_tipo": {
-        "Posta sanitaria": 3,
-        "Posta de seguridad": 1,
-        "Prefectura Naval (puesto de verano)": 1,
-        "Guardavidas": 37
-      },
-      "verificacion": {
-        "fecha": "2027-01-02",
-        "controles": [
-          "42 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
-          "Licencia confirmada en https://www.openstreetmap.org/copyright (leída el 2026-10-07)."
-        ]
       }
     },
     {
@@ -1731,10 +1709,6 @@
       "que_representa": "El sentido de circulación de los vehículos en la zona costera del oeste, de Miguel Lillo a la calle 209: los recorridos de acceso (avenida 2) y de retorno (avenida 10), las calles que suben o bajan hacia la playa y las flechas del mapa municipal que marcan el sentido.",
       "que_no_representa": "No indica velocidades, horarios ni cortes de tránsito, que pueden cambiar en la temporada. No cubre el resto de la costa.",
       "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 10 tramos y 10 flechas. Las flechas son dibujos del mapa, no señales ubicadas en la calle.",
-      "playa": {
-        "grupo": "playa",
-        "activa_al_inicio": false
-      },
       "estado": "verificada",
       "elementos": 20,
       "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026.",
@@ -1746,11 +1720,16 @@
         "Hacia el sur": 2
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-12-15",
         "controles": [
-          "20 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07)."
+          "20 elementos, todos dentro de la caja del partido.",
+          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
+          "Coordenadas copiadas de la exportación KML y controladas con una suma de verificación (10047 caracteres)."
         ]
+      },
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
       }
     },
     {
@@ -1783,10 +1762,6 @@
       "que_representa": "Las bajadas y subidas de vehículos a la playa y las dos zonas de la arena donde se permite circular en vehículo (Puerto y Muelle-Kabril), según el mapa municipal.",
       "que_no_representa": "No dice en qué horario se puede bajar ni si una bajada está habilitada hoy. Fuera de estas zonas, la circulación en la playa no está marcada en el mapa.",
       "limitaciones": "Se publica lo que tiene el mapa municipal, sin cambios: 8 polígonos. Los límites son los que dibujó el municipio, a la escala de su mapa.",
-      "playa": {
-        "grupo": "playa",
-        "activa_al_inicio": false
-      },
       "estado": "verificada",
       "elementos": 8,
       "fecha_datos": "Mapa municipal publicado en Mapas Útiles, leído el 15/12/2026.",
@@ -1798,12 +1773,39 @@
         "Subida": 1
       },
       "verificacion": {
-        "fecha": "2027-01-02",
+        "fecha": "2026-12-15",
         "controles": [
-          "8 elementos, todos dentro de la caja del partido y sin etiquetas excluidas.",
-          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07)."
+          "8 elementos, todos dentro de la caja del partido.",
+          "Licencia confirmada en https://necochea.gov.ar/transparencia/ (leída el 2026-10-07).",
+          "Coordenadas copiadas de la exportación KML y controladas con una suma de verificación (10047 caracteres)."
         ]
+      },
+      "playa": {
+        "grupo": "playa",
+        "activa_al_inicio": false
       }
+    }
+  ],
+  "grupos_playa": [
+    {
+      "id": "playa",
+      "nombre": "En la playa"
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud"
+    },
+    {
+      "id": "respuesta",
+      "nombre": "Organismos de respuesta"
+    },
+    {
+      "id": "verde",
+      "nombre": "Forestaciones y bosques"
+    },
+    {
+      "id": "referencia",
+      "nombre": "Referencia"
     }
   ]
 }
