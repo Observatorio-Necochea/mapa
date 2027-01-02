@@ -32,7 +32,7 @@ from resguardo import resguardar
 # Período publicado: los meses ya cerrados y revisados del relevamiento.
 MESES = ["01-2026", "02-2026", "03-2026", "04-2026", "05-2026", "06-2026", "07-2026", "08-2026", "09-2026", "10-2026", "11-2026", "12-2026"]
 DESDE, HASTA = datetime.date(2026, 1, 1), datetime.date(2026, 12, 31)
-# Diciembre está abierto: las notas se leyeron hasta LEIDO (01-01-2027 a las 9:19) y la página lo aclara (pedido del
+# Diciembre está abierto: las notas se leyeron hasta LEIDO (01-01-2027 a las 13:55) y la página lo aclara (pedido del
 # 21-12-2026), porque después pueden salir notas sobre hechos de diciembre.
 LEIDO = datetime.date(2027, 1, 1)
 PARCIAL = {"mes": "12-2026", "hasta": LEIDO.strftime("%d-%m-%Y")}
