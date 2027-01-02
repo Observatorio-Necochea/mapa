@@ -89,7 +89,7 @@
       return t;
     }).join("");
     $(id).innerHTML = total ? `<svg viewBox="0 0 150 150" role="img" aria-label="${esc(pares.map(([k, n]) => `${k} ${n}`).join(", "))}">${tajadas}
-        <text x="75" y="80" font-size="24">${total}</text><text x="75" y="98" font-size="11" style="font-weight:600">hechos</text></svg>
+        <text x="75" y="80" font-size="24">${total}</text><text x="75" y="98" font-size="11" style="font-weight:600">${total === 1 ? "hecho" : "hechos"}</text></svg>
       <ul>${pares.map(([k, n], i) => `<li${activo === k ? ' class="activa"' : ""}><i class="t${i % 4}" aria-hidden="true"></i>
         <button type="button" data-f="${filtro}" data-v="${esc(k)}" aria-pressed="${activo === k}" title="Tocá para filtrar">${esc(k)}</button>
         <b>${n} <small>${Math.round(n / total * 100)}%</small></b></li>`).join("")}</ul>`
