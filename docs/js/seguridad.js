@@ -236,7 +236,7 @@
       </div>` : "";
     $("informe-cuerpo").innerHTML = `${audio}
       ${parrafos ? `<div class="informe-texto">${parrafos.map((p) => `<p>${esc(p)}</p>`).join("")}${escrito.fecha ? `<p class="meta">Informe escrito el ${esc(escrito.fecha)}.</p>` : ""}</div>`
-        : `<p class="meta">El informe escrito de ${esc(mesTexto(m))} está en preparación. Mientras tanto, este resumen sale directamente de los datos verificados.</p>`}
+        : `<p class="meta">Informe preliminar de ${esc(mesTexto(m))}. Este resumen sale directamente de los datos verificados.</p>`}
       <p>En ${esc(mesTexto(m))} la base reúne <strong>${plural(hs.length, "hecho verificado", "hechos verificados")}</strong>${partidos.length ? ` (${esc(lista(partidos))})` : ""}${esc(dif)}.</p>
       <ul>
         ${hs.length ? `<li>Por categoría: ${esc(lista(contar(hs, (h) => h.bien).map(([c, n]) => `${c.replace(/^Delitos c/, "c").replace(/^./, (x) => x.toLowerCase())} (${n})`)))}.</li>` : ""}
