@@ -21,8 +21,9 @@ no se publica y el motivo se informa en pantalla (nunca en un archivo público):
 
 Los registros con exactamente el mismo punto comparten marcador. Los registros sin punto se ubican en el punto de su
 localidad (IGN, BAHRA) y se agrupan: el mapa muestra un solo marcador por localidad, aclarado como ubicación
-por localidad, no como lugar del evento. Los registros de "zona rural" sin punto
-solo cuentan en el resumen.
+por localidad, no como lugar del evento. Los registros de "zona rural" sin punto no llevan marca: van juntos, sin
+geometría (así pide el estándar GeoJSON para lo que no está ubicado: RFC 7946, 3.2), y el mapa los muestra en la
+lista de registros sin ubicación del panel.
 
 Nunca se publican el título de la nota, el usuario de Kobo ni ningún campo que
 no esté en la lista de campos publicados.
@@ -229,7 +230,7 @@ def main():
         vistos.add(clave)
         publicados.append(resultado)
 
-    features, por_localidad, por_punto, sin_ubicacion = [], {}, {}, 0
+    features, por_localidad, por_punto, sin_ubicacion = [], {}, {}, []
     for registro, p, localidad in sorted(publicados, key=lambda r: r[0]["fecha"]):
         if p:
             # Los registros con exactamente el mismo punto (por ejemplo, el derrame de 2018 y la inspección en el
@@ -243,11 +244,14 @@ def main():
         elif ubic_localidad.get(localidad):
             por_localidad.setdefault(localidad, []).append(registro)
         else:
-            sin_ubicacion += 1
+            sin_ubicacion.append(registro)
     for localidad, registros in por_localidad.items():
         features.append({"type": "Feature",
                          "properties": {"ubicacion": "localidad", "localidad": registros[0]["localidad"], "registros": registros},
                          "geometry": {"type": "Point", "coordinates": ubic_localidad[localidad]}})
+    marcadores = len(features)
+    if sin_ubicacion:
+        features.append({"type": "Feature", "properties": {"ubicacion": "sin_ubicacion", "registros": sin_ubicacion}, "geometry": None})
 
     registros = [r for r, _, _ in publicados]
     resumen = {
@@ -256,7 +260,7 @@ def main():
         "aprobados": len(aprobados),
         "publicados": len(registros),
         "no_publicados_por_controles": len(rechazos),
-        "sin_ubicacion_en_el_mapa": sin_ubicacion,
+        "sin_ubicacion_en_el_mapa": len(sin_ubicacion),
         "por_tipo": {},
         "por_anio": {},
         "por_localidad": {},
@@ -280,13 +284,14 @@ def main():
     anotar_procesamiento("inventario_local", {
         "archivo_crudo": ", ".join(str(r.relative_to(RAIZ)) for r in rutas),
         "sha256_crudo": {r.name: sha256(r.read_bytes()) for r in rutas},
-        "elementos": len(features),
+        "elementos": marcadores,
         "registros": len(registros),
         "fecha_datos": f"Registros aprobados al {dt.date.fromtimestamp(max(r.stat().st_mtime for r in rutas)).isoformat()}"
                        + (f"; eventos entre {resumen['periodo'][0]} y {resumen['periodo'][1]}" if registros else ""),
     })
     print(f"Inventario: {len(filas)} registros exportados, {len(aprobados)} aprobados, {len(registros)} publicados "
-          f"en {len(features)} marcadores; {len(rechazos)} no pasaron los controles.")
+          f"({len(registros) - len(sin_ubicacion)} en {marcadores} marcadores y {len(sin_ubicacion)} sin ubicación); "
+          f"{len(rechazos)} no pasaron los controles.")
     return 0
 
 

@@ -226,6 +226,20 @@ body { font-size: 15px; line-height: 1.5; }
   cursor: pointer;
 }
 
+/* Registros del inventario sin ubicación: toda la fila abre la lista; el texto va alineado con el nombre de la capa. */
+.capa-lista {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--borde);
+  padding-left: 61px;
+  cursor: pointer;
+}
+.capa-lista .capa-cuenta { flex: 1; }
+
 .capa.pendiente .capa-nombre { color: var(--pendiente); }
 .capa.pendiente .muestra { color: var(--pendiente); border-style: dotted; background: none; }
 
@@ -276,8 +290,10 @@ body { font-size: 15px; line-height: 1.5; }
 .leaflet-popup-content h3 { font-size: 14px; margin: 0 0 4px; }
 .leaflet-popup-content table { border-collapse: collapse; }
 .leaflet-popup-content td { padding: 1px 8px 1px 0; vertical-align: top; }
-.leaflet-popup-content .nota { color: var(--suave); font-size: 12px; margin: 6px 0 0; }
-.leaflet-popup-content .registro { border-top: 1px solid var(--borde); padding: 6px 0; }
+.leaflet-popup-content .nota, .ficha .nota { color: var(--suave); font-size: 12px; margin: 6px 0 0; }
+.leaflet-popup-content .registro, .ficha .registro { border-top: 1px solid var(--borde); padding: 6px 0; }
+.ficha > .nota { margin: 0 0 8px; }
+.ficha .registro { overflow-wrap: anywhere; }
 
 /* Página de metodología */
 .documento {

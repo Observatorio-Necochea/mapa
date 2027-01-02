@@ -83,7 +83,9 @@ def verificar_archivo(capa, caja, ambito="partido"):
         fc = json.loads(ruta.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return False, f"GeoJSON inválido: {e}", 0
-    features = fc.get("features") or []
+    # Los registros del inventario que no tienen ubicación van sin geometría: no son elementos del mapa.
+    features = [f for f in fc.get("features") or []
+                if f["geometry"] or (f.get("properties") or {}).get("ubicacion") != "sin_ubicacion"]
     if fc.get("type") != "FeatureCollection" or not features:
         return False, "El archivo no tiene elementos.", 0
     fuera = 0
@@ -140,11 +142,14 @@ def fecha_de_datos(capa, proc, registro):
 
 
 def contar_registros(capa):
-    """Registros del inventario local: varios pueden compartir un mismo punto, así que son más que los elementos."""
+    """Registros del inventario local: los que llevan marca (varios pueden compartir un mismo punto, así que son más que
+    los elementos) y los que no tienen ubicación, que el mapa muestra en una lista."""
     if capa["id"] != "inventario_local":
         return None
-    fc = leer_json(SITIO_DATOS / capa["archivo"]) or {}
-    return sum(len(f["properties"].get("registros", [])) for f in fc.get("features", []))
+    cuenta = {"registros": 0, "sin_ubicacion": 0}
+    for f in (leer_json(SITIO_DATOS / capa["archivo"]) or {}).get("features", []):
+        cuenta["registros" if f["geometry"] else "sin_ubicacion"] += len(f["properties"].get("registros", []))
+    return cuenta
 
 
 def verificar_portada():
@@ -206,7 +211,7 @@ def main():
             c.pop("motivo_pendiente", None)
         c["elementos"] = n
         if verificada and contar_registros(capa) is not None:
-            c["registros"] = contar_registros(capa)
+            c.update(contar_registros(capa))
         c["fecha_datos"] = fecha_de_datos(capa, proc, registro) if proc else None
         c["procesado"] = proc.get("procesado")
         if proc.get("por_organismo") is not None:

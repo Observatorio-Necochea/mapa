@@ -570,6 +570,23 @@
     );
   }
 
+  // Ficha de un registro del inventario: la misma en las ventanas del mapa y en la lista de los que no tienen ubicación.
+  function fichaRegistro(r) {
+    const efectos = Object.keys(r.efectos || {}).map(function (k) { return k + ": " + numero(r.efectos[k]); });
+    return (
+      '<div class="registro">' +
+      "<strong>" + esc(fecha(r.fecha)) + ". " + esc(r.tipo) + "</strong>" +
+      (r.lugar ? " (" + esc(r.lugar) + ")" : "") +
+      "<div>" + conEnlaces(r.descripcion) + "</div>" +
+      (efectos.length ? "<div>" + esc(efectos.join(" · ")) + "</div>" : "") +
+      (r.observaciones_efectos ? "<div>Observaciones: " + conEnlaces(r.observaciones_efectos) + "</div>" : "") +
+      (r.servicios && r.servicios.length ? "<div>Servicios afectados: " + esc(r.servicios.join(", ")) + "</div>" : "") +
+      (r.punto ? '<div class="nota">Ubicación del punto: ' + conEnlaces(r.punto) + "</div>" : "") +
+      '<div class="nota">Fuente: ' + enlace(r.fuente_url, r.fuente_medio + (r.fuente_fecha ? ", " + fecha(r.fuente_fecha) : "")) + "</div>" +
+      "</div>"
+    );
+  }
+
   // Inventario local: cada marcador trae uno o varios registros (los ubicados por localidad van juntos).
   function popupInventario(p) {
     const registros = p.registros.slice().reverse();
@@ -579,21 +596,7 @@
     return (
       "<h3>" + esc(titulo) + "</h3>" +
       (p.ubicacion === "localidad" ? '<p class="nota">' + (registros.length === 1 ? "Ubicado" : "Ubicados") + ' en el punto de la localidad (IGN): no marca el lugar del evento.</p>' : "") +
-      registros.map(function (r) {
-        const efectos = Object.keys(r.efectos || {}).map(function (k) { return k + ": " + numero(r.efectos[k]); });
-        return (
-          '<div class="registro">' +
-          "<strong>" + esc(fecha(r.fecha)) + ". " + esc(r.tipo) + "</strong>" +
-          (r.lugar ? " (" + esc(r.lugar) + ")" : "") +
-          "<div>" + conEnlaces(r.descripcion) + "</div>" +
-          (efectos.length ? "<div>" + esc(efectos.join(" · ")) + "</div>" : "") +
-          (r.observaciones_efectos ? "<div>Observaciones: " + conEnlaces(r.observaciones_efectos) + "</div>" : "") +
-          (r.servicios && r.servicios.length ? "<div>Servicios afectados: " + esc(r.servicios.join(", ")) + "</div>" : "") +
-          (r.punto ? '<div class="nota">Ubicación del punto: ' + conEnlaces(r.punto) + "</div>" : "") +
-          '<div class="nota">Fuente: ' + enlace(r.fuente_url, r.fuente_medio + (r.fuente_fecha ? ", " + fecha(r.fuente_fecha) : "")) + "</div>" +
-          "</div>"
-        );
-      }).join("") +
+      registros.map(fichaRegistro).join("") +
       '<p class="nota">Inventario local (CC BY 4.0). Registros tomados de medios y revisados antes de publicarse; no es un registro oficial.</p>'
     );
   }
@@ -911,6 +914,16 @@
     );
   }
 
+  // Registros del inventario sin ubicación (decisión del Observatorio, 02/01/2027): abarcan una zona extensa o su
+  // fuente no dice el lugar exacto. Van sin geometría en el archivo de la capa y se leen en esta lista, del más nuevo al más viejo.
+  async function llenarSinUbicacion(capa, lista) {
+    const datos = await cargarDatos(capa);
+    const sueltos = datos.features.find(function (f) { return f.properties.ubicacion === "sin_ubicacion"; });
+    lista.innerHTML =
+      '<p class="nota">No llevan marca en el mapa: abarcan una zona extensa o su fuente no dice el lugar exacto. Ponerles un punto sería inventarlo.</p>' +
+      (sueltos ? sueltos.properties.registros : []).slice().reverse().map(fichaRegistro).join("");
+  }
+
   function filaCapa(capa) {
     const div = document.createElement("div");
     const verificada = capa.estado === "verificada";
@@ -958,14 +971,30 @@
         : "<label>" + muestraDe(capa) + '<span><span class="capa-nombre">' + esc(capa.nombre) + '</span><br><span class="etiqueta-pendiente">pendiente de fuente</span></span></label>') +
       '<button type="button" class="capa-info" aria-expanded="false" aria-controls="ficha-' + esc(capa.id) + '">Fuente</button>' +
       "</div>" + leyenda +
-      '<div class="ficha" id="ficha-' + esc(capa.id) + '" hidden>' + fichaDe(capa) + "</div>";
+      (verificada && capa.sin_ubicacion
+        ? '<button type="button" class="capa-fila capa-lista" aria-expanded="false" aria-controls="lista-' + esc(capa.id) + '">' +
+          '<span class="capa-cuenta">' + numero(capa.sin_ubicacion) + (capa.sin_ubicacion === 1 ? " registro" : " registros") + ' sin ubicación</span><span class="capa-info">Lista</span></button>'
+        : "") +
+      '<div class="ficha" id="ficha-' + esc(capa.id) + '" hidden>' + fichaDe(capa) + "</div>" +
+      (verificada && capa.sin_ubicacion ? '<div class="ficha" id="lista-' + esc(capa.id) + '" hidden></div>' : "");
 
-    const boton = div.querySelector(".capa-info");
+    const boton = div.querySelector("button.capa-info");
     const ficha = div.querySelector(".ficha");
     boton.addEventListener("click", function () {
       ficha.hidden = !ficha.hidden;
       boton.setAttribute("aria-expanded", String(!ficha.hidden));
     });
+    const botonLista = div.querySelector(".capa-lista");
+    if (botonLista) {
+      const lista = div.querySelector("#" + botonLista.getAttribute("aria-controls"));
+      botonLista.addEventListener("click", function () {
+        lista.hidden = !lista.hidden;
+        botonLista.setAttribute("aria-expanded", String(!lista.hidden));
+        if (!lista.hidden && !lista.childElementCount) {
+          llenarSinUbicacion(capa, lista).catch(function (e) { botonLista.click(); avisarError(e); });
+        }
+      });
+    }
     const casilla = div.querySelector("input");
     if (casilla) {
       casilla.addEventListener("change", function () {

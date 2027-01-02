@@ -738,7 +738,7 @@
     }
   },
   "inventario_local": {
-    "procesado": "2027-01-02T08:36:01+00:00",
+    "procesado": "2027-01-02T08:44:49+00:00",
     "archivo_crudo": "datos/crudos/inventario/kobo_2026-11-29.csv, datos/inventario/registros_proyecto.csv",
     "sha256_crudo": {
       "kobo_2026-11-29.csv": "871b6cec93f5a54b929e6ed519cc7ac3f4609cd5fab179e6cb6691ad676f8b5e",
