@@ -154,7 +154,7 @@ def armar():
 
     eventos = []
     for f in capa("inventario_local.geojson"):
-        if f["geometry"]["type"] != "Point":
+        if not f["geometry"] or f["geometry"]["type"] != "Point":  # sin geometría: los registros sin ubicación
             continue
         for r in f["properties"].get("registros", []):
             if r.get("fecha"):
