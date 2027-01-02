@@ -302,7 +302,7 @@
     {
       "id": "incendios_modis",
       "grupo": "incendios",
-      "nombre": "Focos de calor MODIS (2000 a 2024)",
+      "nombre": "Focos de calor MODIS (2000 a 2025)",
       "archivo": "incendios_modis.geojson",
       "geometria": "punto",
       "estilo": {
@@ -316,17 +316,17 @@
       "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
       "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
       "frase_licencia": "data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)",
-      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "url_aviso_legal": "https://www.earthdata.nasa.gov/data/projects/lance#ed-lance-disclaimer",
       "cita": "NASA FIRMS. MODIS Active Fire / Thermal Anomalies, datos de calidad estándar (MCD14ML) procesados por el equipo MODIS Fire de la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
       "formato": "CSV (resumen anual por país) convertido a GeoJSON",
       "que_representa": "Píxeles de unos 1 km en los que los satélites Terra y Aqua detectaron una anomalía térmica. Cada punto es el centro del píxel.",
       "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. Incluye quemas agrícolas, fuentes industriales y falsos positivos.",
-      "limitaciones": "Resolución de 1 km y dos pasadas diarias por satélite: se pierden fuegos chicos, breves o tapados por nubes. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS avisa que faltan datos MODIS en partes de 2001, 2002, 2007 y 2009. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024. La serie mezcla colecciones según el año, tal como la publica FIRMS: el campo version vale 6.2 (2000 a 2017), 6.03 (2018 a 2022) y 61.03 (2023 y 2024). Según la FAQ de FIRMS, la Colección 6.1 no cambió el algoritmo de detección, solo la calibración."
+      "limitaciones": "Resolución de 1 km y dos pasadas diarias por satélite: se pierden fuegos chicos, breves o tapados por nubes. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS avisa que faltan datos MODIS en partes de 2001, 2002, 2007 y 2009. FIRMS todavía no publicó el resumen anual de 2026 (la descarga del 02/01/2027 devolvió 404), así que la serie termina en 2025. La serie mezcla colecciones según el año, tal como la publica FIRMS: el campo version vale 6.2 (2000 a 2017), 6.03 (2018 a 2022) y 61.03 (2023 a 2025). Según la FAQ de FIRMS, la Colección 6.1 no cambió el algoritmo de detección, solo la calibración."
     },
     {
       "id": "incendios_viirs",
       "grupo": "incendios",
-      "nombre": "Focos de calor VIIRS S-NPP (2012 a 2024)",
+      "nombre": "Focos de calor VIIRS S-NPP (2012 a 2025)",
       "archivo": "incendios_viirs.geojson",
       "geometria": "punto",
       "estilo": {
@@ -340,12 +340,12 @@
       "licencia": "CC0 (datos de misiones de la NASA sin otra marca), con pedido de cita y de enlazar el aviso legal de FIRMS",
       "url_licencia": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy",
       "frase_licencia": "data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)",
-      "url_aviso_legal": "https://firms.modaps.eosdis.nasa.gov/download/Readme.txt",
+      "url_aviso_legal": "https://www.earthdata.nasa.gov/data/projects/lance#ed-lance-disclaimer",
       "cita": "NASA FIRMS. VIIRS 375 m Active Fire / Thermal Anomalies de Suomi NPP, datos de calidad estándar (VNP14IMGTML) procesados por la Universidad de Maryland y distribuidos por LANCE / FIRMS (NASA ESDIS), resumen anual por país (Argentina).",
       "formato": "CSV (resumen anual por país) convertido a GeoJSON",
       "que_representa": "Píxeles de unos 375 m en los que el satélite Suomi NPP detectó una anomalía térmica. Cada punto es el centro del píxel.",
       "que_no_representa": "Un foco de calor no es un incendio confirmado ni mide la superficie quemada. MODIS y VIIRS pueden detectar el mismo fuego: no hay que sumar las dos capas.",
-      "limitaciones": "Detecta fuegos más chicos que MODIS, pero sigue dependiendo de la hora de paso y de la nubosidad. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS todavía no publicó el resumen anual de 2025 (la descarga del 26/09/2026 devolvió 404), así que la serie termina en 2024."
+      "limitaciones": "Detecta fuegos más chicos que MODIS, pero sigue dependiendo de la hora de paso y de la nubosidad. El aviso legal de FIRMS desaconseja usar estos datos para decisiones tácticas o para informar condiciones a escala local. FIRMS todavía no publicó el resumen anual de 2026 (la descarga del 02/01/2027 devolvió 404), así que la serie termina en 2025. Los datos de este satélite llegan, según FIRMS, hasta el 02/11/2026."
     },
     {
       "organismo": "Instituto Geográfico Nacional (IGN), servicio WFS de sus Capas SIG",
