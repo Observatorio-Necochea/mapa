@@ -192,7 +192,8 @@ DESCRIPCION_S1 = {
     "SV-2026-S1-104": "Una camioneta y una moto chocaron sin heridos en el Puente Colgante; en la moto, que tenía pedido de secuestro, se encontró droga.",
     "SV-2026-S1-121": "Una moto y un auto chocaron; el motociclista fue trasladado al Hospital Ferreyra.",
     # Cuenta como siniestro por decisión del Observatorio (01/01/2027); el texto dice de quién es cada versión.
-    "SV-2026-S1-128": "Un auto embistió a un peatón, que fue llevado al hospital; el conductor se fue y la Policía lo localizó. Él dijo que el peatón se le abalanzó, y una nota posterior de Diario Necochea informó que las cámaras lo confirman.",
+    # La causa se sumó el 02/01/2027; la simulación va atribuida a los medios, porque no hay imputación informada.
+    "SV-2026-S1-128": "Un auto embistió a un peatón, que fue llevado al hospital y quedó fuera de peligro. El conductor se fue y la Policía lo localizó; dijo que el peatón se le abalanzó y que temió un robo. La Fiscalía inició una causa por lesiones culposas, sin medidas restrictivas contra él, y el auto fue secuestrado para pericias. El 03-05-2026, TSN Necochea, 2262 y Diario Necochea informaron que, según las cámaras, el peatón se habría lanzado contra el auto. 2262 agregó que los investigadores no descartan un accidente simulado para reclamarle al seguro, algo que tiene que determinar la Fiscalía. Diario Necochea lo dio por determinado. No encontramos novedades posteriores.",
     "SV-2026-S1-145": "Una camioneta atropelló a un corredor cerca del camping y se fue; después fue secuestrada.",
     "SV-2026-S1-146": "Una camioneta chocó contra una vivienda; una persona resultó herida.",
     "SV-2026-S1-166": "Una moto y un auto chocaron; el motociclista resultó herido.",
